@@ -4,6 +4,7 @@ import { CourseCatalogue } from "@/components/site/CourseCatalogue";
 import { categories } from "@/data/course-categories";
 import { type Course, courses } from "@/data/courses";
 import { fetchCoursesFromSupabase } from "@/lib/courses-remote";
+import { serializeJsonLd } from "@/lib/json-ld";
 
 const formatMap: Record<string, string> = {
   certificates: "Certificate",
@@ -160,7 +161,7 @@ function CataloguePage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
       />
       <CourseCatalogue
         title={title}

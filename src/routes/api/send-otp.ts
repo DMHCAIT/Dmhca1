@@ -1,6 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import nodemailer from "nodemailer";
 import { randomInt } from "crypto";
 import crypto from "crypto";
 import { createClient } from "@supabase/supabase-js";
@@ -9,19 +8,6 @@ const supabase = createClient(
   process.env.VITE_SUPABASE_URL || "",
   process.env.SUPABASE_SERVICE_ROLE_KEY || "",
 );
-
-const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST,
-  port: Number(process.env.SMTP_PORT || 587),
-  secure: process.env.SMTP_SECURE === "true",
-  auth:
-    process.env.SMTP_USER && process.env.SMTP_PASS
-      ? {
-          user: process.env.SMTP_USER,
-          pass: process.env.SMTP_PASS,
-        }
-      : undefined,
-});
 
 const SendOTPSchema = z.object({
   email: z.string().email("Invalid email"),
@@ -80,12 +66,6 @@ export const sendOTP = createServerFn({ method: "POST" })
       const otpHash = crypto.createHash("sha256").update(otp).digest("hex");
       const expiresAt = new Date(Date.now() + 15 * 60 * 1000).toISOString(); // 15 minutes validity
 
-      console.log(`OTP Generated for ${email}:`);
-      console.log(`  OTP: ${otp}`);
-      console.log(`  Created at: ${new Date().toISOString()}`);
-      console.log(`  Expires at: ${expiresAt}`);
-      console.log(`  Valid for: 15 minutes`);
-
       // Store OTP in Supabase
       const { error: dbError } = await supabase.from("otp_tokens").insert({
         email,
@@ -97,6 +77,19 @@ export const sendOTP = createServerFn({ method: "POST" })
       if (dbError) throw new Error(`DB error: ${dbError.message}`);
 
       // Send OTP email
+      const { default: nodemailer } = await import("nodemailer");
+      const transporter = nodemailer.createTransport({
+        host: process.env.SMTP_HOST,
+        port: Number(process.env.SMTP_PORT || 587),
+        secure: process.env.SMTP_SECURE === "true",
+        auth:
+          process.env.SMTP_USER && process.env.SMTP_PASS
+            ? {
+                user: process.env.SMTP_USER,
+                pass: process.env.SMTP_PASS,
+              }
+            : undefined,
+      });
       await transporter.sendMail({
         from: {
           name: "DMHCA",

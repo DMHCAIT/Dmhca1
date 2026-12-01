@@ -33,6 +33,17 @@ Create an admin account in Supabase:
 4. Password: secure password
 5. This account will be used for admin panel login
 
+For course management, the account must have a confirmed email and a matching
+`admin_users` row with role `admin` or `moderator`. Manage that allowlist in
+the Supabase dashboard with privileged access, not from a browser client.
+Before applying `migrations/024_secure_course_writes.sql`, back up and review
+the current course policies and verify that the intended admins are on the
+allowlist. Apply the migration in the Supabase SQL Editor, then test public
+course reads, denied anonymous and ordinary-user writes, and authorized admin
+course edits and sync. The migration must be applied to each deployed database;
+deploying the application alone does not change database policies. Do not
+reapply the older permissive course-write policies.
+
 ### 3. Environment Variables
 Already added to `.env.local`:
 ```env

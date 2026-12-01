@@ -2,24 +2,12 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import crypto from "crypto";
 import { createClient } from "@supabase/supabase-js";
-import nodemailer from "nodemailer";
 import { formatCourseMoney } from "@/lib/course-pricing";
 
 const supabase = createClient(
   process.env.VITE_SUPABASE_URL || "",
   process.env.SUPABASE_SERVICE_ROLE_KEY || "",
 );
-
-// Email transporter
-const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST,
-  port: Number(process.env.SMTP_PORT || 587),
-  secure: process.env.SMTP_SECURE === "true",
-  auth: {
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASS,
-  },
-});
 
 // Email template for enrollment confirmation
 function generateEnrollmentEmailTemplate(studentName: string, courseName: string, amount?: string) {
@@ -424,6 +412,16 @@ export const verifyRazorpayPayment = createServerFn({ method: "POST" })
           );
 
           try {
+            const { default: nodemailer } = await import("nodemailer");
+            const transporter = nodemailer.createTransport({
+              host: process.env.SMTP_HOST,
+              port: Number(process.env.SMTP_PORT || 587),
+              secure: process.env.SMTP_SECURE === "true",
+              auth: {
+                user: process.env.SMTP_USER,
+                pass: process.env.SMTP_PASS,
+              },
+            });
             await transporter.sendMail({
               from: {
                 name: "DMHCA",

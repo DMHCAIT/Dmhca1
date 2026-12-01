@@ -3,6 +3,7 @@ import { useMemo, useState, useEffect } from "react";
 import { categories, type Course, courses } from "@/data/courses";
 import { fetchCoursesFromSupabase } from "@/lib/courses-remote";
 import { CourseCatalogue } from "@/components/site/CourseCatalogue";
+import { serializeJsonLd } from "@/lib/json-ld";
 
 export const Route = createFileRoute("/top-medical-courses/")({
   head: () => ({
@@ -123,7 +124,7 @@ function AllCourses() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(allCoursesSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(allCoursesSchema) }}
       />
       <CourseCatalogue
         title="All programs."

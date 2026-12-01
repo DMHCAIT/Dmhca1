@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { syncCoursesToSupabase } from "@/lib/api/sync-courses.function";
 import { useEffect, useState } from "react";
+import { supabaseClient } from "@/lib/supabase";
 
 export const Route = createFileRoute("/admin/sync-courses")({
   component: SyncCoursesPage,
@@ -15,7 +16,13 @@ function SyncCoursesPage() {
     setLoading(true);
     setError("");
     try {
-      const response = await syncCoursesToSupabase();
+      const { data, error: sessionError } = await supabaseClient.auth.getSession();
+      if (sessionError) throw sessionError;
+      if (!data.session?.access_token)
+        throw new Error("Your admin session has expired. Please sign in again.");
+      const response = await syncCoursesToSupabase({
+        data: { accessToken: data.session.access_token },
+      });
       setResult(response);
     } catch (err) {
       setError((err as any).message);

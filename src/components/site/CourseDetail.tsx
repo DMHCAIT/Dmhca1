@@ -27,6 +27,7 @@ import { saveCart } from "@/routes/api/save-cart";
 import { usePricingCurrency } from "@/contexts/PricingContext";
 import type { loadCourseQuote } from "@/lib/course-pricing.server";
 import { formatCourseMoney } from "@/lib/course-pricing";
+import { serializeJsonLd } from "@/lib/json-ld";
 
 // Mapping of DMHCA course titles to IBM Practitioner course names for form pre-selection
 const courseNameMapping: Record<string, string> = {
@@ -328,20 +329,20 @@ export function CourseDetail({
     <div className="course-detail-page course-page home-page min-h-screen">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(courseSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationSchema) }}
       />
       {faqSchema && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
         />
       )}
 

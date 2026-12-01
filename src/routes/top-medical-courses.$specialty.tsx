@@ -4,6 +4,7 @@ import { categories } from "@/data/course-categories";
 import { type Course, courses } from "@/data/courses";
 import { fetchCoursesFromSupabase } from "@/lib/courses-remote";
 import { CourseCatalogue } from "@/components/site/CourseCatalogue";
+import { serializeJsonLd } from "@/lib/json-ld";
 
 export const Route = createFileRoute("/top-medical-courses/$specialty")({
   beforeLoad: ({ params }) => {
@@ -97,7 +98,7 @@ function SpecialtyCourses() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
       />
       <CourseCatalogue
         title={`${specialty?.name || "All"} programs.`}

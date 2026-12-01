@@ -373,6 +373,8 @@ function AdminCourses() {
 
         console.log("Supabase update response:", { updateData, error });
         if (error) throw error;
+        if (!updateData?.length)
+          throw new Error("Course update was not authorized or the course no longer exists.");
       } else {
         // Adding new course
         const { data: insertData, error } = await supabaseClient
@@ -410,9 +412,15 @@ function AdminCourses() {
   const handleDeleteCourse = async (courseId: string) => {
     try {
       setShowDeleteConfirm(false);
-      const { error } = await supabaseClient.from("courses").delete().eq("id", courseId);
+      const { data, error } = await supabaseClient
+        .from("courses")
+        .delete()
+        .eq("id", courseId)
+        .select("id");
 
       if (error) throw error;
+      if (!data?.length)
+        throw new Error("Course deletion was not authorized or the course no longer exists.");
       invalidateCoursesCache();
       await fetchCourses();
     } catch (error) {
@@ -463,15 +471,18 @@ function AdminCourses() {
       const updatedData = { ...courseData, image: publicUrl, image_url: publicUrl };
 
       // Update with both image_url field and the data in testimonials
-      const { error: updateError } = await supabaseClient
+      const { data: updated, error: updateError } = await supabaseClient
         .from("courses")
         .update({
           image_url: publicUrl,
           testimonials: JSON.stringify(updatedData),
         })
-        .eq("id", courseId);
+        .eq("id", courseId)
+        .select("id");
 
       if (updateError) throw updateError;
+      if (!updated?.length)
+        throw new Error("Course image update was not authorized or the course no longer exists.");
       invalidateCoursesCache();
       invalidateCoursesCache();
       await fetchCourses();
