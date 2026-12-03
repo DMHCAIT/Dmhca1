@@ -30,11 +30,11 @@ function FeaturedProgramsLoading() {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "DMHCA : Top Medical Courses Online | Fellowships, PG Diplomas & Certificates" },
+      { title: "Online Medical Courses, Fellowships & Diplomas | DMHCA" },
       {
         name: "description",
         content:
-          "DMHCA (dmhca.in) offers top medical courses online: accredited fellowships, PG diplomas and certificate programs in cardiology, radiology, gynaecology, diabetology, oncology and more for doctors.",
+          "Explore online medical courses at DMHCA, including fellowships, PG diplomas and certificate programs designed to help doctors build practical clinical skills.",
       },
       {
         name: "keywords",

@@ -6,11 +6,11 @@ import { HeroArtwork } from "@/components/site/HeroArtwork";
 export const Route = createFileRoute("/about-dmhca")({
   head: () => ({
     meta: [
-      { title: "About DMHCA — Delhi Medical Health Care Academy" },
+      { title: "About DMHCA | Medical Education & Training in India" },
       {
         name: "description",
         content:
-          "Learn about DMHCA's mission to provide transformative healthcare education with advanced courses and expert faculty.",
+          "Learn about DMHCA, offering medical training and specialised courses/programs for doctors and healthcare professionals in India.",
       },
     ],
   }),

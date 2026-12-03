@@ -8,11 +8,11 @@ import { serializeJsonLd } from "@/lib/json-ld";
 export const Route = createFileRoute("/top-medical-courses/")({
   head: () => ({
     meta: [
-      { title: "Top Medical Courses Online – Fellowships, PG Diplomas & Certificates | DMHCA" },
+      { title: "Top Medical Courses: Fellowships & PG Diplomas | DMHCA" },
       {
         name: "description",
         content:
-          "Explore the top medical courses online at DMHCA: accredited fellowships, PG diplomas and certificate courses across cardiology, radiology, gynaecology, diabetology, oncology and every medical specialty.",
+          "Explore top medical courses at DMHCA across 19 specialties, with fellowship, PG diploma and certificate programs for doctors and healthcare professionals.",
       },
       { property: "og:title", content: "Top Medical Courses Online | DMHCA" },
       { property: "og:url", content: "https://www.dmhca.in/top-medical-courses" },

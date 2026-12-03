@@ -12,6 +12,24 @@ const formatMap: Record<string, string> = {
   fellowships: "Fellowship",
 };
 
+const formatSeo: Record<string, { title: string; description: string }> = {
+  certificates: {
+    title: "Online Certificate Courses for Doctors in India | DMHCA",
+    description:
+      "Explore DMHCA certificate courses across 19 specialties, including cardiology, medicine, pediatrics and more. Compare course topics, duration and formats.",
+  },
+  "pg-diplomas": {
+    title: "Online PG Medical Courses for Doctors in India | DMHCA",
+    description:
+      "Find online PG courses for MBBS doctors at DMHCA. Explore postgraduate diploma programs across specialties and review course content and duration details.",
+  },
+  fellowships: {
+    title: "Medical Fellowship Programs in India for Doctors | DMHCA",
+    description:
+      "Looking for fellowship courses after MBBS? Find specialised programs in cardiology, medicine, pediatrics and 16 other medical specialties at DMHCA.",
+  },
+};
+
 export const Route = createFileRoute("/top-medical-courses/$fmt")({
   beforeLoad: ({ params }) => {
     if (params.fmt === "paediatrics") {
@@ -24,18 +42,19 @@ export const Route = createFileRoute("/top-medical-courses/$fmt")({
   },
   head: ({ params, match, matches }) => {
     const formatName = formatMap[params.fmt];
+    const seo = formatSeo[params.fmt];
     const specialty = categories.find((category) => category.slug === params.fmt);
-    const title = specialty
+    const title = seo?.title ?? (specialty
       ? `${specialty.name} Courses — DMHCA`
-      : `${formatName || "Courses"} — DMHCA`;
+      : `${formatName || "Courses"} — DMHCA`);
     return {
       meta: [
         { title },
         {
           name: "description",
-          content: specialty
+          content: seo?.description ?? (specialty
             ? `Browse all ${specialty.name.toLowerCase()} courses across all formats.`
-            : `Browse ${(formatName || "medical courses").toLowerCase()} across every medical specialty.`,
+            : `Browse ${(formatName || "medical courses").toLowerCase()} across every medical specialty.`),
         },
       ],
       links: matches[matches.length - 1]?.routeId === match.routeId &&
