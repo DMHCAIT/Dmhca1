@@ -1,16 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  courses,
   fellowships,
   pgDiplomas,
   certificates,
   formatINR,
-  categories,
 } from "@/data/courses";
-import { cityWiseCourses, getAllSpecialties } from "@/data/cityWiseCourses";
-import { events } from "@/data/events";
 import { BookOpen, ChevronRight } from "lucide-react";
-import { useMemo } from "react";
 import { ResourceHero } from "@/components/site/ResourceHero";
 
 export const Route = createFileRoute("/sitemap/")({
@@ -28,27 +23,6 @@ export const Route = createFileRoute("/sitemap/")({
 });
 
 function Sitemap() {
-  const specialties = getAllSpecialties();
-
-  // Group courses by specialty
-  const coursesBySpecialty = useMemo(() => {
-    const grouped: Record<string, typeof cityWiseCourses> = {};
-    specialties.forEach((specialty) => {
-      grouped[specialty] = cityWiseCourses.filter((course) => course.specialty === specialty);
-    });
-    return grouped;
-  }, [specialties]);
-
-  // Get unique categories from courses
-  const categoriesWithCourses = useMemo(() => {
-    return categories
-      .map((category) => ({
-        ...category,
-        courseCount: courses.filter((c) => c.categories.includes(category.slug)).length,
-      }))
-      .filter((c) => c.courseCount > 0);
-  }, []);
-
   return (
     <div className="home-page resource-page resource-sitemap-page min-h-screen">
       {/* Hero Section */}
@@ -139,47 +113,6 @@ function Sitemap() {
                 ))}
               </div>
             </div>
-          </div>
-
-          {/* List Of Medical Courses City Wise */}
-          <div>
-            <h2 className="font-display text-3xl text-navy-deep mb-8">
-              List of Medical Courses City Wise
-            </h2>
-
-            {/* City-Wise Courses by Specialty */}
-            <div className="space-y-12">
-              {specialties.map((specialty) => (
-                <div key={specialty}>
-                  <h3 className="font-display text-2xl text-navy-deep mb-4 capitalize">
-                    {specialty} Courses by City
-                  </h3>
-                  <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                    {coursesBySpecialty[specialty].map((course) => (
-                      <Link
-                        key={course.slug}
-                        to={`/${course.slug}/`}
-                        className="flex items-start justify-between p-3 border border-[#29334a]/15 rounded-md hover:bg-[#f8f9fc] transition group"
-                      >
-                        <div className="flex-1">
-                          <div className="font-medium text-navy-deep group-hover:text-navy">
-                            {specialty} in {course.city}
-                          </div>
-                          <div className="text-xs text-muted-foreground mt-1 line-clamp-1">
-                            {course.description}
-                          </div>
-                        </div>
-                        <ChevronRight className="w-4 h-4 text-[#6b5b68] group-hover:text-navy-deep transition flex-shrink-0 ml-2" />
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Course Categories removed per request (Medical Specializations) */}
-
-            {/* Extra curated city links removed to simplify markup; city-wise lists are generated above from data */}
           </div>
 
           {/* Blogs Section */}

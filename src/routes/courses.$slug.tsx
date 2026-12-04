@@ -64,7 +64,6 @@ export const Route = createFileRoute("/courses/$slug")({
       : [],
     links: loaderData
       ? [
-          { rel: "canonical", href: `https://www.dmhca.in/courses/${loaderData.slug}` },
           {
             rel: "preload",
             as: "image",

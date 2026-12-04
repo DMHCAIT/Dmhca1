@@ -1782,6 +1782,47 @@ body
   background: linear-gradient(0deg, #402b43f2, #80002030 55%, transparent);
 }
 
+@keyframes home-enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes home-enter-left {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+}
+
+@keyframes home-enter-right {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+}
+
+.home-hero-actions-enter {
+  animation: home-enter-up 0.6s ease 0.5s both;
+}
+
+.home-hero-details-enter {
+  animation: home-enter-up 0.6s ease 0.6s both;
+}
+
+.home-hero-specialty-enter {
+  animation: home-enter-left 0.4s ease both;
+}
+
+.home-specialty-grid.is-visible > div {
+  animation: home-enter-up 0.6s ease both;
+}
+
+.home-review-enter {
+  animation: home-enter-right 0.4s ease both;
+}
+
 .home-review-avatar {
   color: #800020;
   background: #f7cbd75c;
@@ -1813,6 +1854,14 @@ body
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .home-hero-actions-enter,
+  .home-hero-details-enter,
+  .home-hero-specialty-enter,
+  .home-specialty-grid.is-visible > div,
+  .home-review-enter {
+    animation: none;
+  }
+
   .home-specialty-card img {
     transition: none;
   }

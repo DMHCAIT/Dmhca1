@@ -8,7 +8,7 @@ import { verifyOTP } from "@/routes/api/verify-otp";
 import { saveLogin } from "@/routes/api/save-login";
 import { saveSignup } from "@/routes/api/save-signup";
 
-const titleLogo = "/titlelogo.webp";
+const titleLogo = "/titlelogo-96.webp";
 
 export function OTPLoginModal({ isOpen, onClose, onSuccess, onSwitchToSignup }) {
   const [step, setStep] = useState("email"); // email | otp
@@ -126,8 +126,8 @@ export function OTPLoginModal({ isOpen, onClose, onSuccess, onSwitchToSignup }) 
           <img
             src={titleLogo}
             alt="DMHCA"
-            width={489}
-            height={510}
+            width={92}
+            height={96}
             className="h-12 w-auto mb-4 mx-auto"
           />
           <h2 className="text-3xl font-bold text-gray-900 dark:text-slate-100 mb-2">

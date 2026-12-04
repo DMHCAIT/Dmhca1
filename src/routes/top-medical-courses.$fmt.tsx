@@ -40,7 +40,7 @@ export const Route = createFileRoute("/top-medical-courses/$fmt")({
       });
     }
   },
-  head: ({ params, match, matches }) => {
+  head: ({ params }) => {
     const formatName = formatMap[params.fmt];
     const seo = formatSeo[params.fmt];
     const specialty = categories.find((category) => category.slug === params.fmt);
@@ -57,10 +57,6 @@ export const Route = createFileRoute("/top-medical-courses/$fmt")({
             : `Browse ${(formatName || "medical courses").toLowerCase()} across every medical specialty.`),
         },
       ],
-      links: matches[matches.length - 1]?.routeId === match.routeId &&
-        ["pediatrics", "radiology", "fellowships"].includes(params.fmt)
-        ? [{ rel: "canonical", href: `https://www.dmhca.in/top-medical-courses/${params.fmt}` }]
-        : [],
     };
   },
   component: FilteredCourses,

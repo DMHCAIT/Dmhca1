@@ -7,8 +7,8 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode, useState } from "react";
-import { SignupFlow } from "../components/SignupFlow";
+import { Suspense, useEffect, type ReactNode, useState } from "react";
+import { AuthModalLoading, SignupFlow } from "@/components/AuthModals";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 
 import appCss from "../styles.css?url";
@@ -19,6 +19,7 @@ import { Footer } from "@/components/site/Footer";
 import { ContactStrip } from "@/components/site/ContactStrip";
 import { getPricingRegion } from "@/lib/course-pricing.function";
 import { PricingProvider } from "@/contexts/PricingContext";
+import { canonicalUrl } from "@/lib/html-metadata";
 
 function NotFoundComponent() {
   return (
@@ -76,7 +77,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   loader: () => getPricingRegion(),
-  head: () => ({
+  head: ({ matches }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -93,6 +94,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary" },
     ],
     links: [
+      { rel: "canonical", href: canonicalUrl(matches[matches.length - 1].pathname) },
       { rel: "icon", href: "/titlelogo.webp" },
       { rel: "stylesheet", href: appCss },
       {
@@ -186,12 +188,14 @@ function RootComponent() {
             <Footer />
 
             {showPopin && (
-              <SignupFlow
-                isOpen={true}
-                onClose={dismissPopin}
-                onSuccess={dismissPopin}
-                onSwitchToLogin={dismissPopin}
-              />
+              <Suspense fallback={<AuthModalLoading onClose={dismissPopin} />}>
+                <SignupFlow
+                  isOpen={true}
+                  onClose={dismissPopin}
+                  onSuccess={dismissPopin}
+                  onSwitchToLogin={dismissPopin}
+                />
+              </Suspense>
             )}
 
             {/* Contact Strip - Fixed to bottom */}

@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useLocation, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useLocation } from "@tanstack/react-router";
 import {
   ArrowUpRight,
   Star,
@@ -8,12 +8,9 @@ import {
   ChevronRight,
   Users,
 } from "lucide-react";
-import { LazyMotion, domAnimation, m } from "framer-motion";
 import { lazy, Suspense, useState, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { categories } from "@/data/course-categories";
 import { HeroArtwork } from "@/components/site/HeroArtwork";
-import { SignupFlow } from "@/components/SignupFlow";
-import { OTPLoginModal } from "@/components/OTPLoginModal";
 
 const FeaturedPrograms = lazy(() => import("@/components/site/FeaturedPrograms"));
 
@@ -70,8 +67,6 @@ export const Route = createFileRoute("/")({
       { name: "theme-color", content: "#1a2a4a" },
     ],
     links: [
-      { rel: "canonical", href: "https://www.dmhca.in/" },
-      { rel: "prefetch", href: "/top-medical-courses" },
       { rel: "dns-prefetch", href: "https://cdn.jsdelivr.net" },
     ],
     scripts: [
@@ -103,16 +98,8 @@ export const Route = createFileRoute("/")({
       },
     ],
   }),
-  component: HomeWithMotion,
+  component: Home,
 });
-
-function HomeWithMotion() {
-  return (
-    <LazyMotion features={domAnimation} strict>
-      <Home />
-    </LazyMotion>
-  );
-}
 
 const slides = [
   {
@@ -161,7 +148,6 @@ function HeroCarousel({
 
 function Home() {
   const location = useLocation();
-  const navigate = useNavigate();
   const currentFmt = (() => {
     try {
       const p = new URLSearchParams(location.search || "").get("fmt");
@@ -171,27 +157,12 @@ function Home() {
     }
   })();
 
-  // Auth modal states
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [showSignupModal, setShowSignupModal] = useState(false);
-  const [showLoginModal, setShowLoginModal] = useState(false);
-  const [showOtpModal, setShowOtpModal] = useState(false);
-  const [signupEmail, setSignupEmail] = useState("");
-
-  // Check if already logged in
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const loggedIn = localStorage.getItem("isLoggedIn") === "true";
-      setIsLoggedIn(loggedIn);
-    }
-  }, []);
-
   const [reviewIndex, setReviewIndex] = useState(0);
-  const [screenSize, setScreenSize] = useState(
-    typeof window !== "undefined" ? window.innerWidth : 1024,
-  );
+  // Match the server render before reading the viewport after hydration.
+  const [screenSize, setScreenSize] = useState(1024);
   useEffect(() => {
     const handleResize = () => setScreenSize(window.innerWidth);
+    handleResize();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
@@ -200,6 +171,24 @@ function Home() {
 
   const featuredRef = useRef<HTMLElement>(null);
   const [loadFeatured, setLoadFeatured] = useState(false);
+  const specialtyRef = useRef<HTMLDivElement>(null);
+  const [specialtiesVisible, setSpecialtiesVisible] = useState(false);
+  useEffect(() => {
+    const section = specialtyRef.current;
+    if (!section || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setSpecialtiesVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     const section = featuredRef.current;
     if (!section) return;
@@ -351,48 +340,8 @@ function Home() {
     [],
   );
 
-  const handleSignupSuccess = async (data: { email?: string } | any) => {
-    setSignupEmail(data?.email || "");
-    setShowSignupModal(false);
-    // Show OTP verification modal for signup completion
-    setShowOtpModal(true);
-  };
-
-  const handleLoginSuccess = (data: { userId?: string } | any) => {
-    setIsLoggedIn(true);
-    setShowLoginModal(false);
-    setShowOtpModal(false);
-    // Redirect to dashboard
-    setTimeout(() => {
-      navigate({ to: "/dashboard" });
-    }, 500);
-  };
-
   return (
     <div className="home-page">
-      {/* Auth Modals */}
-      <SignupFlow
-        isOpen={showSignupModal}
-        onClose={() => setShowSignupModal(false)}
-        onSuccess={handleSignupSuccess}
-        onSwitchToLogin={() => {
-          setShowSignupModal(false);
-          setShowLoginModal(true);
-        }}
-      />
-      <OTPLoginModal
-        isOpen={showLoginModal || showOtpModal}
-        onClose={() => {
-          setShowLoginModal(false);
-          setShowOtpModal(false);
-        }}
-        onSuccess={handleLoginSuccess}
-        onSwitchToSignup={() => {
-          setShowLoginModal(false);
-          setShowSignupModal(true);
-        }}
-      />
-
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
@@ -433,12 +382,7 @@ function Home() {
                   </p>
                 </div>
 
-                <m.div
-                  className="flex flex-wrap justify-center gap-2.5"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.5 }}
-                >
+                <div className="home-hero-actions-enter flex flex-wrap justify-center gap-2.5">
                   <Link
                     to="/top-medical-courses"
                     className="hero-primary-action group inline-flex min-h-12 items-center gap-3 px-7 py-3 text-sm font-semibold shadow-[0_12px_28px_-12px_rgba(0,0,0,0.35)] hover:-translate-y-0.5 hover:shadow-lg transition rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
@@ -475,26 +419,20 @@ function Home() {
                       </button>
                     </div>
                   </div>
-                </m.div>
+                </div>
 
                 <div className="hero-details hidden sm:flex flex-wrap lg:flex-nowrap justify-center lg:justify-between items-center gap-6 pt-7 text-left">
-                  <m.div
-                    className="text-center lg:text-left"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.6, delay: 0.6 }}
-                  >
+                  <div className="home-hero-details-enter text-center lg:text-left">
                     <p className="hero-specialties-label uppercase tracking-widest mb-3 hidden sm:block">
                       Trending specialties
                     </p>
                     <div className="flex flex-wrap justify-center lg:justify-start gap-2 text-xs font-medium">
                       {["radiology", "dermatology", "obs-gynae", "cardiology", "endocrinology"].map(
                         (s, i) => (
-                          <m.div
+                          <div
                             key={s}
-                            initial={{ opacity: 0, x: -10 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.4, delay: 0.7 + i * 0.05 }}
+                            className="home-hero-specialty-enter"
+                            style={{ animationDelay: `${700 + i * 50}ms` }}
                           >
                             <Link
                               to="/top-medical-courses"
@@ -503,11 +441,11 @@ function Home() {
                             >
                               {categories.find((c) => c.slug === s)?.name}
                             </Link>
-                          </m.div>
+                          </div>
                         ),
                       )}
                     </div>
-                  </m.div>
+                  </div>
 
                   <div className="flex shrink-0 flex-wrap justify-center items-stretch gap-3 text-sm">
                     <div className="hero-trust-item flex items-center gap-3 py-2">
@@ -590,21 +528,9 @@ function Home() {
               All categories →
             </Link>
           </div>
-            <m.div
-              className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
-              variants={{
-                hidden: { opacity: 0 },
-                visible: {
-                  opacity: 1,
-                  transition: {
-                    staggerChildren: 0.12,
-                    delayChildren: 0.1,
-                  },
-                },
-              }}
+            <div
+              ref={specialtyRef}
+              className={`home-specialty-grid grid sm:grid-cols-2 lg:grid-cols-4 gap-6${specialtiesVisible ? " is-visible" : ""}`}
             >
               {[
                 "radiology",
@@ -615,7 +541,7 @@ function Home() {
                 "orthopedics",
                 "medicine",
                 "oncology",
-              ].map((slug) => {
+              ].map((slug, index) => {
                 const category = categories.find((c) => c.slug === slug);
                 if (!category) return null;
 
@@ -636,16 +562,9 @@ function Home() {
                   : null;
 
                 return (
-                  <m.div
+                  <div
                     key={slug}
-                    variants={{
-                      hidden: { opacity: 0, y: 30 },
-                      visible: {
-                        opacity: 1,
-                        y: 0,
-                        transition: { type: "spring", stiffness: 100, damping: 20 },
-                      },
-                    }}
+                    style={{ animationDelay: `${100 + index * 120}ms` }}
                   >
                     <Link
                       to="/top-medical-courses"
@@ -678,21 +597,18 @@ function Home() {
                       <div className="home-specialty-overlay absolute inset-0" />
 
                       {/* Content - bottom left */}
-                      <m.div
+                      <div
                         className="absolute bottom-0 left-0 right-0 p-5 md:p-6 z-10"
-                        initial={{ opacity: 0, y: 10 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.4 }}
                       >
                         <h3 className="font-display text-lg md:text-2xl text-white leading-tight group-hover:text-gold transition">
                           {category.name}
                         </h3>
-                      </m.div>
+                      </div>
                     </Link>
-                  </m.div>
+                  </div>
                 );
               })}
-            </m.div>
+            </div>
         </div>
       </section>
 
@@ -837,12 +753,9 @@ function Home() {
             </button>
             <div className="flex-1 min-w-0 w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {displayedReviews.map((r) => (
-                  <m.div
+                  <div
                     key={r.name}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.4 }}
-                    className="home-review-card flex flex-col rounded-2xl bg-card p-5 sm:p-6 shadow-lg"
+                    className="home-review-card home-review-enter flex flex-col rounded-2xl bg-card p-5 sm:p-6 shadow-lg"
                   >
                     <div className="mb-5 flex items-center gap-3">
                       <div
@@ -895,7 +808,7 @@ function Home() {
                         return nodes;
                       })()}
                     </div>
-                  </m.div>
+                  </div>
                 ))}
             </div>
             <button

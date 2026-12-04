@@ -17,7 +17,6 @@ export const Route = createFileRoute("/top-medical-courses/")({
       { property: "og:title", content: "Top Medical Courses Online | DMHCA" },
       { property: "og:url", content: "https://www.dmhca.in/top-medical-courses" },
     ],
-    links: [{ rel: "canonical", href: "https://www.dmhca.in/top-medical-courses" }],
   }),
   component: AllCourses,
 });

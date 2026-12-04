@@ -1,8 +1,7 @@
 import { Link, useNavigate, useSearch, useLocation } from "@tanstack/react-router";
 import { lazy, Suspense, useState, useEffect } from "react";
 import { Menu, X, ShoppingBag } from "lucide-react";
-import { SignupFlow } from "@/components/SignupFlow";
-import { OTPLoginModal } from "@/components/OTPLoginModal";
+import { AuthModalLoading, OTPLoginModal, SignupFlow } from "@/components/AuthModals";
 import { ChatbotLauncher } from "@/components/ChatbotLauncher";
 import { syncLocalCartToServer, loadServerCartToLocal } from "@/lib/cart-sync";
 
@@ -42,11 +41,18 @@ export function Header() {
   const [hasSignedUp, setHasSignedUp] = useState(false);
   const [showSignupModal, setShowSignupModal] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
+  const [signupMounted, setSignupMounted] = useState(false);
+  const [loginMounted, setLoginMounted] = useState(false);
   const [fullName, setFullName] = useState("");
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith("/admin");
+
+  useEffect(() => {
+    if (showSignupModal) setSignupMounted(true);
+    if (showLoginModal) setLoginMounted(true);
+  }, [showSignupModal, showLoginModal]);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -402,24 +408,32 @@ export function Header() {
           </div>
         )}
 
-        <SignupFlow
-          isOpen={showSignupModal}
-          onClose={() => setShowSignupModal(false)}
-          onSuccess={handleSignupSuccess}
-          onSwitchToLogin={() => {
-            setShowSignupModal(false);
-            setShowLoginModal(true);
-          }}
-        />
-        <OTPLoginModal
-          isOpen={showLoginModal}
-          onClose={() => setShowLoginModal(false)}
-          onSuccess={handleLoginSuccess}
-          onSwitchToSignup={() => {
-            setShowLoginModal(false);
-            setShowSignupModal(true);
-          }}
-        />
+        {(showSignupModal || signupMounted) && (
+          <Suspense fallback={showSignupModal ? <AuthModalLoading onClose={() => setShowSignupModal(false)} /> : null}>
+            <SignupFlow
+              isOpen={showSignupModal}
+              onClose={() => setShowSignupModal(false)}
+              onSuccess={handleSignupSuccess}
+              onSwitchToLogin={() => {
+                setShowSignupModal(false);
+                setShowLoginModal(true);
+              }}
+            />
+          </Suspense>
+        )}
+        {(showLoginModal || loginMounted) && (
+          <Suspense fallback={showLoginModal ? <AuthModalLoading onClose={() => setShowLoginModal(false)} /> : null}>
+            <OTPLoginModal
+              isOpen={showLoginModal}
+              onClose={() => setShowLoginModal(false)}
+              onSuccess={handleLoginSuccess}
+              onSwitchToSignup={() => {
+                setShowLoginModal(false);
+                setShowSignupModal(true);
+              }}
+            />
+          </Suspense>
+        )}
       </header>
 
       {!isAdminRoute && <DeferredChatbot />}

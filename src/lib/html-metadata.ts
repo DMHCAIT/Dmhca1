@@ -5,6 +5,11 @@ function keepLastTag(html: string, pattern: RegExp): string {
   return html.replace(pattern, "").replace("</head>", `  ${last}\n</head>`);
 }
 
+export function canonicalUrl(pathname: string): string {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  return `https://www.dmhca.in${path}`;
+}
+
 export function normalizeHtmlMetadata(html: string, canonical?: string): string {
   html = keepLastTag(html, /<title\b[^>]*>[\s\S]*?<\/title>/gi);
   html = keepLastTag(html, /<meta\b[^>]*\bname=["']description["'][^>]*>/gi);

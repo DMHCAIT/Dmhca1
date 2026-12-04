@@ -43,18 +43,27 @@ test("redirect destinations serve their own canonical and relevant content", asy
   }
 });
 
-test("nested fellowship pages do not inherit the fellowship listing canonical", async () => {
-  const response = await server.fetch(
-    new Request(`${origin}/top-medical-courses/fellowships/pediatrics`),
-    {},
-    context,
-  );
-  assert.equal(response.status, 200);
-  const html = await response.text();
-  assert.doesNotMatch(
-    html,
-    /rel="canonical" href="https:\/\/www\.dmhca\.in\/top-medical-courses\/fellowships"/,
-  );
+test("public pages have one canonical for their preferred path", async () => {
+  for (const [path, canonicalPath] of [
+    ["/", "/"],
+    ["/about-dmhca", "/about-dmhca"],
+    ["/top-medical-courses", "/top-medical-courses"],
+    ["/top-medical-courses?post_type=lp_course", "/top-medical-courses"],
+    ["/top-medical-courses?cat=cardiology", "/top-medical-courses"],
+    ["/top-medical-courses/certificates", "/top-medical-courses/certificates"],
+    ["/top-medical-courses/fellowships/pediatrics", "/top-medical-courses/fellowships/pediatrics"],
+    ["/courses/fellowship-in-cosmetology-and-aesthetic-medicine", "/courses/fellowship-in-cosmetology-and-aesthetic-medicine"],
+    ["/blog", "/blog"],
+    ["/blog/scope-of-cardiology", "/blog/scope-of-cardiology"],
+    ["/sitemap", "/sitemap"],
+  ]) {
+    const response = await server.fetch(new Request(`${origin}${path}`), {}, context);
+    assert.equal(response.status, 200, path);
+    const html = await response.text();
+    const tags = html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*>/gi) ?? [];
+    assert.equal(tags.length, 1, path);
+    assert.ok(tags[0].includes(`href="${origin}${canonicalPath}"`), path);
+  }
 });
 
 test("filtered course listings are noindex without blocking normal listings", async () => {
@@ -89,7 +98,25 @@ test("legacy unfiltered search URLs still permanently redirect", async () => {
   assert.equal(response.headers.get("location"), `${origin}/top-medical-courses`);
 });
 
-test("robots.txt allows search engines to crawl filtered course listings", () => {
+test("robots.txt disallows parameterized course catalogue URLs", () => {
   const robots = readFileSync(new URL("../public/robots.txt", import.meta.url), "utf8");
-  assert.doesNotMatch(robots, /^Disallow:\s*\/top-medical-courses\?/im);
+  assert.match(robots, /^Disallow:\s*\/top-medical-courses\?\s*$/im);
+});
+
+test("HTML sitemap omits city-wise course links but retains courses and blogs", async () => {
+  const { createJiti } = await import("jiti");
+  const { resolve } = await import("node:path");
+  const jiti = createJiti(import.meta.url, { alias: { "@": resolve("src") } });
+  const { cityWiseCourses } = await jiti.import("../src/data/cityWiseCourses.ts");
+  const response = await server.fetch(new Request(`${origin}/sitemap`), {}, context);
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.doesNotMatch(html, /List of Medical Courses City Wise/i);
+  for (const course of cityWiseCourses) {
+    assert.ok(!html.includes(`href="/${course.slug}/"`), course.slug);
+    assert.ok(!html.includes(`href="/${course.slug}"`), course.slug);
+  }
+  assert.match(html, /List Of Medical Courses/);
+  assert.match(html, /href="\/courses\//);
+  assert.match(html, /href="\/blog\//);
 });

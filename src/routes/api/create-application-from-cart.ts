@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { createClient } from "@supabase/supabase-js";
-import { CheckoutItemsSchema } from "@/lib/course-pricing.function";
+import { CheckoutItemsSchema } from "@/lib/course-pricing.schema";
 
 const supabase = createClient(
   process.env.VITE_SUPABASE_URL || "",

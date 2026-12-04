@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import Razorpay from "razorpay";
 import { createClient } from "@supabase/supabase-js";
-import { CheckoutItemsSchema } from "@/lib/course-pricing.function";
+import { CheckoutItemsSchema } from "@/lib/course-pricing.schema";
 
 const razor = new Razorpay({
   key_id: process.env.RAZORPAY_KEY_ID || "",

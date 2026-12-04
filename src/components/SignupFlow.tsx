@@ -8,7 +8,7 @@ import { verifyOTP } from "@/routes/api/verify-otp";
 import { saveSignup } from "@/routes/api/save-signup";
 import { saveLogin } from "@/routes/api/save-login";
 
-const titleLogo = "/titlelogo.webp";
+const titleLogo = "/titlelogo-96.webp";
 
 export function SignupFlow({ isOpen, onClose, onSuccess, onSwitchToLogin }) {
   const [step, setStep] = useState(1); // 1 | 2 | 3 | 4 (OTP verification)
@@ -190,8 +190,8 @@ export function SignupFlow({ isOpen, onClose, onSuccess, onSwitchToLogin }) {
             <img
               src={titleLogo}
               alt="DMHCA"
-              width={489}
-              height={510}
+              width={92}
+              height={96}
               className="h-6 w-auto sm:h-8"
             />
           </div>

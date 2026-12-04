@@ -54,39 +54,6 @@ const redirectPrefixes: Array<[string, string]> = [
   ["/in/metrology-courses/", "/top-medical-courses/neurology"],
 ];
 
-const canonicalMap: Record<string, string> = {
-  "/about-dmhca": "https://www.dmhca.in/about-dmhca",
-  "/top-medical-courses/pg-diplomas":
-    "https://www.dmhca.in/top-medical-courses/pg-diplomas",
-  "/top-medical-courses/fellowships":
-    "https://www.dmhca.in/top-medical-courses/fellowships",
-  "/blog": "https://www.dmhca.in/blog",
-  "/top-medical-courses/obs-gynae":
-    "https://www.dmhca.in/top-medical-courses/obs-gynae",
-  "/top-medical-courses/cardiology":
-    "https://www.dmhca.in/top-medical-courses/cardiology",
-  "/top-medical-courses/emergency":
-    "https://www.dmhca.in/top-medical-courses/emergency",
-  "/top-medical-courses/neurology":
-    "https://www.dmhca.in/top-medical-courses/neurology",
-  "/top-medical-courses/reproductive":
-    "https://www.dmhca.in/top-medical-courses/reproductive",
-  "/top-medical-courses/pediatrics":
-    "https://www.dmhca.in/top-medical-courses/pediatrics",
-  "/top-medical-courses/oncology":
-    "https://www.dmhca.in/top-medical-courses/oncology",
-  "/top-medical-courses/nutrition":
-    "https://www.dmhca.in/top-medical-courses/nutrition",
-  "/top-medical-courses/medicine":
-    "https://www.dmhca.in/top-medical-courses/medicine",
-  "/top-medical-courses/radiology":
-    "https://www.dmhca.in/top-medical-courses/radiology",
-  "/courses/fellowship-in-cosmetology-and-aesthetic-medicine":
-    "https://www.dmhca.in/courses/fellowship-in-cosmetology-and-aesthetic-medicine",
-  "/top-medical-courses/fellowships/neurology":
-    "https://www.dmhca.in/top-medical-courses/fellowships/neurology",
-};
-
 function normalizePath(pathname: string): string {
   if (pathname.length > 1) return pathname.replace(/\/+$/, "");
   return pathname;
@@ -103,14 +70,11 @@ function getRedirectPath(pathname: string): string | undefined {
   return undefined;
 }
 
-async function applyCanonical(
-  response: Response,
-  canonical: string | undefined,
-): Promise<Response> {
+async function normalizeMetadata(response: Response): Promise<Response> {
   const contentType = response.headers.get("content-type") ?? "";
   if (!contentType.includes("text/html")) return response;
 
-  const updated = normalizeHtmlMetadata(await response.text(), canonical);
+  const updated = normalizeHtmlMetadata(await response.text());
 
   const headers = new Headers(response.headers);
   headers.delete("content-length");
@@ -214,7 +178,7 @@ export default {
 
       response = await normalizeCatastrophicSsrResponse(request, response);
       const normalizedPath = normalizePath(requestUrl.pathname);
-      response = await applyCanonical(response, canonicalMap[normalizedPath]);
+      response = await normalizeMetadata(response);
       const isCourseListing =
         normalizedPath === "/top-medical-courses" ||
         normalizedPath.startsWith("/top-medical-courses/");
