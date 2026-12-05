@@ -121,7 +121,7 @@ function Sitemap() {
             <div className="space-y-6">
               {/* Featured View All Blogs Card */}
               <Link
-                to="/blog/"
+                to="/blog"
                 className="flex items-center justify-between p-6 border-2 border-gold/50 rounded-lg hover:bg-gold/10 transition group bg-gradient-to-r from-gold/5 to-transparent"
               >
                 <div>
@@ -153,8 +153,8 @@ function Sitemap() {
                     category: "Exam Prep",
                   },
                   {
-                    to: "/blog/courses-after-mbbs-in-india",
-                    title: "Courses After MBBS",
+                    to: "/courses-after-mbbs-in-india/",
+                    title: "Best Courses After MBBS in India",
                     category: "Pathways",
                   },
                   {

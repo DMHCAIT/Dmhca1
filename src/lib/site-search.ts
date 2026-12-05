@@ -26,7 +26,7 @@ const pages = [
 const contentPages = [
   ...blogsList.map((blog) => ({
     title: blog.title,
-    to: `/blog/${blog.slug}`,
+    to: blog.href ?? `/blog/${blog.slug}`,
     keywords: "blog blogs article",
     description: "Blog article",
   })),

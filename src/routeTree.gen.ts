@@ -79,6 +79,7 @@ import { Route as ClinicalCardiologyCoursesCityRouteImport } from './routes/clin
 import { Route as ClinicalEmbryologyCoursesIndexRouteImport } from './routes/clinical-embryology-courses.index'
 import { Route as CosmetologyCoursesIndexRouteImport } from './routes/cosmetology-courses.index'
 import { Route as CosmetologyCoursesCityRouteImport } from './routes/cosmetology-courses/$city'
+import { Route as CoursesAfterMbbsInIndiaIndexRouteImport } from './routes/courses-after-mbbs-in-india.index'
 import { Route as CoursesSlugRouteImport } from './routes/courses.$slug'
 import { Route as CriticalCareMedicineCoursesIndexRouteImport } from './routes/critical-care-medicine-courses.index'
 import { Route as CriticalCareMedicineCoursesCityRouteImport } from './routes/critical-care-medicine-courses/$city'
@@ -479,6 +480,12 @@ const CosmetologyCoursesCityRoute = CosmetologyCoursesCityRouteImport.update({
   path: '/cosmetology-courses/$city',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CoursesAfterMbbsInIndiaIndexRoute =
+  CoursesAfterMbbsInIndiaIndexRouteImport.update({
+    id: '/courses-after-mbbs-in-india/',
+    path: '/courses-after-mbbs-in-india/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CoursesSlugRoute = CoursesSlugRouteImport.update({
   id: '/courses/$slug',
   path: '/courses/$slug',
@@ -740,6 +747,7 @@ export interface FileRoutesByFullPath {
   '/clinical-cardiology-courses/': typeof ClinicalCardiologyCoursesIndexRoute
   '/clinical-embryology-courses/': typeof ClinicalEmbryologyCoursesIndexRoute
   '/cosmetology-courses/': typeof CosmetologyCoursesIndexRoute
+  '/courses-after-mbbs-in-india/': typeof CoursesAfterMbbsInIndiaIndexRoute
   '/critical-care-medicine-courses/': typeof CriticalCareMedicineCoursesIndexRoute
   '/diabetology-courses/': typeof DiabetologyCoursesIndexRoute
   '/echocardiography-courses/': typeof EchocardiographyCoursesIndexRoute
@@ -842,6 +850,7 @@ export interface FileRoutesByTo {
   '/clinical-cardiology-courses': typeof ClinicalCardiologyCoursesIndexRoute
   '/clinical-embryology-courses': typeof ClinicalEmbryologyCoursesIndexRoute
   '/cosmetology-courses': typeof CosmetologyCoursesIndexRoute
+  '/courses-after-mbbs-in-india': typeof CoursesAfterMbbsInIndiaIndexRoute
   '/critical-care-medicine-courses': typeof CriticalCareMedicineCoursesIndexRoute
   '/diabetology-courses': typeof DiabetologyCoursesIndexRoute
   '/echocardiography-courses': typeof EchocardiographyCoursesIndexRoute
@@ -947,6 +956,7 @@ export interface FileRoutesById {
   '/clinical-cardiology-courses/': typeof ClinicalCardiologyCoursesIndexRoute
   '/clinical-embryology-courses/': typeof ClinicalEmbryologyCoursesIndexRoute
   '/cosmetology-courses/': typeof CosmetologyCoursesIndexRoute
+  '/courses-after-mbbs-in-india/': typeof CoursesAfterMbbsInIndiaIndexRoute
   '/critical-care-medicine-courses/': typeof CriticalCareMedicineCoursesIndexRoute
   '/diabetology-courses/': typeof DiabetologyCoursesIndexRoute
   '/echocardiography-courses/': typeof EchocardiographyCoursesIndexRoute
@@ -1053,6 +1063,7 @@ export interface FileRouteTypes {
     | '/clinical-cardiology-courses/'
     | '/clinical-embryology-courses/'
     | '/cosmetology-courses/'
+    | '/courses-after-mbbs-in-india/'
     | '/critical-care-medicine-courses/'
     | '/diabetology-courses/'
     | '/echocardiography-courses/'
@@ -1155,6 +1166,7 @@ export interface FileRouteTypes {
     | '/clinical-cardiology-courses'
     | '/clinical-embryology-courses'
     | '/cosmetology-courses'
+    | '/courses-after-mbbs-in-india'
     | '/critical-care-medicine-courses'
     | '/diabetology-courses'
     | '/echocardiography-courses'
@@ -1259,6 +1271,7 @@ export interface FileRouteTypes {
     | '/clinical-cardiology-courses/'
     | '/clinical-embryology-courses/'
     | '/cosmetology-courses/'
+    | '/courses-after-mbbs-in-india/'
     | '/critical-care-medicine-courses/'
     | '/diabetology-courses/'
     | '/echocardiography-courses/'
@@ -1346,6 +1359,7 @@ export interface RootRouteChildren {
   ClinicalCardiologyCoursesIndexRoute: typeof ClinicalCardiologyCoursesIndexRoute
   ClinicalEmbryologyCoursesIndexRoute: typeof ClinicalEmbryologyCoursesIndexRoute
   CosmetologyCoursesIndexRoute: typeof CosmetologyCoursesIndexRoute
+  CoursesAfterMbbsInIndiaIndexRoute: typeof CoursesAfterMbbsInIndiaIndexRoute
   CriticalCareMedicineCoursesIndexRoute: typeof CriticalCareMedicineCoursesIndexRoute
   DiabetologyCoursesIndexRoute: typeof DiabetologyCoursesIndexRoute
   EchocardiographyCoursesIndexRoute: typeof EchocardiographyCoursesIndexRoute
@@ -1854,6 +1868,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CosmetologyCoursesCityRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/courses-after-mbbs-in-india/': {
+      id: '/courses-after-mbbs-in-india/'
+      path: '/courses-after-mbbs-in-india'
+      fullPath: '/courses-after-mbbs-in-india/'
+      preLoaderRoute: typeof CoursesAfterMbbsInIndiaIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/courses/$slug': {
       id: '/courses/$slug'
       path: '/courses/$slug'
@@ -2239,6 +2260,7 @@ const rootRouteChildren: RootRouteChildren = {
   ClinicalCardiologyCoursesIndexRoute: ClinicalCardiologyCoursesIndexRoute,
   ClinicalEmbryologyCoursesIndexRoute: ClinicalEmbryologyCoursesIndexRoute,
   CosmetologyCoursesIndexRoute: CosmetologyCoursesIndexRoute,
+  CoursesAfterMbbsInIndiaIndexRoute: CoursesAfterMbbsInIndiaIndexRoute,
   CriticalCareMedicineCoursesIndexRoute: CriticalCareMedicineCoursesIndexRoute,
   DiabetologyCoursesIndexRoute: DiabetologyCoursesIndexRoute,
   EchocardiographyCoursesIndexRoute: EchocardiographyCoursesIndexRoute,

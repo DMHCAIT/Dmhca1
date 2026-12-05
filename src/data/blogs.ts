@@ -1,7 +1,12 @@
-export const blogsList = [
+export const blogsList: { title: string; slug: string; href?: string; imageAlt?: string }[] = [
   { title: "AYUSH Hybrid Programs for Modern Medical Practice", slug: "ayush-hybrid-programs" },
   { title: "How to Crack NEET PG", slug: "how-to-crack-neet-pg" },
-  { title: "Courses After MBBS In India", slug: "courses-after-mbbs-in-india" },
+  {
+    title: "Best Courses After MBBS in India: Career and Higher Study Options",
+    slug: "courses-after-mbbs-in-india",
+    href: "/courses-after-mbbs-in-india/",
+    imageAlt: "Courses After MBBS in India",
+  },
   { title: "Scope of Cardiology", slug: "scope-of-cardiology" },
   { title: "Scope of Obstetrics and Gynecology", slug: "scope-of-obstetrics-and-gynecology" },
   { title: "Scope of Cosmetology", slug: "scope-of-cosmetology" },

@@ -20,7 +20,7 @@ export const Route = createFileRoute("/blog/")({
 const blogImages: Record<string, string> = {
   "ayush-hybrid-programs": "ayush_doctor_blog.webp",
   "how-to-crack-neet-pg": "How-to-Crack-NEET-PG.webp",
-  "courses-after-mbbs-in-india": "Courses-After-MBBS-in-India.webp",
+  "courses-after-mbbs-in-india": "best-courses-after-mbbs-india.jpg",
   "scope-of-cardiology": "Scope-of-Cardiology.webp",
   "scope-of-obstetrics-and-gynecology": "Scope-of-Obstetrics-and-Gynecology.webp",
   "scope-of-cosmetology": "Scope-of-Cosmetology.webp",
@@ -64,13 +64,13 @@ function BlogsListing() {
             {blogsList.map((blog) => (
               <Link
                 key={blog.slug}
-                to={`/blog/${blog.slug}`}
+                to={blog.href ?? `/blog/${blog.slug}`}
                 className="resource-card group flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition hover:-translate-y-1"
               >
                 <div className="aspect-[2/1] overflow-hidden bg-[#f8f9fc]">
                   <img
                     src={`/blog-images/${blogImages[blog.slug]}`}
-                    alt={blog.title}
+                    alt={blog.imageAlt ?? blog.title}
                     width={1024}
                     height={512}
                     loading="lazy"
