@@ -34,6 +34,8 @@ export function ContactStrip() {
           >
             <img
               src="/contact-icon.webp"
+              srcSet="/contact-icon-56.webp 56w, /contact-icon.webp 96w"
+              sizes="(min-width: 768px) 36px, 28px"
               alt="Contact Us"
               width={96}
               height={96}
@@ -56,6 +58,8 @@ export function ContactStrip() {
           >
             <img
               src="/whatsapp-icon.webp"
+              srcSet="/whatsapp-icon-56.webp 56w, /whatsapp-icon.webp 96w"
+              sizes="(min-width: 768px) 36px, 28px"
               alt="WhatsApp"
               width={96}
               height={96}
@@ -78,6 +82,8 @@ export function ContactStrip() {
           >
             <img
               src="/international-call-icon.webp"
+              srcSet="/international-call-icon-56.webp 56w, /international-call-icon.webp 96w"
+              sizes="(min-width: 768px) 36px, 28px"
               alt="International Calling"
               width={96}
               height={96}

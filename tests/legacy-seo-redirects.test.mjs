@@ -119,4 +119,21 @@ test("HTML sitemap omits city-wise course links but retains courses and blogs", 
   assert.match(html, /List Of Medical Courses/);
   assert.match(html, /href="\/courses\//);
   assert.match(html, /href="\/blog\//);
+  assert.doesNotMatch(html, /href="\/city-wise-medical-courses\/?"/);
+  for (const path of [
+    "/",
+    "/about-dmhca",
+    "/top-medical-courses",
+    "/top-medical-courses/fellowships",
+    "/top-medical-courses/pg-diplomas",
+    "/top-medical-courses/certificates",
+    "/events",
+    "/contact-us",
+    "/privacy-policy",
+    "/term-conditions",
+    "/disclaimer",
+    "/refund-returns-policy",
+  ]) {
+    assert.ok(html.includes(`href="${path}"`), path);
+  }
 });

@@ -1,10 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  fellowships,
-  pgDiplomas,
-  certificates,
-  formatINR,
-} from "@/data/courses";
+import { fellowships, pgDiplomas, certificates, formatINR } from "@/data/courses";
 import { BookOpen, ChevronRight } from "lucide-react";
 import { ResourceHero } from "@/components/site/ResourceHero";
 
@@ -35,13 +30,45 @@ function Sitemap() {
       {/* Main Content */}
       <section className="py-16 bg-white">
         <div className="container-x space-y-16">
+          <div>
+            <h2 className="font-display text-3xl text-navy-deep mb-8">Website Pages</h2>
+            <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+              {[
+                { to: "/", title: "Home" },
+                { to: "/about-dmhca", title: "About Us" },
+                { to: "/top-medical-courses", title: "All Medical Courses" },
+                { to: "/events", title: "Events" },
+                { to: "/contact-us", title: "Contact Us" },
+                { to: "/term-conditions", title: "Terms & Conditions" },
+                { to: "/disclaimer", title: "Disclaimer" },
+                { to: "/privacy-policy", title: "Privacy Policy" },
+                { to: "/refund-returns-policy", title: "Refund Policy" },
+              ].map((page) => (
+                <Link
+                  key={page.to}
+                  to={page.to}
+                  className="flex items-center justify-between p-3 border border-[#29334a]/15 rounded-md hover:bg-[#f8f9fc] transition group"
+                >
+                  <span className="font-medium text-navy-deep group-hover:text-navy">
+                    {page.title}
+                  </span>
+                  <ChevronRight className="w-4 h-4 text-[#6b5b68] group-hover:text-navy-deep transition flex-shrink-0 ml-2" />
+                </Link>
+              ))}
+            </div>
+          </div>
+
           {/* Original List Of Medical Courses */}
           <div className="mt-12 pt-12 border-t border-[#29334a]/15">
             <h2 className="font-display text-3xl text-navy-deep mb-8">List Of Medical Courses</h2>
 
             {/* Fellowships */}
             <div className="mb-12">
-              <h3 className="font-display text-2xl text-navy-deep mb-4">Fellowship</h3>
+              <h3 className="font-display text-2xl text-navy-deep mb-4">
+                <Link to="/top-medical-courses/$fmt" params={{ fmt: "fellowships" }}>
+                  Fellowship
+                </Link>
+              </h3>
               <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
                 {fellowships.map((course) => (
                   <Link
@@ -66,7 +93,11 @@ function Sitemap() {
 
             {/* PG Diplomas */}
             <div className="mb-12">
-              <h3 className="font-display text-2xl text-navy-deep mb-4">PG Diploma</h3>
+              <h3 className="font-display text-2xl text-navy-deep mb-4">
+                <Link to="/top-medical-courses/$fmt" params={{ fmt: "pg-diplomas" }}>
+                  PG Diploma
+                </Link>
+              </h3>
               <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
                 {pgDiplomas.map((course) => (
                   <Link
@@ -91,7 +122,11 @@ function Sitemap() {
 
             {/* Certificates */}
             <div>
-              <h3 className="font-display text-2xl text-navy-deep mb-4">Certificate</h3>
+              <h3 className="font-display text-2xl text-navy-deep mb-4">
+                <Link to="/top-medical-courses/$fmt" params={{ fmt: "certificates" }}>
+                  Certificate
+                </Link>
+              </h3>
               <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
                 {certificates.map((course) => (
                   <Link
@@ -177,8 +212,16 @@ function Sitemap() {
                     title: "Scope of Paediatrics",
                     category: "Specialty",
                   },
-                  { to: "/blog/scope-of-oncology", title: "Scope of Oncology", category: "Specialty" },
-                  { to: "/blog/scope-of-neurology", title: "Scope of Neurology", category: "Specialty" },
+                  {
+                    to: "/blog/scope-of-oncology",
+                    title: "Scope of Oncology",
+                    category: "Specialty",
+                  },
+                  {
+                    to: "/blog/scope-of-neurology",
+                    title: "Scope of Neurology",
+                    category: "Specialty",
+                  },
                   {
                     to: "/blog/scope-of-echocardiography",
                     title: "Scope of Echocardiography",

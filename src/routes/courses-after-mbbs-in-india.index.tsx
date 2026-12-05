@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowLeft } from "lucide-react";
+import type { MouseEvent } from "react";
 import articleHtml from "@/content/best-courses-after-mbbs-india.html?raw";
 
 const faqItems = [
@@ -75,43 +77,66 @@ export const Route = createFileRoute("/courses-after-mbbs-in-india/")({
   component: BlogContent,
 });
 
+function handleSectionNavigation(event: MouseEvent<HTMLDivElement>) {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey ||
+    !(event.target instanceof Element)
+  ) {
+    return;
+  }
+
+  const link = event.target.closest('a[href^="#"]');
+  const href = link?.getAttribute("href");
+  if (!href || href === "#") return;
+
+  const heading = document.getElementById(href.slice(1));
+  if (!heading) return;
+
+  event.preventDefault();
+  heading.setAttribute("tabindex", "-1");
+  heading.focus({ preventScroll: true });
+  heading.scrollIntoView({ block: "start" });
+}
+
 function BlogContent() {
   return (
-    <div className="home-page resource-page resource-article min-h-screen">
+    <div
+      className="home-page resource-page resource-article mbbs-guide min-h-screen"
+      onClick={handleSectionNavigation}
+    >
       <section className="resource-hero relative overflow-hidden">
-        <div className="relative container-x py-4 sm:py-6 md:py-8">
-          <Link
-            to="/blog"
-            className="mb-2 inline-flex items-center gap-2 text-xs text-white/80 transition hover:text-white sm:text-sm"
-          >
+        <div className="relative container-x">
+          <Link to="/blog" className="mbbs-guide-back">
+            <ArrowLeft size={16} aria-hidden="true" />
             Back to Blogs
           </Link>
-          <div className="max-w-3xl">
-            <h1 className="mb-2 font-display text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl md:text-4xl lg:text-5xl">
-              Best Courses After MBBS in India: Career and Higher Study Options
-            </h1>
+          <div className="mbbs-guide-hero-content">
+            <h1>Best Courses After MBBS in India: Career and Higher Study Options</h1>
           </div>
         </div>
       </section>
 
-      <section className="bg-white px-4 py-4 sm:px-0 sm:py-6 md:py-8">
-        <div className="container-x flex justify-center">
-          <div className="relative w-full max-w-[992px] overflow-hidden rounded-lg shadow-lg sm:rounded-xl md:rounded-2xl md:shadow-2xl">
+      <section className="mbbs-guide-image">
+        <div className="container-x">
+          <div>
             <img
               src="/blog-images/best-courses-after-mbbs-india.jpg"
               width={1200}
               height={630}
               alt="Courses After MBBS in India"
-              className="aspect-[1200/630] h-auto w-full object-cover"
-              style={{ aspectRatio: "1200 / 630" }}
               fetchPriority="high"
             />
           </div>
         </div>
       </section>
 
-      <section className="bg-white/50 px-4 py-8 backdrop-blur-sm sm:px-0 sm:py-12 md:py-16">
-        <div className="container-x max-w-4xl">
+      <section className="mbbs-guide-article">
+        <div className="container-x">
           <article dangerouslySetInnerHTML={{ __html: articleHtml }} />
         </div>
       </section>
