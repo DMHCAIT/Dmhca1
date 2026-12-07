@@ -188,7 +188,7 @@ function Sitemap() {
                     category: "Exam Prep",
                   },
                   {
-                    to: "/courses-after-mbbs-in-india/",
+                    to: "/blog/courses-after-mbbs-in-india",
                     title: "Best Courses After MBBS in India",
                     category: "Pathways",
                   },

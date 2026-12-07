@@ -12,6 +12,7 @@ type ServerEntry = {
 let serverEntryPromise: Promise<ServerEntry> | undefined;
 
 const redirectMap: Record<string, string> = {
+  "/courses-after-mbbs-in-india": "/blog/courses-after-mbbs-in-india",
   "/scope-of-cardiology": "/blog",
   "/scope-of-radiology": "/blog",
   "/radiology-courses-after-12th-in-india": "/top-medical-courses/radiology",

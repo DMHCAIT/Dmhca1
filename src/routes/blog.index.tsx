@@ -20,7 +20,7 @@ export const Route = createFileRoute("/blog/")({
 const blogImages: Record<string, string> = {
   "ayush-hybrid-programs": "ayush_doctor_blog.webp",
   "how-to-crack-neet-pg": "How-to-Crack-NEET-PG.webp",
-  "courses-after-mbbs-in-india": "best-courses-after-mbbs-india.jpg",
+  "courses-after-mbbs-in-india": "best-courses-after-mbbs-india-mobile.webp",
   "scope-of-cardiology": "Scope-of-Cardiology.webp",
   "scope-of-obstetrics-and-gynecology": "Scope-of-Obstetrics-and-Gynecology.webp",
   "scope-of-cosmetology": "Scope-of-Cosmetology.webp",

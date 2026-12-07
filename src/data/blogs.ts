@@ -4,7 +4,6 @@ export const blogsList: { title: string; slug: string; href?: string; imageAlt?:
   {
     title: "Best Courses After MBBS in India: Career and Higher Study Options",
     slug: "courses-after-mbbs-in-india",
-    href: "/courses-after-mbbs-in-india/",
     imageAlt: "Courses After MBBS in India",
   },
   { title: "Scope of Cardiology", slug: "scope-of-cardiology" },

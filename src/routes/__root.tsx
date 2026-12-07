@@ -96,11 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       {
         rel: "canonical",
-        href: ["/courses-after-mbbs-in-india", "/courses-after-mbbs-in-india/"].includes(
-          matches[matches.length - 1].pathname,
-        )
-          ? "https://www.dmhca.in/courses-after-mbbs-in-india/"
-          : canonicalUrl(matches[matches.length - 1].pathname),
+        href: canonicalUrl(matches[matches.length - 1].pathname),
       },
       { rel: "icon", href: "/titlelogo.webp" },
       { rel: "stylesheet", href: appCss },

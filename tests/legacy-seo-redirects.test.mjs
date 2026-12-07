@@ -15,12 +15,77 @@ test("legacy URLs permanently redirect to the requested destinations", async () 
     ["/radiology-courses-after-12th-in-india", "/top-medical-courses/radiology"],
     ["/scope-of-radiology", "/blog"],
     ["/fellowship", "/top-medical-courses/fellowships"],
+    ["/courses-after-mbbs-in-india", "/blog/courses-after-mbbs-in-india"],
+    ["/courses-after-mbbs-in-india/", "/blog/courses-after-mbbs-in-india"],
   ];
 
   for (const [source, destination] of redirects) {
     const response = await server.fetch(new Request(`${origin}${source}`), {}, context);
     assert.equal(response.status, 301, source);
     assert.equal(response.headers.get("location"), `${origin}${destination}`, source);
+  }
+});
+
+test("the retained MBBS blog serves the updated content and matching FAQ schema", async () => {
+  const { load } = await import("cheerio");
+  const path = "/blog/courses-after-mbbs-in-india";
+  const response = await server.fetch(new Request(`${origin}${path}`), {}, context);
+  assert.equal(response.status, 200);
+  const $ = load(await response.text());
+  assert.equal($('link[rel="canonical"]').length, 1);
+  assert.equal($('link[rel="canonical"]').attr("href"), `${origin}${path}`);
+  assert.equal($('meta[property="og:url"]').attr("content"), `${origin}${path}`);
+  assert.match($("h1").text(), /Best Courses After MBBS in India: Career and Higher Study Options/);
+  assert.equal($("#dnb-courses-after-mbbs").length, 1);
+  const picture = $(".mbbs-guide-image picture");
+  assert.equal(picture.find("source").attr("media"), "(max-width: 639px)");
+  assert.equal(
+    picture.find("source").attr("srcset"),
+    "/blog-images/best-courses-after-mbbs-india-mobile.webp",
+  );
+  assert.equal(
+    picture.find("img").attr("src"),
+    "/blog-images/best-courses-after-mbbs-india.webp",
+  );
+
+  const schemas = $('script[type="application/ld+json"]')
+    .map((_, element) => JSON.parse($(element).html()))
+    .get();
+  const faq = schemas.find((schema) => schema["@type"] === "FAQPage");
+  assert.ok(faq);
+  assert.equal(faq.url, `${origin}${path}`);
+  assert.equal(faq["@id"], `${origin}${path}#faq`);
+  const headings = $("#frequently-asked-questions").siblings("h3");
+  assert.equal(faq.mainEntity.length, headings.length);
+  faq.mainEntity.forEach((question, index) => {
+    const heading = headings.eq(index);
+    assert.equal(heading.text().replace(/^\d+\.\s*/, ""), question.name);
+    assert.equal(heading.next("p").text(), question.acceptedAnswer.text);
+  });
+});
+
+test("sitemaps and blog listing link to the retained MBBS blog only", async () => {
+  const { load } = await import("cheerio");
+  const oldPath = "/courses-after-mbbs-in-india";
+  const retainedPath = `/blog${oldPath}`;
+  const xml = readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8");
+  const locations = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
+  assert.equal(locations.filter((url) => url === `${origin}${retainedPath}`).length, 1);
+  assert.ok(!locations.some((url) => url.replace(/\/$/, "") === `${origin}${oldPath}`));
+
+  for (const page of ["/blog", "/sitemap"]) {
+    const response = await server.fetch(new Request(`${origin}${page}`), {}, context);
+    assert.equal(response.status, 200, page);
+    const html = await response.text();
+    assert.ok(html.includes(`href="${retainedPath}"`), page);
+    assert.doesNotMatch(html, /href="\/courses-after-mbbs-in-india\/?"/);
+    if (page === "/blog") {
+      const $ = load(html);
+      assert.equal(
+        $(`a[href="${retainedPath}"] img`).attr("src"),
+        "/blog-images/best-courses-after-mbbs-india-mobile.webp",
+      );
+    }
   }
 });
 
