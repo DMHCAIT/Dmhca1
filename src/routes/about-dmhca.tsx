@@ -46,8 +46,8 @@ function About() {
               Transforming Healthcare <span className="text-gold">Education</span>
             </h1>
             <p className="text-foreground/80 leading-relaxed mb-7 max-w-2xl mx-auto">
-              Delhi Medical Health Care Academy empowers medical professionals with practical
-              expertise and world-class education.
+              DMHCA empowers medical professionals with practical expertise and world-class
+              education.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
@@ -64,15 +64,11 @@ function About() {
       {/* About Content Intro */}
       <section className="about-introduction">
         <div className="container-home py-12 lg:py-16">
-          <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-6 lg:gap-x-16">
-            <h2 className="about-intro-heading font-display text-3xl lg:text-4xl text-foreground lg:row-span-2">
-              DMHCA — Delhi Medical Health Care Academy
-            </h2>
+          <div className="mx-auto max-w-3xl space-y-6 text-center lg:-translate-x-4">
             <p className="text-muted-foreground leading-relaxed">
-              DMHCA, also known as the Delhi Medical Health Care Academy, is a prestigious institute
-              that specializes in medical training courses. Our institute is dedicated to equipping
-              students with the knowledge and skills necessary to provide compassionate,
-              understanding, and effective healthcare to those in need.
+              DMHCA is a prestigious institute that specializes in medical training courses. Our
+              institute is dedicated to equipping students with the knowledge and skills necessary
+              to provide compassionate, understanding, and effective healthcare to those in need.
             </p>
             <p className="text-muted-foreground leading-relaxed">
               Our mission at DMHCA is to provide a transformative healthcare education experience.

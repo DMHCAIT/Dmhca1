@@ -323,22 +323,6 @@ body
   background: #ffffff;
 }
 
-.about-intro-heading {
-  position: relative;
-  padding-left: 20px;
-}
-
-.about-intro-heading::before {
-  content: "";
-  position: absolute;
-  top: 6px;
-  left: 0;
-  width: 3px;
-  height: 64px;
-  border-radius: 999px;
-  background: linear-gradient(#800020, #b0395b55);
-}
-
 .about-learning {
   background: linear-gradient(180deg, #ffffff, #f4eef2 25%, #eceef5 75%, #ffffff);
 }

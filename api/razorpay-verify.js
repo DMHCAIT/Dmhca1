@@ -45,7 +45,7 @@ function generateEnrollmentEmailTemplate(studentName, courseName, courseDetails)
         <div class="container">
           <div class="dmhca-logo">
             <h2 style="color: #1e40af; margin: 0;">DMHCA</h2>
-            <p style="color: #666; margin: 5px 0 0 0; font-size: 12px;">Delhi Medical Heart Care Academy</p>
+            <p style="color: #666; margin: 5px 0 0 0; font-size: 12px;">DMHCA</p>
           </div>
 
           <div class="header">
@@ -103,7 +103,7 @@ function generateEnrollmentEmailTemplate(studentName, courseName, courseDetails)
           </div>
 
           <div class="footer">
-            <p>&copy; 2024 Delhi Medical Heart Care Academy. All rights reserved.</p>
+            <p>&copy; 2024 DMHCA. All rights reserved.</p>
             <p>This is an automated email. Please do not reply directly to this message.</p>
           </div>
         </div>

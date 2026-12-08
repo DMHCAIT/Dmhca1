@@ -136,8 +136,8 @@ function Disclaimer() {
                 >
                   <h2 className="text-2xl font-semibold mb-3">Educational Purpose</h2>
                   <p className="text-sm">
-                    All courses, certifications, and training programs offered by Delhi Medical
-                    Healthcare Academy (DMHCA) are intended strictly for continuing education,
+                    All courses, certifications, and training programs offered by DMHCA are
+                    intended strictly for continuing education,
                     professional development, and knowledge enhancement. These programs are designed
                     to supplement existing qualifications and enhance professional skills.
                   </p>
@@ -231,10 +231,10 @@ function Disclaimer() {
 
                 <div className="text-sm text-muted-foreground bg-yellow-50 dark:bg-yellow-900/20 p-4 rounded-lg border border-yellow-200 dark:border-yellow-800">
                   <strong className="text-yellow-900 dark:text-yellow-200">Legal Notice:</strong>{" "}
-                  Delhi Medical Healthcare Academy is an educational platform. All regulatory,
-                  legal, and professional practice matters are governed by the relevant statutory
-                  bodies. Learners are solely responsible for ensuring compliance with all
-                  applicable laws and regulations in their jurisdiction.
+                  DMHCA is an educational platform. All regulatory, legal, and professional
+                  practice matters are governed by the relevant statutory bodies. Learners are
+                  solely responsible for ensuring compliance with all applicable laws and
+                  regulations in their jurisdiction.
                 </div>
               </div>
             </article>

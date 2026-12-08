@@ -225,7 +225,7 @@ function AYUSHContent() {
                 SECTION 2
               </div>
               <h2 className="text-2xl sm:text-2.5xl md:text-3xl font-bold text-[#800020] mb-3 sm:mb-4">
-                Available Programs at Delhi Medical Healthcare Academy
+                Available Programs at DMHCA
               </h2>
               <p className="text-sm sm:text-base text-[#800020] mb-4 sm:mb-6">
                 We offer a complete career pathway for AYUSH doctors through carefully structured
@@ -785,7 +785,7 @@ function AYUSHContent() {
                 WHY DMHCA
               </div>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#29334a] mb-4 sm:mb-6">
-                Why 2000+ Doctors Trust Delhi Medical Healthcare Academy
+                Why 2000+ Doctors Trust DMHCA
               </h2>
               <p className="text-sm sm:text-base md:text-lg text-[#29334a] mb-6 sm:mb-10 leading-relaxed">
                 What sets DMHCA apart? Our track record speaks for itself:

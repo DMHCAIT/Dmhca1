@@ -277,7 +277,7 @@ function generateEnrollmentEmailTemplate(studentName: string, courseName: string
 
             <div class="footer">
               <p style="margin-bottom: 12px;">
-                © ${currentYear} Delhi Medical Health Care Academy (DMHCA). All rights reserved.
+                © ${currentYear} DMHCA. All rights reserved.
               </p>
               <p>
                 <a href="https://www.dmhca.in/privacy-policy" class="footer-link">Privacy Policy</a> | 

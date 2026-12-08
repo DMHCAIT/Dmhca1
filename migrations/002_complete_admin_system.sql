@@ -360,7 +360,7 @@ CREATE POLICY "Admin can delete images" ON storage.objects
 
 -- Insert default site settings
 INSERT INTO site_settings (setting_key, setting_value, description, setting_type) VALUES
-  ('site_title', 'Delhi Medical Health Care Academy', 'Website title', 'text'),
+  ('site_title', 'DMHCA', 'Website title', 'text'),
   ('site_description', 'Accessible online medical education', 'Website meta description', 'text'),
   ('phone', '+91 70420 11441', 'Contact phone number', 'text'),
   ('email', 'info@dmhca.in', 'Contact email address', 'email'),

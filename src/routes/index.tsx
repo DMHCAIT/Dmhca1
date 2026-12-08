@@ -79,7 +79,7 @@ export const Route = createFileRoute("/")({
               "@type": "EducationalOrganization",
               "@id": "https://www.dmhca.in/#organization",
               name: "DMHCA",
-              alternateName: ["DMHCA", "dmhca.in", "Delhi Medical Health Care Academy"],
+              alternateName: ["DMHCA", "dmhca.in"],
               url: "https://www.dmhca.in/",
               logo: "https://www.dmhca.in/logo.webp",
               description:
@@ -243,7 +243,7 @@ function Home() {
       {
         name: "Moomin Ahmad Mir",
         role: "Kashmir",
-        text: "I am truly grateful to Delhi Medical Health Care Academy for providing me the opportunity to pursue a Fellowship in Critical Care. The admission process was extremely smooth and hassle-free. The staff members are very helpful and supportive, always ready to guide students at every step. Thanks Guys…",
+        text: "I am truly grateful to DMHCA for providing me the opportunity to pursue a Fellowship in Critical Care. The admission process was extremely smooth and hassle-free. The staff members are very helpful and supportive, always ready to guide students at every step. Thanks Guys…",
         image: "/courses/mommin-150x150.jpg",
         rating: 4,
       },

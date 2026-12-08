@@ -91,7 +91,7 @@ function VerifyPage() {
             <Shield className="w-10 h-10 text-cyan-400" />
           </div>
           <p className="text-xl text-blue-100 max-w-2xl mx-auto mb-2">
-            Delhi Medical Health Care Academy
+            DMHCA
           </p>
           <p className="text-blue-200 max-w-3xl mx-auto">
             Verify the authenticity of medical professional certifications. Trusted by healthcare
