@@ -1,18 +1,11 @@
+import { blogHead, loadManagedBlog, ManagedBlog } from "@/components/site/ManagedBlog";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, BookOpen, Clock, Users, Award, TrendingUp } from "lucide-react";
 
 export const Route = createFileRoute("/blog/scope-of-cardiology")({
-  head: () => ({
-    meta: [
-      { title: "Scope of Cardiology: Career Opportunities & Specializations — DMHCA" },
-      {
-        name: "description",
-        content:
-          "Explore diverse career opportunities in cardiology. Master clinical practice, interventional procedures, research, and achieve exceptional earning potential in this high-demand medical specialty.",
-      },
-    ],
-  }),
-  component: CardioContent,
+  loader: () => loadManagedBlog("scope-of-cardiology"),
+  head: ({ loaderData }) => blogHead(loaderData),
+  component: ManagedBlog,
 });
 
 function CardioContent() {

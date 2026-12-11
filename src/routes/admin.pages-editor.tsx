@@ -168,7 +168,7 @@ function PagesEditor() {
   }
 
   return (
-    <div className="p-6 bg-gray-50 min-h-screen">
+    <div>
       <div className="mb-6">
         <h1 className="text-3xl font-bold text-navy-deep">✏️ Page Editor</h1>
         <p className="text-sm text-gray-600 mt-2">Edit website page content and meta information</p>
@@ -221,7 +221,7 @@ function PagesEditor() {
                   <button
                     onClick={savePage}
                     disabled={saving}
-                    className="flex items-center gap-2 px-4 py-2 bg-gold text-navy-deep rounded-lg hover:bg-yellow-400 transition disabled:opacity-50 font-semibold"
+                    className="flex items-center gap-2 px-4 py-2 bg-[#800020] text-white rounded-lg hover:bg-[#660019] transition disabled:opacity-50 font-semibold"
                   >
                     <Save size={16} />
                     Save Changes

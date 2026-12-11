@@ -1,3 +1,4 @@
+import { blogHead, loadManagedBlog, ManagedBlog } from "@/components/site/ManagedBlog";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -12,17 +13,9 @@ import {
 } from "lucide-react";
 
 export const Route = createFileRoute("/blog/ayush-hybrid-programs")({
-  head: () => ({
-    meta: [
-      { title: "AYUSH Doctor Hybrid Programs: The Complete 2025 Guide — DMHCA" },
-      {
-        name: "description",
-        content:
-          "Comprehensive guide to PG Diploma, Certificate, and Fellowship Programs for AYUSH doctors. Transform your practice with modern medical skills. Real patient exposure + industry certification.",
-      },
-    ],
-  }),
-  component: AYUSHContent,
+  loader: () => loadManagedBlog("ayush-hybrid-programs"),
+  head: ({ loaderData }) => blogHead(loaderData),
+  component: ManagedBlog,
 });
 
 function AYUSHContent() {

@@ -52,6 +52,8 @@ export type Course = {
   heroImage?: string; // Custom image for course details page hero
   heroDescription?: string; // Custom description for hero section (optional)
   sampleCertificateUrl?: string | null;
+  seoTitle?: string;
+  seoDescription?: string;
 
   // Course Metadata
   lessons: number | null;

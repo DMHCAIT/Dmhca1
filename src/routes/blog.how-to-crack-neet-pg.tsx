@@ -1,18 +1,11 @@
+import { blogHead, loadManagedBlog, ManagedBlog } from "@/components/site/ManagedBlog";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, BookOpen, Clock, Users, Award, TrendingUp } from "lucide-react";
 
 export const Route = createFileRoute("/blog/how-to-crack-neet-pg")({
-  head: () => ({
-    meta: [
-      { title: "How to Crack NEET PG: Complete 2025 Preparation Guide — DMHCA" },
-      {
-        name: "description",
-        content:
-          "Comprehensive guide to cracking NEET PG with proven strategies, subject-wise tips, and success frameworks. Master the exam with expert guidance.",
-      },
-    ],
-  }),
-  component: BlogContent,
+  loader: () => loadManagedBlog("how-to-crack-neet-pg"),
+  head: ({ loaderData }) => blogHead(loaderData),
+  component: ManagedBlog,
 });
 
 function BlogContent() {

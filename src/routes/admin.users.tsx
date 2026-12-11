@@ -92,7 +92,7 @@ function UsersManagement() {
   };
 
   return (
-    <div className="p-6">
+    <div>
       <div className="mb-6">
         <h1 className="text-3xl font-bold text-navy-deep mb-4">User Management</h1>
         <div className="flex gap-4">
@@ -102,7 +102,7 @@ function UsersManagement() {
               fetchUsers();
             }}
             className={`px-4 py-2 rounded-lg font-semibold transition ${
-              activeTab === "signups" ? "bg-gold text-navy-deep" : "bg-gray-300 text-gray-700"
+              activeTab === "signups" ? "bg-[#800020] text-white" : "bg-gray-300 text-gray-700"
             }`}
           >
             Signups
@@ -113,7 +113,7 @@ function UsersManagement() {
               fetchUsers();
             }}
             className={`px-4 py-2 rounded-lg font-semibold transition ${
-              activeTab === "enrollments" ? "bg-gold text-navy-deep" : "bg-gray-300 text-gray-700"
+              activeTab === "enrollments" ? "bg-[#800020] text-white" : "bg-gray-300 text-gray-700"
             }`}
           >
             Enrollments

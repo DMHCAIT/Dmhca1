@@ -1,17 +1,11 @@
+import { blogHead, loadManagedBlog, ManagedBlog } from "@/components/site/ManagedBlog";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, BookOpen, Clock, Users, Award, TrendingUp } from "lucide-react";
 
 export const Route = createFileRoute("/blog/scope-of-cosmetology")({
-  head: () => ({
-    meta: [
-      { title: "Scope of Cosmetology in India — DMHCA" },
-      {
-        name: "description",
-        content: "Comprehensive guide to career opportunities and growth in cosmetology field.",
-      },
-    ],
-  }),
-  component: BlogContent,
+  loader: () => loadManagedBlog("scope-of-cosmetology"),
+  head: ({ loaderData }) => blogHead(loaderData),
+  component: ManagedBlog,
 });
 
 function BlogContent() {

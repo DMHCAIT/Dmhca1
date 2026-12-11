@@ -1,48 +1,50 @@
 import { useEffect, useState } from "react";
-import { isAuthApiError, isAuthSessionMissingError } from "@supabase/supabase-js";
 import { supabaseClient } from "@/lib/supabase";
+import { verifyAdminAccess } from "@/lib/admin-access.function";
+import type { AdminRole } from "@/lib/admin-role";
 
-// getSession() only reads the browser's cached token, so ask Supabase whether the
-// session is still valid. Revoked sessions (e.g. after a password change) are
-// signed out locally; network errors leave the session alone.
 async function verifySessionWithServer() {
-  const { data: sessionData } = await supabaseClient.auth.getSession();
-  if (!sessionData.session) return false;
-
-  const { error } = await supabaseClient.auth.getUser();
-  if (!error) return true;
-  if (isAuthSessionMissingError(error) || (isAuthApiError(error) && error.status < 500)) {
-    await supabaseClient.auth.signOut({ scope: "local" });
-    return false;
-  }
-  return true;
+  const { data: sessionData, error } = await supabaseClient.auth.getSession();
+  if (error) throw error;
+  const accessToken = sessionData.session?.access_token;
+  if (!accessToken) return null;
+  const { role } = await verifyAdminAccess({ data: { accessToken } });
+  return role;
 }
 
 export function useAdminAuth() {
-  const [isAuthed, setIsAuthed] = useState(false);
+  const [role, setRole] = useState<AdminRole | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     let active = true;
-    const { data } = supabaseClient.auth.onAuthStateChange((_event, session) => {
-      if (!active) return;
-      if (!session?.user || !session.access_token) {
-        setIsAuthed(false);
-        setIsLoading(false);
-      }
-    });
+    let verification = 0;
 
     const checkAuth = async () => {
+      const request = ++verification;
       try {
-        const valid = await verifySessionWithServer();
-        if (active) setIsAuthed(valid);
+        const verifiedRole = await verifySessionWithServer();
+        if (active && request === verification) setRole(verifiedRole);
       } catch (error) {
         console.error("Auth check failed:", error);
-        if (active) setIsAuthed(false);
+        if (active && request === verification) setRole(null);
       } finally {
-        if (active) setIsLoading(false);
+        if (active && request === verification) setIsLoading(false);
       }
     };
+    const { data } = supabaseClient.auth.onAuthStateChange((_event, session) => {
+      if (!active) return;
+      verification++;
+      setRole(null);
+      if (!session?.user || !session.access_token) {
+        setIsLoading(false);
+      } else {
+        setIsLoading(true);
+        setTimeout(() => {
+          if (active) void checkAuth();
+        }, 0);
+      }
+    });
     void checkAuth();
 
     const recheckWhenVisible = () => {
@@ -59,7 +61,7 @@ export function useAdminAuth() {
     };
   }, []);
 
-  return { isAuthed, isLoading };
+  return { role, isAuthed: role !== null, isLoading };
 }
 
 export async function logout() {

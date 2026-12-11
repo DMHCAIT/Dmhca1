@@ -149,7 +149,7 @@ function PagesManagement() {
   };
 
   return (
-    <div className="p-6 bg-gray-50 min-h-screen">
+    <div>
       <h1 className="text-3xl font-bold text-navy-deep mb-6">📄 Pages Management</h1>
 
       {editingPage && (

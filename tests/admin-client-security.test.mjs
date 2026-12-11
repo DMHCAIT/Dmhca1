@@ -38,7 +38,8 @@ mock.module("@supabase/supabase-js", {
         : { auth: { getUser: async () => ({ data: { user }, error: authError }) } },
   },
 });
-const { getAdminClient } = await import("../src/lib/admin-client.server.ts");
+const { getAdminClient, getAdminIdentity } = await import("../src/lib/admin-client.server.ts");
+const { canAccessAdminPath } = await import("../src/lib/admin-role.ts");
 
 beforeEach(() => {
   user = { email: "Admin@example.test", email_confirmed_at: "2026-01-01T00:00:00Z" };
@@ -70,4 +71,30 @@ test("invalid, unverified, and non-admin sessions are rejected", async () => {
 test("a failed admin lookup is not treated as an authorized session", async () => {
   adminError = { message: "database unavailable" };
   await assert.rejects(getAdminClient("token"), /couldn't verify admin access/);
+});
+
+test("a confirmed Supabase user without an admin allowlist entry is denied", async () => {
+  user.email = "content@example.test";
+  await assert.rejects(getAdminClient("token"), /permission/);
+});
+
+test("content accounts cannot use full-admin server operations", async () => {
+  admins[0].role = "content";
+  assert.equal((await getAdminIdentity("token")).role, "content");
+  await assert.rejects(getAdminClient("token"), /permission/);
+});
+
+test("content accounts can access only course and blog admin pages", () => {
+  for (const path of ["/admin/courses", "/admin/blogs"]) {
+    assert.equal(canAccessAdminPath("content", path), true);
+  }
+  for (const path of [
+    "/admin",
+    "/admin/applications",
+    "/admin/sync-courses",
+    "/admin/blogs/other",
+  ]) {
+    assert.equal(canAccessAdminPath("content", path), false);
+    assert.equal(canAccessAdminPath("full", path), true);
+  }
 });

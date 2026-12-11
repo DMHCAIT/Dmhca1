@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { getBlogs } from "@/lib/blogs.function";
 import {
   ArrowUpRight,
   BookOpen,
@@ -45,8 +46,23 @@ export function HeaderSearch() {
     staleTime: 5 * 60 * 1000,
     retry: 1,
   });
+  const blogIndex = useQuery({
+    queryKey: ["header-search-blogs"],
+    queryFn: async () => {
+      const result = await getBlogs();
+      if (result.unavailable) throw new Error("Could not refresh blogs.");
+      return result.blogs;
+    },
+    enabled: open,
+    staleTime: 0,
+    retry: 1,
+  });
   const results = searchIndex.data
-    ? searchIndex.data.searchSite(query, data?.length ? data : searchIndex.data.courses)
+    ? searchIndex.data.searchSite(
+        query,
+        data?.length ? data : searchIndex.data.courses,
+        blogIndex.data,
+      )
     : [];
 
   const closeSearch = (restoreFocus = false) => {
@@ -147,11 +163,16 @@ export function HeaderSearch() {
               </button>
             </div>
           </form>
-          {(query.trim() || isError || searchIndex.isError) && (
+          {(query.trim() || isError || searchIndex.isError || blogIndex.isError) && (
             <div className="absolute inset-x-1 top-full mt-2 overflow-hidden rounded-xl border border-border/40 bg-popover text-popover-foreground shadow-lg sm:left-0 sm:right-auto sm:w-72">
               {isError && (
                 <p role="alert" className="px-3 pt-3 text-xs text-destructive">
                   Could not refresh courses. Showing the saved catalogue.
+                </p>
+              )}
+              {blogIndex.isError && (
+                <p role="alert" className="px-3 pt-3 text-xs text-destructive">
+                  Could not refresh blogs. Showing the saved article list.
                 </p>
               )}
               {searchIndex.isError && (

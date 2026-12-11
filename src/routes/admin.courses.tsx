@@ -70,6 +70,8 @@ function AdminCourses() {
     reviewCount: "",
     overview: "",
     heroDescription: "",
+    seoTitle: "",
+    seoDescription: "",
     sampleCertificateUrl: "",
     learn: [] as string[],
     learnInput: "",
@@ -227,6 +229,8 @@ function AdminCourses() {
         (course.review_count ? String(course.review_count) : ""),
       overview: courseData.overview || "",
       heroDescription: courseData.heroDescription || "",
+      seoTitle: course.meta_title || "",
+      seoDescription: course.meta_description || "",
       sampleCertificateUrl: course.sample_certificate_url || "",
       learn: Array.isArray(courseData.learn) ? courseData.learn : [],
       learnInput: "",
@@ -265,6 +269,8 @@ function AdminCourses() {
       reviewCount: "",
       overview: "",
       heroDescription: "",
+      seoTitle: "",
+      seoDescription: "",
       sampleCertificateUrl: "",
       learn: [],
       learnInput: "",
@@ -360,6 +366,8 @@ function AdminCourses() {
           .from("courses")
           .update({
             testimonials: JSON.stringify(updatedCourseData),
+            meta_title: formData.seoTitle.trim() ? formData.seoTitle : null,
+            meta_description: formData.seoDescription.trim() ? formData.seoDescription : null,
             sample_certificate_url: formData.sampleCertificateUrl || null,
             slug: formData.slug,
             title: formData.title,
@@ -382,6 +390,8 @@ function AdminCourses() {
           .insert([
             {
               testimonials: JSON.stringify(courseData),
+              meta_title: formData.seoTitle.trim() ? formData.seoTitle : null,
+              meta_description: formData.seoDescription.trim() ? formData.seoDescription : null,
               sample_certificate_url: formData.sampleCertificateUrl || null,
               slug: formData.slug,
               title: formData.title,
@@ -522,17 +532,17 @@ function AdminCourses() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800 text-white p-4 md:p-8">
+    <div className="rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white p-4 shadow-sm md:p-8">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="mb-8 flex items-center justify-between">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-4xl font-bold mb-2">📚 All Courses</h1>
             <p className="text-gray-400">
               Browse all {stats.total} medical courses with complete details
             </p>
           </div>
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             <button
               onClick={() => fetchCourses()}
               className="flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg font-semibold transition"
@@ -896,6 +906,35 @@ function AdminCourses() {
                       />
                     </div>
                   </div>
+                </div>
+
+                <div className="border-b border-slate-600 pb-4">
+                  <h3 className="text-lg font-bold text-blue-300 mb-4">Search appearance</h3>
+                  <p className="mb-4 text-sm text-gray-300">
+                    Leave these blank to use the course title and overview.
+                  </p>
+                  <label className="mb-4 block text-sm font-semibold text-gray-300">
+                    Meta title
+                    <input
+                      type="text"
+                      maxLength={250}
+                      value={formData.seoTitle}
+                      onChange={(e) => setFormData({ ...formData, seoTitle: e.target.value })}
+                      className="mt-2 w-full rounded-lg border border-slate-600 bg-slate-700 px-4 py-2 text-white placeholder-gray-400 focus:border-blue-500 focus:outline-none"
+                      placeholder="Defaults to course title"
+                    />
+                  </label>
+                  <label className="block text-sm font-semibold text-gray-300">
+                    Meta description
+                    <textarea
+                      maxLength={500}
+                      rows={3}
+                      value={formData.seoDescription}
+                      onChange={(e) => setFormData({ ...formData, seoDescription: e.target.value })}
+                      className="mt-2 w-full rounded-lg border border-slate-600 bg-slate-700 px-4 py-2 text-white placeholder-gray-400 focus:border-blue-500 focus:outline-none"
+                      placeholder="Defaults to course overview"
+                    />
+                  </label>
                 </div>
 
                 {/* SECTION 2: Pricing & Duration */}

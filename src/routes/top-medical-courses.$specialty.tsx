@@ -1,6 +1,7 @@
 import { createFileRoute, useParams, notFound } from "@tanstack/react-router";
 import { useMemo, useState, useEffect } from "react";
 import { categories } from "@/data/course-categories";
+import { specialtySeo } from "@/data/specialty-seo";
 import { type Course, courses } from "@/data/courses";
 import { fetchCoursesFromSupabase } from "@/lib/courses-remote";
 import { CourseCatalogue } from "@/components/site/CourseCatalogue";
@@ -15,15 +16,19 @@ export const Route = createFileRoute("/top-medical-courses/$specialty")({
   },
   head: ({ params }) => {
     const specialty = categories.find((c) => c.slug === params.specialty);
-    const title = specialty ? `${specialty.name} Courses — DMHCA` : "Courses — DMHCA";
+    const seo = specialtySeo[params.specialty];
+    const title =
+      seo?.title ?? (specialty ? `${specialty.name} Courses — DMHCA` : "Courses — DMHCA");
     return {
       meta: [
         { title },
         {
           name: "description",
-          content: specialty
-            ? `Browse all ${specialty.name.toLowerCase()} courses across all formats.`
-            : "Browse medical courses across all specialties.",
+          content:
+            seo?.description ??
+            (specialty
+              ? `Browse all ${specialty.name.toLowerCase()} courses across all formats.`
+              : "Browse medical courses across all specialties."),
         },
       ],
     };

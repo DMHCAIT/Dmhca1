@@ -1,14 +1,11 @@
+import { blogHead, loadManagedBlog, ManagedBlog } from "@/components/site/ManagedBlog";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, BookOpen, Clock, Users, Award, TrendingUp } from "lucide-react";
 
 export const Route = createFileRoute("/blog/how-to-become-a-cardiologist")({
-  head: () => ({
-    meta: [
-      { title: "How to Become a Cardiologist — DMHCA" },
-      { name: "description", content: "Step-by-step guide to becoming a cardiologist in India." },
-    ],
-  }),
-  component: BlogContent,
+  loader: () => loadManagedBlog("how-to-become-a-cardiologist"),
+  head: ({ loaderData }) => blogHead(loaderData),
+  component: ManagedBlog,
 });
 
 function BlogContent() {

@@ -40,7 +40,7 @@ function AdminSettings() {
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:outline-none"
               />
             </div>
-            <button className="w-full px-4 py-2 bg-gold text-navy-deep rounded-lg font-semibold hover:bg-yellow-400 transition">
+            <button className="w-full px-4 py-2 bg-[#800020] text-white rounded-lg font-semibold hover:bg-[#660019] transition">
               Save Changes
             </button>
           </div>
@@ -90,7 +90,7 @@ function AdminSettings() {
           <div className="space-y-3">
             <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
               <span className="text-gray-700">Current Admin</span>
-              <span className="text-xs bg-gold text-navy-deep px-2 py-1 rounded">Admin</span>
+              <span className="text-xs bg-[#800020] text-white px-2 py-1 rounded">Admin</span>
             </div>
             <p className="text-xs text-gray-600 mt-2">Manage admin users via Supabase dashboard</p>
           </div>

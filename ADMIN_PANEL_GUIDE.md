@@ -4,6 +4,15 @@
 
 Your complete admin panel has been set up with the following features:
 
+### Content admin
+
+The `content` admin role is limited to the Courses and Blogs pages in the admin
+workspace. It can manage course and blog records through the existing editors,
+but cannot use server operations reserved for full admins. Apply
+[migration 027](migrations/027_content_admin_role.sql) before assigning this
+role. Existing public database and storage policies are separate from the
+workspace navigation and must be secured independently where necessary.
+
 ### ✅ What's Now Available
 
 #### 1. **Dashboard** (`/admin`)
@@ -46,6 +55,9 @@ Your complete admin panel has been set up with the following features:
   page. It opens the image in a fixed-height modal with a blurred background;
   long images scroll inside the modal without a visible scrollbar. If the browser
   cannot display the image, the modal offers a link to open or download it.
+- Apply [migration 028](migrations/028_course_blog_metadata.sql), then enter a
+  meta title and meta description under **Search appearance**. Leave either
+  field blank to use the course title or overview.
 - Upload another image to replace it, or use **Remove certificate** and save to
   hide the Resources card. Courses without a certificate show no empty card.
 - Reload the public course page after saving to see changes. Canceling the editor
@@ -96,6 +108,49 @@ Your complete admin panel has been set up with the following features:
   remains USD 199.99 throughout checkout.
 - Use Razorpay test credentials for payment testing. No live migration or real
   payment is performed by the code change itself.
+
+#### Blog management (`/admin/blogs`)
+
+- Before deploying, apply [migration 024](migrations/024_secure_course_writes.sql)
+  if it has not already been applied, then apply
+  [migration 025](migrations/025_blog_posts.sql) and
+  [migration 026](migrations/026_blog_article_images.sql) and
+  [migration 028](migrations/028_course_blog_metadata.sql) and
+  [migration 029](migrations/029_blog_guide_layout.sql) in the Supabase SQL editor.
+  Migration 025 creates the blog table; only verified admin or moderator accounts
+  can write to it. Migration 026 adds the optional article-page image. Do not rerun
+  unrelated older migrations.
+- Open **Blogs** in the admin sidebar to edit existing articles or add an article.
+  Save publishes immediately. Existing URLs cannot be changed; new URLs must
+  use lowercase letters, digits and hyphens.
+- Set the meta title and meta description under **Search appearance**. The meta
+  description is separate from the blog summary; leaving it blank uses the summary.
+- The listing and article-page images can be uploaded separately at the sizes
+  needed for each location. Leave the article image blank to use the listing
+  image on the article page too; it also appears on mobile. Existing article
+  images (including existing mobile variants) remain unchanged until replaced
+  or cleared. The listing title is separate from the page heading in existing
+  articles. Expand the article sections to edit text, links and images
+  without changing the existing layout. Text with inline links or formatting
+  can be split across multiple fields.
+- **Add blog** starts a guide with the same visual format as the MBBS article.
+  Enter the title, images, introduction and at least one section. Add more
+  sections, paragraphs, subheadings/FAQ questions, list items, two-column table
+  rows, links and images using the buttons in each section. The table of contents is
+  generated from section headings when saved. All visible text fields must be
+  filled; remove unwanted extra fields or sections before saving. Existing
+  articles keep their original layouts.
+- Upload a listing image or an article image using the controls on the same page.
+  Replacing a responsive article image updates its mobile source too. Images use the public
+  `course-images` bucket under `blog-images/` and are limited to 100 MB each.
+  Add an image description for accessibility. Uploads remain in storage if
+  you cancel without saving; saving publishes the article changes.
+- Existing articles are supplied from the migrated site content until first
+  saved; edited and new articles are stored in Supabase. If the blog database is
+  unavailable, readers see the original version with a warning and editing is
+  unavailable. Open blog pages refresh their content when you return to the tab.
+  The deployed website must use the CMS-enabled application and the same Supabase
+  project as the admin page for saved changes to appear there.
 
 #### 3. **Application Management** (`/admin/applications`)
 **Features:**

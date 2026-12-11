@@ -64,3 +64,13 @@ test("individual blog articles, events, and city pages are searchable", () => {
     searchSite("radiology delhi", []).some((result) => result.to === "/radiology-courses/delhi"),
   );
 });
+
+test("search uses the current published blogs rather than stale legacy titles", () => {
+  const blogs = [{ slug: "new-article", title: "New clinical article" }];
+  assert.ok(
+    searchSite("clinical article", [], blogs).some((item) => item.to === "/blog/new-article"),
+  );
+  assert.ok(
+    !searchSite("crack neet", [], blogs).some((item) => item.to === "/blog/how-to-crack-neet-pg"),
+  );
+});

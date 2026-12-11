@@ -157,6 +157,45 @@ test("courses without sample certificates expose no resource URL", async () => {
   assert.equal((await loadCoursePage("course-a")).course.sampleCertificateUrl, null);
 });
 
+test("saved course search metadata is available to the course page loader", async () => {
+  records.push({
+    slug: "with-seo",
+    title: "Course with SEO",
+    price: 5000,
+    testimonials: { title: "Course with SEO" },
+    meta_title: "Exact search title",
+    meta_description: "Exact search description",
+  });
+  try {
+    const { course } = await loadCoursePage("with-seo");
+    assert.equal(course.seoTitle, "Exact search title");
+    assert.equal(course.seoDescription, "Exact search description");
+  } finally {
+    records.pop();
+  }
+});
+
+test("course metadata remains available when content falls back to local data", async () => {
+  records.push({
+    slug: "with-local-content",
+    title: "Course with local content",
+    price: 5000,
+    testimonials: null,
+    meta_title: "Saved title",
+    meta_description: "Saved description",
+  });
+  try {
+    const page = await loadCoursePage("with-local-content");
+    assert.equal(page.course, null);
+    assert.deepEqual(page.searchMetadata, {
+      seoTitle: "Saved title",
+      seoDescription: "Saved description",
+    });
+  } finally {
+    records.pop();
+  }
+});
+
 test("sample certificate remains available when course pricing cannot be determined", async () => {
   process.env.NODE_ENV = "production";
   country = undefined;

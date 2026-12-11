@@ -69,14 +69,16 @@ function AdminDashboard() {
   };
 
   const StatCard = ({ icon: Icon, title, value, subtitle }: any) => (
-    <div className="bg-white rounded-lg shadow p-6 border-l-4 border-gold">
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
       <div className="flex items-start justify-between">
         <div>
           <p className="text-gray-600 text-sm font-medium">{title}</p>
           <p className="text-3xl font-bold text-navy-deep mt-2">{value}</p>
           {subtitle && <p className="text-xs text-gray-500 mt-1">{subtitle}</p>}
         </div>
-        <Icon className="w-8 h-8 text-gold opacity-50" />
+        <div className="rounded-xl bg-[#f8e9ed] p-3 text-[#800020]">
+          <Icon className="h-5 w-5" />
+        </div>
       </div>
     </div>
   );
@@ -95,11 +97,12 @@ function AdminDashboard() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold text-navy-deep">Welcome to Admin Dashboard</h1>
-        <p className="text-gray-600 mt-2">Manage comments, messages, and media content</p>
+        <p className="mb-2 text-sm font-semibold text-[#9a3953]">Overview</p>
+        <h1 className="text-3xl font-bold text-navy-deep">Admin Dashboard</h1>
+        <p className="text-gray-600 mt-2">Your workspace at a glance.</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
         <StatCard
           icon={BookOpen}
           title="Total Courses"
@@ -140,7 +143,7 @@ function AdminDashboard() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-lg shadow p-6">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
           <h2 className="text-lg font-semibold text-navy-deep mb-4">Quick Stats</h2>
           <div className="space-y-3">
             <div className="flex justify-between items-center py-2 border-b">
@@ -158,7 +161,7 @@ function AdminDashboard() {
           </div>
         </div>
 
-        <div className="bg-white rounded-lg shadow p-6">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
           <h2 className="text-lg font-semibold text-navy-deep mb-4">Features</h2>
           <ul className="space-y-2 text-sm text-gray-600">
             <li className="flex items-center gap-2">

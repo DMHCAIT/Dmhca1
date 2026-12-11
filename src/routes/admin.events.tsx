@@ -133,7 +133,7 @@ function EventsManagement() {
   };
 
   return (
-    <div className="p-6">
+    <div>
       <div className="mb-6 flex justify-between items-center">
         <h1 className="text-3xl font-bold text-navy-deep">Events & Webinars</h1>
         <button
@@ -141,7 +141,7 @@ function EventsManagement() {
             setShowForm(!showForm);
             if (!showForm) setEditingId(null);
           }}
-          className="flex items-center gap-2 px-4 py-2 bg-gold text-navy-deep rounded-lg font-semibold hover:bg-yellow-400 transition"
+          className="flex items-center gap-2 px-4 py-2 bg-[#800020] text-white rounded-lg font-semibold hover:bg-[#660019] transition"
         >
           <Plus size={20} />
           {showForm ? "Cancel" : "Add Event"}

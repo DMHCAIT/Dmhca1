@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -156,6 +157,12 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const region = Route.useLoaderData();
+  const pathname = useLocation({ select: (location) => location.pathname });
+  const isAdminRoute =
+    pathname === "/admin" ||
+    pathname.startsWith("/admin/") ||
+    pathname === "/admin-login" ||
+    pathname === "/admin-login/";
 
   const [showPopin, setShowPopin] = useState(false);
   useEffect(() => {
@@ -180,14 +187,14 @@ function RootComponent() {
     <ThemeProvider>
       <QueryClientProvider client={queryClient}>
         <PricingProvider currency={region.currency}>
-          <div className={`min-h-screen flex flex-col`}>
-            <Header />
+          <div className="min-h-screen flex flex-col">
+            {!isAdminRoute && <Header />}
             <main className="flex-1">
               <Outlet />
             </main>
-            <Footer />
+            {!isAdminRoute && <Footer />}
 
-            {showPopin && (
+            {!isAdminRoute && showPopin && (
               <Suspense fallback={<AuthModalLoading onClose={dismissPopin} />}>
                 <SignupFlow
                   isOpen={true}
@@ -199,7 +206,7 @@ function RootComponent() {
             )}
 
             {/* Contact Strip - Fixed to bottom */}
-            <ContactStrip />
+            {!isAdminRoute && <ContactStrip />}
           </div>
         </PricingProvider>
       </QueryClientProvider>

@@ -1,0 +1,90 @@
+import { createClient } from "@supabase/supabase-js";
+import { setResponseHeader } from "@tanstack/react-start/server";
+import legacyBlogs from "../data/legacy-blogs.json";
+import { sanitizeBlogContent } from "./blog-sanitize";
+import { replaceLegacyBlogImage } from "./blog-image.server";
+import { blogArticleImage, isValidBlogImageUrl } from "./blogs";
+import type { Blog, BlogSummary } from "./blogs";
+
+const legacy: Blog[] = legacyBlogs.map((blog) => ({ ...blog, layout: "legacy" }));
+
+function client() {
+  const url = process.env.VITE_SUPABASE_URL;
+  const key = process.env.VITE_SUPABASE_ANON_KEY;
+  if (!url || !key) throw new Error("Blog database is not configured.");
+  return createClient(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+}
+
+export async function listBlogs(): Promise<{ blogs: BlogSummary[]; unavailable: boolean }> {
+  setResponseHeader("Cache-Control", "no-store");
+  const { data, error } = await client()
+    .from("blog_posts")
+    .select("slug,title,seo_title,description,image_url,image_alt,publish_at")
+    .order("updated_at", { ascending: false });
+  const summaries = new Map<string, BlogSummary>(
+    legacy.map(
+      ({
+        content: _content,
+        display_content: _display_content,
+        article_image_url: _article_image_url,
+        layout: _layout,
+        unavailable: _unavailable,
+        original: _original,
+        ...summary
+      }) => [summary.slug, summary],
+    ),
+  );
+  if (error) {
+    console.error("Could not load published blogs:", error);
+    return { blogs: Array.from(summaries.values()), unavailable: true };
+  }
+  for (const blog of data) {
+    if (!isValidBlogImageUrl(blog.image_url)) throw new Error("A blog has an invalid image URL.");
+    summaries.set(blog.slug, blog);
+  }
+  return { blogs: Array.from(summaries.values()), unavailable: false };
+}
+
+export async function loadBlog(slug: string): Promise<Blog | null> {
+  setResponseHeader("Cache-Control", "no-store");
+  const { data, error } = await client()
+    .from("blog_posts")
+    .select(
+      "slug,title,seo_title,description,meta_description,image_url,image_alt,article_image_url,content,layout,publish_at",
+    )
+    .eq("slug", slug)
+    .maybeSingle();
+  if (error) {
+    console.error("Could not load blog:", error);
+    const original = legacy.find((entry) => entry.slug === slug);
+    if (!original) throw new Error("Unable to load this blog. Please try again later.");
+    return {
+      ...original,
+      content: sanitizeBlogContent(original.content),
+      unavailable: true,
+      original: true,
+    };
+  }
+  const blog: Blog | undefined = data ?? legacy.find((entry) => entry.slug === slug);
+  if (!blog) return null;
+  if (!isValidBlogImageUrl(blog.image_url)) throw new Error("This blog has an invalid image URL.");
+  if (!isValidBlogImageUrl(blog.article_image_url ?? "")) {
+    throw new Error("This blog has an invalid article image URL.");
+  }
+  const content = sanitizeBlogContent(blog.content);
+  const override =
+    blog.layout === "legacy" && blog.article_image_url != null
+      ? blogArticleImage(blog.image_url, blog.article_image_url)
+      : "";
+  if (blog.layout === "legacy" && blog.article_image_url === "" && !override) {
+    throw new Error("This blog needs a listing image to use as its article image.");
+  }
+  return {
+    ...blog,
+    content,
+    ...(override ? { display_content: replaceLegacyBlogImage(content, override) } : {}),
+    original: !data,
+  };
+}

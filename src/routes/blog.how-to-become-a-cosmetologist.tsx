@@ -1,14 +1,11 @@
+import { blogHead, loadManagedBlog, ManagedBlog } from "@/components/site/ManagedBlog";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, BookOpen, Clock, Users, Award, TrendingUp } from "lucide-react";
 
 export const Route = createFileRoute("/blog/how-to-become-a-cosmetologist")({
-  head: () => ({
-    meta: [
-      { title: "How to Become a Cosmetologist — DMHCA" },
-      { name: "description", content: "Step-by-step guide to becoming a cosmetologist in India." },
-    ],
-  }),
-  component: BlogContent,
+  loader: () => loadManagedBlog("how-to-become-a-cosmetologist"),
+  head: ({ loaderData }) => blogHead(loaderData),
+  component: ManagedBlog,
 });
 
 function BlogContent() {

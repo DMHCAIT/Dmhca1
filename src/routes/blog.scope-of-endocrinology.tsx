@@ -1,17 +1,11 @@
+import { blogHead, loadManagedBlog, ManagedBlog } from "@/components/site/ManagedBlog";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, BookOpen, Clock, Users, Award, TrendingUp } from "lucide-react";
 
 export const Route = createFileRoute("/blog/scope-of-endocrinology")({
-  head: () => ({
-    meta: [
-      { title: "Scope of Endocrinology in India — DMHCA" },
-      {
-        name: "description",
-        content: "Career opportunities and specializations in endocrine disorders.",
-      },
-    ],
-  }),
-  component: BlogContent,
+  loader: () => loadManagedBlog("scope-of-endocrinology"),
+  head: ({ loaderData }) => blogHead(loaderData),
+  component: ManagedBlog,
 });
 
 function BlogContent() {

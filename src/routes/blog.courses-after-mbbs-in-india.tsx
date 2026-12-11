@@ -1,6 +1,11 @@
+import {
+  blogHead,
+  handleSectionNavigation,
+  loadManagedBlog,
+  ManagedBlog,
+} from "@/components/site/ManagedBlog";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
-import type { MouseEvent } from "react";
 import articleHtml from "@/content/best-courses-after-mbbs-india.html?raw";
 
 const faqItems = [
@@ -32,82 +37,32 @@ const faqItems = [
 ];
 
 export const Route = createFileRoute("/blog/courses-after-mbbs-in-india")({
-  head: () => ({
-    meta: [
-      { title: "Courses After MBBS in India: Best Options for Doctors" },
-      {
-        name: "description",
-        content:
-          "Explore the best courses after MBBS in India, including MD, MS, DNB, fellowships, diplomas and non-clinical career options for doctors.",
-      },
-      { name: "robots", content: "index, follow" },
-      {
-        property: "og:title",
-        content: "Courses After MBBS in India: Best Options for Doctors",
-      },
-      {
-        property: "og:description",
-        content:
-          "Explore the best courses after MBBS in India, including MD, MS, DNB, fellowships, diplomas and non-clinical career options for doctors.",
-      },
-      { property: "og:type", content: "article" },
-      {
-        property: "og:url",
-        content: "https://www.dmhca.in/blog/courses-after-mbbs-in-india",
-      },
-      {
-        property: "og:image",
-        content: "https://www.dmhca.in/blog-images/best-courses-after-mbbs-india.webp",
-      },
-    ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "@id": "https://www.dmhca.in/blog/courses-after-mbbs-in-india#faq",
-          url: "https://www.dmhca.in/blog/courses-after-mbbs-in-india",
-          mainEntity: faqItems.map(({ question, answer }) => ({
-            "@type": "Question",
-            name: question,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: answer,
+  loader: () => loadManagedBlog("courses-after-mbbs-in-india"),
+  head: ({ loaderData }) => ({
+    ...blogHead(loaderData),
+    ...(loaderData?.original
+      ? {
+          scripts: [
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "@id": "https://www.dmhca.in/blog/courses-after-mbbs-in-india#faq",
+                url: "https://www.dmhca.in/blog/courses-after-mbbs-in-india",
+                mainEntity: faqItems.map(({ question, answer }) => ({
+                  "@type": "Question",
+                  name: question,
+                  acceptedAnswer: { "@type": "Answer", text: answer },
+                })),
+              }),
             },
-          })),
-        }),
-      },
-    ],
+          ],
+        }
+      : {}),
   }),
-  component: BlogContent,
+  component: ManagedBlog,
 });
-
-function handleSectionNavigation(event: MouseEvent<HTMLDivElement>) {
-  if (
-    event.defaultPrevented ||
-    event.button !== 0 ||
-    event.metaKey ||
-    event.ctrlKey ||
-    event.shiftKey ||
-    event.altKey ||
-    !(event.target instanceof Element)
-  ) {
-    return;
-  }
-
-  const link = event.target.closest('a[href^="#"]');
-  const href = link?.getAttribute("href");
-  if (!href || href === "#") return;
-
-  const heading = document.getElementById(href.slice(1));
-  if (!heading) return;
-
-  event.preventDefault();
-  heading.setAttribute("tabindex", "-1");
-  heading.focus({ preventScroll: true });
-  heading.scrollIntoView({ block: "start" });
-}
 
 function BlogContent() {
   return (

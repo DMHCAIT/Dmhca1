@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
+import type { AdminRole } from "./admin-role";
 
-export async function getAdminClient(accessToken: string) {
+export async function getAdminIdentity(accessToken: string) {
   const supabaseUrl = process.env.VITE_SUPABASE_URL;
   const anonKey = process.env.VITE_SUPABASE_ANON_KEY;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -25,10 +26,21 @@ export async function getAdminClient(accessToken: string) {
     throw new Error("We couldn't verify admin access. Please try again.");
   }
   const email = authData.user.email.toLowerCase();
-  const admin = admins?.find(
-    (entry) => entry.email?.toLowerCase() === email && ["admin", "moderator"].includes(entry.role),
-  );
-  if (!admin) {
+  const admin = admins?.find((entry) => entry.email?.toLowerCase() === email);
+  let role: AdminRole;
+  if (admin?.role === "admin" || admin?.role === "moderator") {
+    role = "full";
+  } else if (admin?.role === "content") {
+    role = "content";
+  } else {
+    throw new Error("You don't have permission to perform this admin operation.");
+  }
+  return { adminClient, role };
+}
+
+export async function getAdminClient(accessToken: string) {
+  const { adminClient, role } = await getAdminIdentity(accessToken);
+  if (role !== "full") {
     throw new Error("You don't have permission to perform this admin operation.");
   }
   return adminClient;

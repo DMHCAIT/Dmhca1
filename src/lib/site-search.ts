@@ -24,12 +24,6 @@ const pages = [
 ] as const;
 
 const contentPages = [
-  ...blogsList.map((blog) => ({
-    title: blog.title,
-    to: blog.href ?? `/blog/${blog.slug}`,
-    keywords: "blog blogs article",
-    description: "Blog article",
-  })),
   ...events.map((event) => ({
     title: event.title,
     to: `/events/${event.slug}`,
@@ -55,7 +49,11 @@ function normalize(value: string) {
     .trim();
 }
 
-export function searchSite(query: string, courses: readonly SearchCourse[]): SearchResult[] {
+export function searchSite(
+  query: string,
+  courses: readonly SearchCourse[],
+  blogs: readonly { title: string; slug: string; href?: string }[] = blogsList,
+): SearchResult[] {
   const normalizedQuery = normalize(query);
   if (!normalizedQuery) return [];
   const terms = normalizedQuery.split(" ");
@@ -77,7 +75,13 @@ export function searchSite(query: string, courses: readonly SearchCourse[]): Sea
       });
     }
   }
-  for (const page of contentPages) {
+  const blogPages = blogs.map((blog) => ({
+    title: blog.title,
+    to: blog.href ?? `/blog/${blog.slug}`,
+    keywords: "blog blogs article",
+    description: "Blog article",
+  }));
+  for (const page of [...blogPages, ...contentPages]) {
     if (matches(`${page.title} ${page.keywords}`)) {
       results.push({
         kind: "page",

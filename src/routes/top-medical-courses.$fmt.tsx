@@ -2,6 +2,7 @@ import { createFileRoute, Outlet, redirect, useLocation, useParams } from "@tans
 import { useEffect, useMemo, useState } from "react";
 import { CourseCatalogue } from "@/components/site/CourseCatalogue";
 import { categories } from "@/data/course-categories";
+import { specialtySeo } from "@/data/specialty-seo";
 import { type Course, courses } from "@/data/courses";
 import { fetchCoursesFromSupabase } from "@/lib/courses-remote";
 import { serializeJsonLd } from "@/lib/json-ld";
@@ -42,19 +43,21 @@ export const Route = createFileRoute("/top-medical-courses/$fmt")({
   },
   head: ({ params }) => {
     const formatName = formatMap[params.fmt];
-    const seo = formatSeo[params.fmt];
+    const seo = formatSeo[params.fmt] ?? specialtySeo[params.fmt];
     const specialty = categories.find((category) => category.slug === params.fmt);
-    const title = seo?.title ?? (specialty
-      ? `${specialty.name} Courses — DMHCA`
-      : `${formatName || "Courses"} — DMHCA`);
+    const title =
+      seo?.title ??
+      (specialty ? `${specialty.name} Courses — DMHCA` : `${formatName || "Courses"} — DMHCA`);
     return {
       meta: [
         { title },
         {
           name: "description",
-          content: seo?.description ?? (specialty
-            ? `Browse all ${specialty.name.toLowerCase()} courses across all formats.`
-            : `Browse ${(formatName || "medical courses").toLowerCase()} across every medical specialty.`),
+          content:
+            seo?.description ??
+            (specialty
+              ? `Browse all ${specialty.name.toLowerCase()} courses across all formats.`
+              : `Browse ${(formatName || "medical courses").toLowerCase()} across every medical specialty.`),
         },
       ],
     };

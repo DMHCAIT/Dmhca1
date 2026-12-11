@@ -22,6 +22,7 @@ import { Route as CityWiseMedicalCoursesRouteImport } from './routes/city-wise-m
 import { Route as ContactRedirectRouteImport } from './routes/contact-redirect'
 import { Route as ContactUsRouteImport } from './routes/contact-us'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as DifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRouteImport } from './routes/difference-between-fellowship-pg-diploma-for-doctors-india'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as FacultyRouteImport } from './routes/faculty'
@@ -36,6 +37,7 @@ import { Route as VerificationRouteImport } from './routes/verification'
 import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminApplicationsRouteImport } from './routes/admin.applications'
+import { Route as AdminBlogsRouteImport } from './routes/admin.blogs'
 import { Route as AdminCertificatesRouteImport } from './routes/admin.certificates'
 import { Route as AdminChatbotInquiriesRouteImport } from './routes/admin.chatbot-inquiries'
 import { Route as AdminCommentsRouteImport } from './routes/admin.comments'
@@ -50,8 +52,10 @@ import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
 import { Route as AdminSyncCoursesRouteImport } from './routes/admin/sync-courses'
 import { Route as AdminUsersRouteImport } from './routes/admin.users'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as BlogAyushHybridProgramsRouteImport } from './routes/blog.ayush-hybrid-programs'
 import { Route as BlogCoursesAfterMbbsInIndiaRouteImport } from './routes/blog.courses-after-mbbs-in-india'
+import { Route as BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRouteImport } from './routes/blog.difference-between-fellowship-pg-diploma-for-doctors-india'
 import { Route as BlogHowToBecomeACardiologistRouteImport } from './routes/blog.how-to-become-a-cardiologist'
 import { Route as BlogHowToBecomeACosmetologistRouteImport } from './routes/blog.how-to-become-a-cosmetologist'
 import { Route as BlogHowToBecomeADiabetologistRouteImport } from './routes/blog.how-to-become-a-diabetologist'
@@ -178,6 +182,12 @@ const DashboardRoute = DashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute =
+  DifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRouteImport.update({
+    id: '/difference-between-fellowship-pg-diploma-for-doctors-india',
+    path: '/difference-between-fellowship-pg-diploma-for-doctors-india',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const DisclaimerRoute = DisclaimerRouteImport.update({
   id: '/disclaimer',
   path: '/disclaimer',
@@ -246,6 +256,11 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
 const AdminApplicationsRoute = AdminApplicationsRouteImport.update({
   id: '/applications',
   path: '/applications',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminBlogsRoute = AdminBlogsRouteImport.update({
+  id: '/blogs',
+  path: '/blogs',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminCertificatesRoute = AdminCertificatesRouteImport.update({
@@ -318,6 +333,11 @@ const BlogIndexRoute = BlogIndexRouteImport.update({
   path: '/blog/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogAyushHybridProgramsRoute = BlogAyushHybridProgramsRouteImport.update({
   id: '/blog/ayush-hybrid-programs',
   path: '/blog/ayush-hybrid-programs',
@@ -327,6 +347,12 @@ const BlogCoursesAfterMbbsInIndiaRoute =
   BlogCoursesAfterMbbsInIndiaRouteImport.update({
     id: '/blog/courses-after-mbbs-in-india',
     path: '/blog/courses-after-mbbs-in-india',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute =
+  BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRouteImport.update({
+    id: '/blog/difference-between-fellowship-pg-diploma-for-doctors-india',
+    path: '/blog/difference-between-fellowship-pg-diploma-for-doctors-india',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogHowToBecomeACardiologistRoute =
@@ -674,6 +700,7 @@ export interface FileRoutesByFullPath {
   '/contact-redirect': typeof ContactRedirectRoute
   '/contact-us': typeof ContactUsRoute
   '/dashboard': typeof DashboardRoute
+  '/difference-between-fellowship-pg-diploma-for-doctors-india': typeof DifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute
   '/disclaimer': typeof DisclaimerRoute
   '/events': typeof EventsRouteWithChildren
   '/faculty': typeof FacultyRoute
@@ -687,6 +714,7 @@ export interface FileRoutesByFullPath {
   '/verification': typeof VerificationRouteWithChildren
   '/verify': typeof VerifyRouteWithChildren
   '/admin/applications': typeof AdminApplicationsRoute
+  '/admin/blogs': typeof AdminBlogsRoute
   '/admin/certificates': typeof AdminCertificatesRoute
   '/admin/chatbot-inquiries': typeof AdminChatbotInquiriesRoute
   '/admin/comments': typeof AdminCommentsRoute
@@ -700,8 +728,10 @@ export interface FileRoutesByFullPath {
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/sync-courses': typeof AdminSyncCoursesRoute
   '/admin/users': typeof AdminUsersRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/blog/ayush-hybrid-programs': typeof BlogAyushHybridProgramsRoute
   '/blog/courses-after-mbbs-in-india': typeof BlogCoursesAfterMbbsInIndiaRoute
+  '/blog/difference-between-fellowship-pg-diploma-for-doctors-india': typeof BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute
   '/blog/how-to-become-a-cardiologist': typeof BlogHowToBecomeACardiologistRoute
   '/blog/how-to-become-a-cosmetologist': typeof BlogHowToBecomeACosmetologistRoute
   '/blog/how-to-become-a-diabetologist': typeof BlogHowToBecomeADiabetologistRoute
@@ -778,6 +808,7 @@ export interface FileRoutesByTo {
   '/contact-redirect': typeof ContactRedirectRoute
   '/contact-us': typeof ContactUsRoute
   '/dashboard': typeof DashboardRoute
+  '/difference-between-fellowship-pg-diploma-for-doctors-india': typeof DifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute
   '/disclaimer': typeof DisclaimerRoute
   '/faculty': typeof FacultyRoute
   '/fellowship': typeof FellowshipRoute
@@ -790,6 +821,7 @@ export interface FileRoutesByTo {
   '/verification': typeof VerificationRouteWithChildren
   '/verify': typeof VerifyRouteWithChildren
   '/admin/applications': typeof AdminApplicationsRoute
+  '/admin/blogs': typeof AdminBlogsRoute
   '/admin/certificates': typeof AdminCertificatesRoute
   '/admin/chatbot-inquiries': typeof AdminChatbotInquiriesRoute
   '/admin/comments': typeof AdminCommentsRoute
@@ -803,8 +835,10 @@ export interface FileRoutesByTo {
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/sync-courses': typeof AdminSyncCoursesRoute
   '/admin/users': typeof AdminUsersRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/blog/ayush-hybrid-programs': typeof BlogAyushHybridProgramsRoute
   '/blog/courses-after-mbbs-in-india': typeof BlogCoursesAfterMbbsInIndiaRoute
+  '/blog/difference-between-fellowship-pg-diploma-for-doctors-india': typeof BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute
   '/blog/how-to-become-a-cardiologist': typeof BlogHowToBecomeACardiologistRoute
   '/blog/how-to-become-a-cosmetologist': typeof BlogHowToBecomeACosmetologistRoute
   '/blog/how-to-become-a-diabetologist': typeof BlogHowToBecomeADiabetologistRoute
@@ -883,6 +917,7 @@ export interface FileRoutesById {
   '/contact-redirect': typeof ContactRedirectRoute
   '/contact-us': typeof ContactUsRoute
   '/dashboard': typeof DashboardRoute
+  '/difference-between-fellowship-pg-diploma-for-doctors-india': typeof DifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute
   '/disclaimer': typeof DisclaimerRoute
   '/events': typeof EventsRouteWithChildren
   '/faculty': typeof FacultyRoute
@@ -896,6 +931,7 @@ export interface FileRoutesById {
   '/verification': typeof VerificationRouteWithChildren
   '/verify': typeof VerifyRouteWithChildren
   '/admin/applications': typeof AdminApplicationsRoute
+  '/admin/blogs': typeof AdminBlogsRoute
   '/admin/certificates': typeof AdminCertificatesRoute
   '/admin/chatbot-inquiries': typeof AdminChatbotInquiriesRoute
   '/admin/comments': typeof AdminCommentsRoute
@@ -909,8 +945,10 @@ export interface FileRoutesById {
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/sync-courses': typeof AdminSyncCoursesRoute
   '/admin/users': typeof AdminUsersRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/blog/ayush-hybrid-programs': typeof BlogAyushHybridProgramsRoute
   '/blog/courses-after-mbbs-in-india': typeof BlogCoursesAfterMbbsInIndiaRoute
+  '/blog/difference-between-fellowship-pg-diploma-for-doctors-india': typeof BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute
   '/blog/how-to-become-a-cardiologist': typeof BlogHowToBecomeACardiologistRoute
   '/blog/how-to-become-a-cosmetologist': typeof BlogHowToBecomeACosmetologistRoute
   '/blog/how-to-become-a-diabetologist': typeof BlogHowToBecomeADiabetologistRoute
@@ -990,6 +1028,7 @@ export interface FileRouteTypes {
     | '/contact-redirect'
     | '/contact-us'
     | '/dashboard'
+    | '/difference-between-fellowship-pg-diploma-for-doctors-india'
     | '/disclaimer'
     | '/events'
     | '/faculty'
@@ -1003,6 +1042,7 @@ export interface FileRouteTypes {
     | '/verification'
     | '/verify'
     | '/admin/applications'
+    | '/admin/blogs'
     | '/admin/certificates'
     | '/admin/chatbot-inquiries'
     | '/admin/comments'
@@ -1016,8 +1056,10 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/admin/sync-courses'
     | '/admin/users'
+    | '/blog/$slug'
     | '/blog/ayush-hybrid-programs'
     | '/blog/courses-after-mbbs-in-india'
+    | '/blog/difference-between-fellowship-pg-diploma-for-doctors-india'
     | '/blog/how-to-become-a-cardiologist'
     | '/blog/how-to-become-a-cosmetologist'
     | '/blog/how-to-become-a-diabetologist'
@@ -1094,6 +1136,7 @@ export interface FileRouteTypes {
     | '/contact-redirect'
     | '/contact-us'
     | '/dashboard'
+    | '/difference-between-fellowship-pg-diploma-for-doctors-india'
     | '/disclaimer'
     | '/faculty'
     | '/fellowship'
@@ -1106,6 +1149,7 @@ export interface FileRouteTypes {
     | '/verification'
     | '/verify'
     | '/admin/applications'
+    | '/admin/blogs'
     | '/admin/certificates'
     | '/admin/chatbot-inquiries'
     | '/admin/comments'
@@ -1119,8 +1163,10 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/admin/sync-courses'
     | '/admin/users'
+    | '/blog/$slug'
     | '/blog/ayush-hybrid-programs'
     | '/blog/courses-after-mbbs-in-india'
+    | '/blog/difference-between-fellowship-pg-diploma-for-doctors-india'
     | '/blog/how-to-become-a-cardiologist'
     | '/blog/how-to-become-a-cosmetologist'
     | '/blog/how-to-become-a-diabetologist'
@@ -1198,6 +1244,7 @@ export interface FileRouteTypes {
     | '/contact-redirect'
     | '/contact-us'
     | '/dashboard'
+    | '/difference-between-fellowship-pg-diploma-for-doctors-india'
     | '/disclaimer'
     | '/events'
     | '/faculty'
@@ -1211,6 +1258,7 @@ export interface FileRouteTypes {
     | '/verification'
     | '/verify'
     | '/admin/applications'
+    | '/admin/blogs'
     | '/admin/certificates'
     | '/admin/chatbot-inquiries'
     | '/admin/comments'
@@ -1224,8 +1272,10 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/admin/sync-courses'
     | '/admin/users'
+    | '/blog/$slug'
     | '/blog/ayush-hybrid-programs'
     | '/blog/courses-after-mbbs-in-india'
+    | '/blog/difference-between-fellowship-pg-diploma-for-doctors-india'
     | '/blog/how-to-become-a-cardiologist'
     | '/blog/how-to-become-a-cosmetologist'
     | '/blog/how-to-become-a-diabetologist'
@@ -1304,6 +1354,7 @@ export interface RootRouteChildren {
   ContactRedirectRoute: typeof ContactRedirectRoute
   ContactUsRoute: typeof ContactUsRoute
   DashboardRoute: typeof DashboardRoute
+  DifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute: typeof DifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute
   DisclaimerRoute: typeof DisclaimerRoute
   EventsRoute: typeof EventsRouteWithChildren
   FacultyRoute: typeof FacultyRoute
@@ -1316,8 +1367,10 @@ export interface RootRouteChildren {
   TestPageRoute: typeof TestPageRoute
   VerificationRoute: typeof VerificationRouteWithChildren
   VerifyRoute: typeof VerifyRouteWithChildren
+  BlogSlugRoute: typeof BlogSlugRoute
   BlogAyushHybridProgramsRoute: typeof BlogAyushHybridProgramsRoute
   BlogCoursesAfterMbbsInIndiaRoute: typeof BlogCoursesAfterMbbsInIndiaRoute
+  BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute: typeof BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute
   BlogHowToBecomeACardiologistRoute: typeof BlogHowToBecomeACardiologistRoute
   BlogHowToBecomeACosmetologistRoute: typeof BlogHowToBecomeACosmetologistRoute
   BlogHowToBecomeADiabetologistRoute: typeof BlogHowToBecomeADiabetologistRoute
@@ -1469,6 +1522,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/difference-between-fellowship-pg-diploma-for-doctors-india': {
+      id: '/difference-between-fellowship-pg-diploma-for-doctors-india'
+      path: '/difference-between-fellowship-pg-diploma-for-doctors-india'
+      fullPath: '/difference-between-fellowship-pg-diploma-for-doctors-india'
+      preLoaderRoute: typeof DifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/disclaimer': {
       id: '/disclaimer'
       path: '/disclaimer'
@@ -1565,6 +1625,13 @@ declare module '@tanstack/react-router' {
       path: '/applications'
       fullPath: '/admin/applications'
       preLoaderRoute: typeof AdminApplicationsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/blogs': {
+      id: '/admin/blogs'
+      path: '/blogs'
+      fullPath: '/admin/blogs'
+      preLoaderRoute: typeof AdminBlogsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/certificates': {
@@ -1665,6 +1732,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/ayush-hybrid-programs': {
       id: '/blog/ayush-hybrid-programs'
       path: '/blog/ayush-hybrid-programs'
@@ -1677,6 +1751,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/courses-after-mbbs-in-india'
       fullPath: '/blog/courses-after-mbbs-in-india'
       preLoaderRoute: typeof BlogCoursesAfterMbbsInIndiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/difference-between-fellowship-pg-diploma-for-doctors-india': {
+      id: '/blog/difference-between-fellowship-pg-diploma-for-doctors-india'
+      path: '/blog/difference-between-fellowship-pg-diploma-for-doctors-india'
+      fullPath: '/blog/difference-between-fellowship-pg-diploma-for-doctors-india'
+      preLoaderRoute: typeof BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/how-to-become-a-cardiologist': {
@@ -2104,6 +2185,7 @@ declare module '@tanstack/react-router' {
 
 interface AdminRouteChildren {
   AdminApplicationsRoute: typeof AdminApplicationsRoute
+  AdminBlogsRoute: typeof AdminBlogsRoute
   AdminCertificatesRoute: typeof AdminCertificatesRoute
   AdminChatbotInquiriesRoute: typeof AdminChatbotInquiriesRoute
   AdminCommentsRoute: typeof AdminCommentsRoute
@@ -2122,6 +2204,7 @@ interface AdminRouteChildren {
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminApplicationsRoute: AdminApplicationsRoute,
+  AdminBlogsRoute: AdminBlogsRoute,
   AdminCertificatesRoute: AdminCertificatesRoute,
   AdminChatbotInquiriesRoute: AdminChatbotInquiriesRoute,
   AdminCommentsRoute: AdminCommentsRoute,
@@ -2201,6 +2284,8 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRedirectRoute: ContactRedirectRoute,
   ContactUsRoute: ContactUsRoute,
   DashboardRoute: DashboardRoute,
+  DifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute:
+    DifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute,
   DisclaimerRoute: DisclaimerRoute,
   EventsRoute: EventsRouteWithChildren,
   FacultyRoute: FacultyRoute,
@@ -2213,8 +2298,11 @@ const rootRouteChildren: RootRouteChildren = {
   TestPageRoute: TestPageRoute,
   VerificationRoute: VerificationRouteWithChildren,
   VerifyRoute: VerifyRouteWithChildren,
+  BlogSlugRoute: BlogSlugRoute,
   BlogAyushHybridProgramsRoute: BlogAyushHybridProgramsRoute,
   BlogCoursesAfterMbbsInIndiaRoute: BlogCoursesAfterMbbsInIndiaRoute,
+  BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute:
+    BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute,
   BlogHowToBecomeACardiologistRoute: BlogHowToBecomeACardiologistRoute,
   BlogHowToBecomeACosmetologistRoute: BlogHowToBecomeACosmetologistRoute,
   BlogHowToBecomeADiabetologistRoute: BlogHowToBecomeADiabetologistRoute,

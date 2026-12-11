@@ -166,7 +166,7 @@ function AdminChatbotInquiries() {
   }
 
   return (
-    <div className="p-6 bg-gray-50 dark:bg-slate-950 min-h-screen">
+    <div>
       {/* Header */}
       <div className="mb-6 flex justify-between items-center">
         <div>
@@ -194,7 +194,7 @@ function AdminChatbotInquiries() {
               onClick={() => setFilter(status as any)}
               className={`px-4 py-2 rounded-lg font-medium transition ${
                 filter === status
-                  ? "bg-gold text-navy-deep"
+                  ? "bg-[#800020] text-white"
                   : "bg-white dark:bg-slate-800 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-slate-700"
               }`}
             >
@@ -379,7 +379,7 @@ function AdminChatbotInquiries() {
               <button
                 onClick={() => updateNotes(selectedInquiry.id)}
                 disabled={updating === selectedInquiry.id}
-                className="mt-2 w-full bg-gold text-navy-deep px-4 py-2 rounded-lg font-semibold hover:bg-yellow-400 transition disabled:opacity-50"
+                className="mt-2 w-full bg-[#800020] text-white px-4 py-2 rounded-lg font-semibold hover:bg-[#660019] transition disabled:opacity-50"
               >
                 Save Notes
               </button>

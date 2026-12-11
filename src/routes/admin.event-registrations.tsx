@@ -123,7 +123,7 @@ function AdminEventRegistrations() {
   const currentEvent = availableEvents.find((e) => e.slug === selectedEventSlug);
 
   return (
-    <div className="space-y-6 p-6">
+    <div className="space-y-6">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold text-navy-deep">Event Registrations</h1>
@@ -172,7 +172,7 @@ function AdminEventRegistrations() {
             onClick={() => setFilter(value)}
             className={`rounded-lg px-4 py-2 text-sm font-medium transition ${
               filter === value
-                ? "bg-gold text-navy-deep"
+                ? "bg-[#800020] text-white"
                 : "border border-gray-200 bg-white text-gray-700 hover:bg-gray-50"
             }`}
           >

@@ -161,7 +161,7 @@ function AdminApplications() {
   }
 
   return (
-    <div className="p-6 bg-gray-50 min-h-screen">
+    <div>
       <div className="mb-6 flex justify-between items-center">
         <h1 className="text-3xl font-bold text-navy-deep">📝 Course Applications</h1>
         <p className="text-sm text-gray-600">Total: {applications.length}</p>
@@ -175,7 +175,7 @@ function AdminApplications() {
             onClick={() => setFilter(status as any)}
             className={`px-4 py-2 rounded-lg font-medium transition ${
               filter === status
-                ? "bg-gold text-navy-deep"
+                ? "bg-[#800020] text-white"
                 : "bg-white text-gray-700 border border-gray-300"
             }`}
           >
@@ -315,7 +315,7 @@ function AdminApplications() {
               <button
                 onClick={() => updateNotes(selectedApp.id)}
                 disabled={updating === selectedApp.id}
-                className="mt-2 w-full bg-gold text-navy-deep px-4 py-2 rounded-lg font-semibold hover:bg-yellow-400 transition disabled:opacity-50"
+                className="mt-2 w-full bg-[#800020] text-white px-4 py-2 rounded-lg font-semibold hover:bg-[#660019] transition disabled:opacity-50"
               >
                 Save Notes
               </button>

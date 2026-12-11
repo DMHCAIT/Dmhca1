@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { getCategory, relatedCourses, formatINR, type Course } from "@/data/courses";
 import { getCoursePage } from "@/lib/course-pricing.function";
+import { courseSearchMetadata } from "@/lib/course-seo";
 import { CourseCard } from "@/components/site/CourseCard";
 import CourseDetail from "@/components/site/CourseDetail";
 
@@ -35,43 +36,50 @@ export const Route = createFileRoute("/courses/$slug")({
     const course = getCourse(params.slug);
     if (!course) throw notFound();
     return {
-      course,
+      course: { ...course, ...page?.searchMetadata },
       slug: params.slug,
       fromDb: false,
       quote: page?.quote ?? null,
       pricingError: page?.pricingError ?? pricingError,
     };
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.course.title} — DMHCA` },
-          { name: "description", content: loaderData.course.overview?.slice(0, 160) || "" },
-          { property: "og:title", content: loaderData.course.title },
-          { property: "og:description", content: loaderData.course.overview?.slice(0, 200) || "" },
-          { property: "og:type", content: "website" },
-          { property: "og:image", content: loaderData.course.image || loaderData.course.heroImage },
-          { property: "og:image:width", content: "1200" },
-          { property: "og:image:height", content: "630" },
-          { name: "twitter:card", content: "summary_large_image" },
-          { name: "twitter:title", content: loaderData.course.title },
-          { name: "twitter:description", content: loaderData.course.overview?.slice(0, 160) || "" },
-          {
-            name: "twitter:image",
-            content: loaderData.course.image || loaderData.course.heroImage,
-          },
-        ]
-      : [],
-    links: loaderData
-      ? [
-          {
-            rel: "preload",
-            as: "image",
-            href: loaderData.course.image || loaderData.course.heroImage,
-          },
-        ]
-      : [],
-  }),
+  head: ({ loaderData }) => {
+    const seo = loaderData ? courseSearchMetadata(loaderData.course) : null;
+    return {
+      meta:
+        loaderData && seo
+          ? [
+              { title: seo.title },
+              { name: "description", content: seo.description },
+              { property: "og:title", content: seo.socialTitle },
+              { property: "og:description", content: seo.socialDescription },
+              { property: "og:type", content: "website" },
+              {
+                property: "og:image",
+                content: loaderData.course.image || loaderData.course.heroImage,
+              },
+              { property: "og:image:width", content: "1200" },
+              { property: "og:image:height", content: "630" },
+              { name: "twitter:card", content: "summary_large_image" },
+              { name: "twitter:title", content: seo.socialTitle },
+              { name: "twitter:description", content: seo.twitterDescription },
+              {
+                name: "twitter:image",
+                content: loaderData.course.image || loaderData.course.heroImage,
+              },
+            ]
+          : [],
+      links: loaderData
+        ? [
+            {
+              rel: "preload",
+              as: "image",
+              href: loaderData.course.image || loaderData.course.heroImage,
+            },
+          ]
+        : [],
+    };
+  },
   notFoundComponent: () => (
     <div className="container-x py-24 text-center">
       <h1 className="font-display text-3xl text-navy-deep">Course not found</h1>

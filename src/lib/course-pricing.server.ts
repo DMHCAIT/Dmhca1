@@ -32,34 +32,47 @@ export async function loadCoursePage(slug: string) {
   );
   const { data: record, error } = await db
     .from("courses")
-    .select("slug, title, price, testimonials, image_url, sample_certificate_url")
+    .select(
+      "slug, title, price, testimonials, image_url, sample_certificate_url, meta_title, meta_description",
+    )
     .ilike("slug", slug)
     .maybeSingle();
   if (error) throw new Error("Unable to load course pricing");
   if (!record) throw new Error("Course not found. Please choose a course from the catalogue.");
   const details: Partial<Course> | null =
     typeof record.testimonials === "string" ? JSON.parse(record.testimonials) : record.testimonials;
+  const searchMetadata = {
+    seoTitle: record.meta_title ?? undefined,
+    seoDescription: record.meta_description ?? undefined,
+  };
   const course = details?.title
     ? {
         ...details,
         slug: record.slug,
         sampleCertificateUrl: record.sample_certificate_url ?? null,
+        ...searchMetadata,
       }
     : null;
   if (!currency) {
     return {
       course,
+      searchMetadata,
       quote: null,
       pricingError: "Unable to determine pricing country. Please contact support.",
     };
   }
   // Invalid/missing fees must not prevent the course content from rendering.
   try {
-    return { course, quote: quoteFromRecord(record, details, currency), pricingError: null };
+    return {
+      course,
+      searchMetadata,
+      quote: quoteFromRecord(record, details, currency),
+      pricingError: null,
+    };
   } catch (error) {
     if (!(error instanceof Error)) throw error;
     console.error("Unable to calculate course page pricing:", error);
-    return { course, quote: null, pricingError: error.message };
+    return { course, searchMetadata, quote: null, pricingError: error.message };
   }
 }
 

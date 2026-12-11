@@ -1,17 +1,11 @@
+import { blogHead, loadManagedBlog, ManagedBlog } from "@/components/site/ManagedBlog";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, BookOpen, Clock, Users, Award, TrendingUp } from "lucide-react";
 
 export const Route = createFileRoute("/blog/how-to-become-an-obstetrician-gynecologist")({
-  head: () => ({
-    meta: [
-      { title: "How to Become an Obstetrician-Gynecologist — DMHCA" },
-      {
-        name: "description",
-        content: "Step-by-step guide to becoming a obstetrician-gynecologist in India.",
-      },
-    ],
-  }),
-  component: BlogContent,
+  loader: () => loadManagedBlog("how-to-become-an-obstetrician-gynecologist"),
+  head: ({ loaderData }) => blogHead(loaderData),
+  component: ManagedBlog,
 });
 
 function BlogContent() {

@@ -1,9 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 import { ResourceHero } from "@/components/site/ResourceHero";
-import { blogsList } from "@/data/blogs";
+import { getBlogs } from "@/lib/blogs.function";
+import { useBlogRefresh } from "@/hooks/useBlogRefresh";
 
 export const Route = createFileRoute("/blog/")({
+  loader: () => getBlogs(),
   head: () => ({
     meta: [
       { title: "Medical Blogs — DMHCA" },
@@ -17,32 +19,9 @@ export const Route = createFileRoute("/blog/")({
   component: BlogsListing,
 });
 
-const blogImages: Record<string, string> = {
-  "ayush-hybrid-programs": "ayush_doctor_blog.webp",
-  "how-to-crack-neet-pg": "How-to-Crack-NEET-PG.webp",
-  "courses-after-mbbs-in-india": "best-courses-after-mbbs-india-mobile.webp",
-  "scope-of-cardiology": "Scope-of-Cardiology.webp",
-  "scope-of-obstetrics-and-gynecology": "Scope-of-Obstetrics-and-Gynecology.webp",
-  "scope-of-cosmetology": "Scope-of-Cosmetology.webp",
-  "scope-of-paediatrics": "Scope-of-Paediatrics.webp",
-  "scope-of-oncology": "Scope-of-Oncology.webp",
-  "scope-of-neurology": "Scope-of-Neurology.webp",
-  "scope-of-echocardiography": "Scope-of-Echocardiography.webp",
-  "scope-of-diabetology": "Scope-of-Diabetology.webp",
-  "scope-of-endocrinology": "Scope-of-Endocrinology.webp",
-  "how-to-become-a-radiologist": "How-to-Become-a-Radiologist.webp",
-  "how-to-become-a-cardiologist": "How-to-Become-a-Cardiologist.webp",
-  "how-to-become-a-cosmetologist": "How-to-Become-a-Cosmetologist.webp",
-  "how-to-become-an-oncologist": "How-to-Become-an-Oncologist.webp",
-  "how-to-become-a-neurologist": "How-to-Become-a-Neurologist.webp",
-  "how-to-become-a-diabetologist": "How-to-Become-a-Diabetologist.webp",
-  "how-to-become-an-endocrinologist": "How-to-Become-an-Endocrinologist.webp",
-  "how-to-become-an-embryologist": "How-to-Become-an-Embryologist.webp",
-  "how-to-become-a-pediatrician": "How-to-Become-a-Pediatrician.webp",
-  "how-to-become-an-obstetrician-gynecologist": "How-to-Become-an-Obstetrician-Gynecologist.webp",
-};
-
 function BlogsListing() {
+  useBlogRefresh();
+  const { blogs: blogsList, unavailable } = Route.useLoaderData();
   return (
     <div className="home-page resource-page resource-blogs-page min-h-screen">
       {/* Hero Section */}
@@ -60,22 +39,30 @@ function BlogsListing() {
       {/* Blogs Grid */}
       <section className="py-16 bg-white">
         <div className="container-x">
+          {unavailable && (
+            <p role="alert" className="mb-6 text-red-700">
+              Some articles may be unavailable. Please try again later.
+            </p>
+          )}
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {blogsList.map((blog) => (
               <Link
                 key={blog.slug}
-                to={blog.href ?? `/blog/${blog.slug}`}
+                to="/blog/$slug"
+                params={{ slug: blog.slug }}
                 className="resource-card group flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition hover:-translate-y-1"
               >
                 <div className="aspect-[2/1] overflow-hidden bg-[#f8f9fc]">
-                  <img
-                    src={`/blog-images/${blogImages[blog.slug]}`}
-                    alt={blog.imageAlt ?? blog.title}
-                    width={1024}
-                    height={512}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
+                  {blog.image_url && (
+                    <img
+                      src={blog.image_url}
+                      alt={blog.image_alt || blog.title}
+                      width={1024}
+                      height={512}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  )}
                 </div>
                 <div className="flex flex-1 flex-col p-5">
                   <span className="mb-3 text-sm font-medium text-[#800020]">

@@ -1,18 +1,11 @@
+import { blogHead, loadManagedBlog, ManagedBlog } from "@/components/site/ManagedBlog";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, BookOpen, Clock, Users, Award, TrendingUp } from "lucide-react";
 
 export const Route = createFileRoute("/blog/scope-of-neurology")({
-  head: () => ({
-    meta: [
-      { title: "Scope of Neurology in India — DMHCA" },
-      {
-        name: "description",
-        content:
-          "Career opportunities and advancement in neurology and neurological specialization.",
-      },
-    ],
-  }),
-  component: BlogContent,
+  loader: () => loadManagedBlog("scope-of-neurology"),
+  head: ({ loaderData }) => blogHead(loaderData),
+  component: ManagedBlog,
 });
 
 function BlogContent() {

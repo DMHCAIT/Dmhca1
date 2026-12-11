@@ -1,20 +1,11 @@
+import { blogHead, loadManagedBlog, ManagedBlog } from "@/components/site/ManagedBlog";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, BookOpen, Clock, Users, Award, TrendingUp } from "lucide-react";
 
 export const Route = createFileRoute("/blog/scope-of-obstetrics-and-gynecology")({
-  head: () => ({
-    meta: [
-      {
-        title: "Scope of Obstetrics and Gynecology: Career Opportunities & Specializations — DMHCA",
-      },
-      {
-        name: "description",
-        content:
-          "Explore diverse career opportunities in OB-GYN. Learn about clinical practice, specializations, research, and earning potential in women's health medical specialty.",
-      },
-    ],
-  }),
-  component: BlogContent,
+  loader: () => loadManagedBlog("scope-of-obstetrics-and-gynecology"),
+  head: ({ loaderData }) => blogHead(loaderData),
+  component: ManagedBlog,
 });
 
 function BlogContent() {

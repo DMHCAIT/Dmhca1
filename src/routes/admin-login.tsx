@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { supabaseClient } from "@/lib/supabase";
+import { verifyAdminAccess } from "@/lib/admin-access.function";
 import { LogIn } from "lucide-react";
 
 export const Route = createFileRoute("/admin-login")({
@@ -32,6 +33,15 @@ function AdminLogin() {
       } else if (!data.session?.access_token || !data.session.user) {
         setError("Sign-in did not create a session. Please try again.");
       } else {
+        try {
+          await verifyAdminAccess({ data: { accessToken: data.session.access_token } });
+        } catch (accessError) {
+          console.error("Admin access check failed:", accessError);
+          const { error: signOutError } = await supabaseClient.auth.signOut({ scope: "local" });
+          if (signOutError) console.error("Could not clear the rejected session:", signOutError);
+          setError("Could not verify admin access. Check your permissions and try again.");
+          return;
+        }
         window.location.href = "/admin";
       }
     } catch (err) {
@@ -43,52 +53,74 @@ function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-navy-deep to-blue-900 flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-white rounded-lg shadow-lg p-8">
-        <div className="flex items-center justify-center gap-2 mb-6">
-          <LogIn className="w-6 h-6 text-gold" />
+    <div className="min-h-screen bg-gradient-to-br from-[#0b1932] via-[#142541] to-[#37233d] flex items-center justify-center p-4">
+      <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl sm:p-10">
+        <div className="mb-8">
+          <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#800020] text-white">
+            <LogIn className="h-6 w-6" />
+          </div>
+          <p className="mb-2 text-sm font-semibold text-[#9a3953]">DMHCA workspace</p>
           <h1 className="text-2xl font-bold text-navy-deep">Admin Login</h1>
+          <p className="mt-2 text-sm text-slate-500">Sign in to manage your admin workspace.</p>
         </div>
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-navy-deep mb-2">Email</label>
+            <label htmlFor="admin-email" className="block text-sm font-medium text-navy-deep mb-2">
+              Email
+            </label>
             <input
+              id="admin-email"
               type="email"
+              autoComplete="username"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:outline-none"
+              className="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 focus:border-[#800020] focus:ring-2 focus:ring-[#800020]/20 focus:outline-none"
               placeholder="admin@example.com"
               required
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-navy-deep mb-2">Password</label>
+            <label
+              htmlFor="admin-password"
+              className="block text-sm font-medium text-navy-deep mb-2"
+            >
+              Password
+            </label>
             <input
+              id="admin-password"
               type="password"
+              autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:outline-none"
+              className="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 focus:border-[#800020] focus:ring-2 focus:ring-[#800020]/20 focus:outline-none"
               placeholder="••••••••"
               required
             />
           </div>
 
-          {error && <div className="p-3 bg-red-50 text-red-700 rounded-lg text-sm">{error}</div>}
+          {error && (
+            <div role="alert" className="p-3 bg-red-50 text-red-700 rounded-lg text-sm">
+              {error}
+            </div>
+          )}
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full px-4 py-2 bg-gold text-navy-deep rounded-lg font-semibold hover:bg-yellow-400 transition disabled:opacity-50"
+            className="w-full rounded-xl bg-[#800020] px-4 py-3 font-semibold text-white transition hover:bg-[#660019] disabled:opacity-50"
           >
             {loading ? "Signing in..." : "Sign In"}
           </button>
         </form>
 
-        <p className="text-xs text-gray-600 text-center mt-4">
-          Use your Supabase credentials to access the admin panel.
-        </p>
+        <a
+          href="/"
+          className="mt-6 block text-center text-sm font-medium text-slate-500 hover:text-[#800020]"
+        >
+          Back to website
+        </a>
       </div>
     </div>
   );

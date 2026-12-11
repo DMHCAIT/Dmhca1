@@ -113,22 +113,28 @@ function AdminMessages() {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-start">
+      <div className="flex flex-wrap justify-between gap-3">
         <div>
+          <p className="mb-2 text-sm font-semibold text-[#9a3953]">Inbox</p>
           <h1 className="text-3xl font-bold text-navy-deep">Contact Messages</h1>
-          <p className="text-gray-600 mt-2">Total: {messages.length} messages</p>
+          <p className="text-gray-600 mt-2">Review and manage contact form enquiries.</p>
         </div>
+        <span className="self-start rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600">
+          {messages.length} {messages.length === 1 ? "message" : "messages"} shown
+        </span>
       </div>
 
-      <div className="flex gap-2 flex-wrap">
+      <div aria-label="Filter messages" className="flex gap-2 flex-wrap">
         {(["all", "new", "reviewed", "responded"] as const).map((f) => (
           <button
             key={f}
+            type="button"
+            aria-pressed={filter === f}
             onClick={() => setFilter(f)}
-            className={`px-4 py-2 rounded-lg font-medium transition ${
+            className={`px-4 py-2 rounded-xl text-sm font-medium transition ${
               filter === f
-                ? "bg-gold text-navy-deep"
-                : "bg-white text-gray-700 border border-gray-300"
+                ? "bg-[#800020] text-white"
+                : "bg-white text-gray-700 border border-slate-200 hover:bg-slate-50"
             }`}
           >
             {f.charAt(0).toUpperCase() + f.slice(1)}
@@ -137,7 +143,7 @@ function AdminMessages() {
       </div>
 
       {messages.length === 0 ? (
-        <div className="bg-white rounded-lg shadow p-12 text-center">
+        <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center shadow-sm">
           <p className="text-gray-600">No messages found</p>
         </div>
       ) : (
@@ -145,11 +151,11 @@ function AdminMessages() {
           {messages.map((message) => (
             <div
               key={message.id}
-              className="bg-white rounded-lg shadow p-6 hover:shadow-md transition"
+              className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm transition hover:shadow-md sm:p-6"
             >
-              <div className="flex justify-between items-start mb-3">
-                <div className="flex-1">
-                  <div className="flex items-center gap-3 mb-1">
+              <div className="flex justify-between items-start gap-3 mb-4">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-3 mb-1">
                     <h3 className="font-semibold text-navy-deep">{message.name}</h3>
                     <span
                       className={`text-xs px-2 py-1 rounded-full font-medium ${getStatusColor(message.status)}`}
@@ -157,9 +163,9 @@ function AdminMessages() {
                       {message.status}
                     </span>
                   </div>
-                  <div className="flex items-center gap-4 mt-2 text-sm text-gray-600 flex-wrap">
-                    <div className="flex items-center gap-1">
-                      <Mail className="w-4 h-4" />
+                  <div className="flex items-center gap-x-4 gap-y-2 mt-2 text-sm text-gray-600 flex-wrap">
+                    <div className="flex min-w-0 items-center gap-1.5 break-all">
+                      <Mail className="w-4 h-4 shrink-0" />
                       {message.email}
                     </div>
                     <div className="flex items-center gap-1">
@@ -176,21 +182,22 @@ function AdminMessages() {
                 <button
                   onClick={() => deleteMessage(message.id)}
                   disabled={deleting === message.id}
+                  aria-label={`Delete message from ${message.name}`}
                   className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition disabled:opacity-50"
                 >
                   <Trash2 className="w-5 h-5" />
                 </button>
               </div>
 
-              <div className="mb-4 p-3 bg-gray-50 rounded-lg">
-                <p className="text-gray-700">{message.message}</p>
+              <div className="mb-4 p-4 bg-slate-50 rounded-xl">
+                <p className="whitespace-pre-wrap break-words text-gray-700">{message.message}</p>
                 {message.course && (
                   <p className="text-sm text-gray-600 mt-2">Course: {message.course}</p>
                 )}
               </div>
 
               <CrmDeliveryDetails enquiry={message} />
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <button
                   onClick={() => updateStatus(message.id, "reviewed")}
                   disabled={updating === message.id || message.status === "reviewed"}
