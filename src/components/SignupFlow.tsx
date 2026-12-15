@@ -6,7 +6,6 @@ import { Loader2, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { sendOTP } from "@/routes/api/send-otp";
 import { verifyOTP } from "@/routes/api/verify-otp";
 import { saveSignup } from "@/routes/api/save-signup";
-import { saveLogin } from "@/routes/api/save-login";
 
 const titleLogo = "/titlelogo-96.webp";
 
@@ -139,20 +138,6 @@ export function SignupFlow({ isOpen, onClose, onSuccess, onSwitchToLogin }) {
         });
       } catch (signupError) {
         console.warn("Warning: Could not save signup to database:", signupError);
-      }
-
-      // Save login data to database
-      try {
-        await saveLogin({
-          data: {
-            userId: data.userId,
-            email: formData.email,
-            fullName: formData.full_name,
-            token: data.token,
-          },
-        });
-      } catch (loginError) {
-        console.warn("Warning: Could not save login to database:", loginError);
       }
 
       // Call onSuccess AFTER verification completes

@@ -181,7 +181,7 @@ function EventDetailPage() {
                       key={speaker.name}
                       className="flex items-start gap-4 rounded-xl border border-[#29334a]/15 bg-[#f8f9fc] p-5 sm:gap-5"
                     >
-                      <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#f7cbd7]/25 text-[#800020] sm:h-20 sm:w-20">
+                      <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#800020]/5 text-[#800020] sm:h-20 sm:w-20">
                         {speaker.image ? (
                           <img
                             src={speaker.image}
@@ -216,7 +216,7 @@ function EventDetailPage() {
               <ContentSection id="learning" title="What you'll learn">
                 <ul className="grid gap-4 sm:grid-cols-2">
                   {event.whatYouLearn.map((item) => (
-                    <li key={item} className="flex gap-3 rounded-xl bg-[#f7cbd7]/70 p-4">
+                    <li key={item} className="flex gap-3 rounded-xl bg-[#800020]/10 p-4">
                       <Check
                         className="mt-0.5 h-5 w-5 shrink-0 text-[#800020]"
                         aria-hidden="true"
@@ -259,7 +259,7 @@ function EventDetailPage() {
 
           <aside aria-label="Registration and sharing" className="space-y-5 lg:sticky lg:top-28">
             <section className={`${panelClass} overflow-hidden shadow-sm`}>
-              <div className="border-b border-[#29334a]/15 bg-[#f7cbd7]/60 p-6">
+              <div className="border-b border-[#29334a]/15 bg-[#800020]/10 p-6">
                 <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#800020]">
                   {event.registrationPending ? "Registration" : "Event information"}
                 </p>

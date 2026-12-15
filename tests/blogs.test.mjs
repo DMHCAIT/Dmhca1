@@ -3,7 +3,13 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { load } from "cheerio";
 import { sanitizeBlogContent } from "../src/lib/blog-sanitize.ts";
-import { blogArticleImage, blogMetaDescription, isValidBlogImageUrl } from "../src/lib/blogs.ts";
+import {
+  blogArticleImage,
+  blogMetaDescription,
+  isValidBlogImageUrl,
+  sortBlogsByPublication,
+  sortBlogsForListing,
+} from "../src/lib/blogs.ts";
 import { isValidBlogLink } from "../src/lib/blog-editor.ts";
 import { replaceLegacyBlogImage } from "../src/lib/blog-image.server.ts";
 import { blogsList } from "../src/data/blogs.ts";
@@ -14,6 +20,48 @@ test("blog meta description is separate from the summary and falls back when cle
   assert.equal(blog.description, "Visible summary");
   assert.equal(blogMetaDescription({ ...blog, meta_description: "" }), "Visible summary");
   assert.equal(blogMetaDescription({ description: "Original summary" }), "Original summary");
+});
+
+test("blog listing sorts by publication date and keeps undated legacy posts last", () => {
+  const blogs = [
+    { slug: "old-legacy" },
+    { slug: "old", publish_at: "2024-01-01T00:00:00Z" },
+    { slug: "new", publish_at: "2026-03-01T00:00:00Z" },
+    { slug: "invalid", publish_at: "invalid" },
+    { slug: "middle", publish_at: "2025-01-01T00:00:00Z" },
+  ];
+  assert.deepEqual(
+    sortBlogsByPublication(blogs).map((blog) => blog.slug),
+    ["new", "middle", "old", "old-legacy", "invalid"],
+  );
+  assert.equal(blogs[0].slug, "old-legacy");
+});
+
+test("new blogs appear first while the three selected blogs retain their order", () => {
+  const blogs = [
+    { slug: "new", publish_at: "2020-01-01T00:00:00Z" },
+    { slug: "newer", publish_at: "2031-01-01T00:00:00Z" },
+    { slug: "ayush-hybrid-programs", publish_at: "2026-01-01T00:00:00Z" },
+    { slug: "courses-after-mbbs-in-india" },
+    { slug: "old", publish_at: "2024-01-01T00:00:00Z" },
+    { slug: "difference-between-fellowship-pg-diploma-for-doctors-india" },
+  ];
+  const legacySlugs = new Set(["old", "ayush-hybrid-programs", "courses-after-mbbs-in-india"]);
+  assert.deepEqual(
+    sortBlogsForListing(blogs, legacySlugs).map((blog) => blog.slug),
+    [
+      "newer",
+      "new",
+      "difference-between-fellowship-pg-diploma-for-doctors-india",
+      "courses-after-mbbs-in-india",
+      "ayush-hybrid-programs",
+      "old",
+    ],
+  );
+  assert.deepEqual(
+    sortBlogsForListing([blogs[0], blogs[2]], legacySlugs).map((blog) => blog.slug),
+    ["new", "ayush-hybrid-programs"],
+  );
 });
 
 test("blog HTML removes executable markup and unsafe URLs while keeping formatting", () => {
@@ -115,11 +163,17 @@ test("fellowship article preserves its heading hierarchy, TOC and external link 
     ["h2", "h2", "h2", "h2", "h2", "h3", "h2", "h3", "h3", "h3", "h3", "h3", "h3"],
   );
   const toc = document('nav[aria-label="Table of contents"] a');
-  for (const heading of document(".guide-intro > h2, .guide-section > h2").toArray()) {
-    const id = document(heading).attr("id");
-    assert.ok(id);
-    assert.equal(toc.filter((_, link) => document(link).attr("href") === `#${id}`).length, 1);
-  }
+  assert.deepEqual(
+    toc.toArray().map((link) => document(link).text()),
+    [
+      "Fellowship vs PG diploma",
+      "Which Is Better ?",
+      "Is a Fellowship or PG Diploma Equal to MD, MS or DNB?",
+      "How to check a course before you enrol",
+      "Next step",
+      "Frequently asked questions",
+    ],
+  );
   for (const link of toc.toArray()) {
     const id = document(link).attr("href")?.slice(1);
     assert.ok(id && document(`#${id}`).length === 1);

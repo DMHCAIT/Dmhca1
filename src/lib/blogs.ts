@@ -22,6 +22,36 @@ export type BlogSummary = Omit<
 
 export const blogSlugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+export function sortBlogsByPublication<T extends Pick<BlogSummary, "publish_at">>(blogs: T[]): T[] {
+  const timestamp = (blog: T) => {
+    const date = blog.publish_at ? Date.parse(blog.publish_at) : NaN;
+    return Number.isNaN(date) ? Number.NEGATIVE_INFINITY : date;
+  };
+  return [...blogs].sort((a, b) => {
+    const first = timestamp(a);
+    const second = timestamp(b);
+    return first === second ? 0 : first > second ? -1 : 1;
+  });
+}
+
+export function sortBlogsForListing<T extends Pick<BlogSummary, "slug" | "publish_at">>(
+  blogs: T[],
+  legacySlugs: ReadonlySet<string>,
+): T[] {
+  const featured = [
+    "difference-between-fellowship-pg-diploma-for-doctors-india",
+    "courses-after-mbbs-in-india",
+    "ayush-hybrid-programs",
+  ];
+  // New CMS posts precede the featured articles; legacy posts follow them.
+  const rank = (slug: string) => {
+    const index = featured.indexOf(slug);
+    if (index !== -1) return index + 1;
+    return legacySlugs.has(slug) ? featured.length + 1 : 0;
+  };
+  return sortBlogsByPublication(blogs).sort((a, b) => rank(a.slug) - rank(b.slug));
+}
+
 export function blogMetaDescription(blog: Pick<Blog, "description" | "meta_description">): string {
   return blog.meta_description?.trim() ? blog.meta_description : blog.description;
 }

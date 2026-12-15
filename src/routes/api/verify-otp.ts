@@ -51,8 +51,16 @@ export const verifyOTP = createServerFn({ method: "POST" })
         throw new Error("Invalid OTP");
       }
 
-      // Mark OTP as verified
-      await supabase.from("otp_tokens").update({ verified: true }).eq("id", otpRecord.id);
+      const { data: verifiedOtp, error: verifyError } = await supabase
+        .from("otp_tokens")
+        .update({ verified: true })
+        .eq("id", otpRecord.id)
+        .eq("verified", false)
+        .select("id")
+        .maybeSingle();
+      if (verifyError || !verifiedOtp) {
+        throw new Error("Unable to verify this code. Please request a new code and try again.");
+      }
 
       // Fetch user (should already exist from signup OTP send or login validation)
       const { data: user, error: userError } = await supabase
@@ -63,6 +71,17 @@ export const verifyOTP = createServerFn({ method: "POST" })
 
       if (userError || !user) {
         throw new Error("User not found. Please signup first");
+      }
+
+      const { data: updatedUser, error: loginError } = await supabase
+        .from("users")
+        .update({ last_login: new Date().toISOString() })
+        .eq("id", user.id)
+        .select("id")
+        .maybeSingle();
+      if (loginError || !updatedUser) {
+        console.error("Failed to record verified sign-in:", loginError?.code);
+        throw new Error("Unable to complete sign-in. Please request a new code and try again.");
       }
 
       // Generate token

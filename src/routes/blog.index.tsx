@@ -24,21 +24,20 @@ function BlogsListing() {
   const { blogs: blogsList, unavailable } = Route.useLoaderData();
   return (
     <div className="home-page resource-page resource-blogs-page min-h-screen">
-      {/* Hero Section */}
       <ResourceHero
         eyebrow="Insights for your medical career"
         title="Medical Blogs"
         description="Explore comprehensive articles on medical specializations, career guidance, and educational resources."
-      >
-        <div className="mt-6 text-sm text-muted-foreground">
-          <span className="font-semibold text-navy-deep">{blogsList.length}</span> articles
-          available
-        </div>
-      </ResourceHero>
+      />
 
-      {/* Blogs Grid */}
-      <section className="py-16 bg-white">
-        <div className="container-x">
+      <section className="resource-list-section" aria-labelledby="blogs-heading">
+        <div className="container-home">
+          <div className="resource-list-heading">
+            <div>
+              <p>Explore and learn</p>
+              <h2 id="blogs-heading">Latest articles</h2>
+            </div>
+          </div>
           {unavailable && (
             <p role="alert" className="mb-6 text-red-700">
               Some articles may be unavailable. Please try again later.
@@ -65,7 +64,7 @@ function BlogsListing() {
                   )}
                 </div>
                 <div className="flex flex-1 flex-col p-5">
-                  <span className="mb-3 text-sm font-medium text-[#800020]">
+                  <span className="resource-card-category mb-3 text-sm font-medium">
                     {blog.slug.startsWith("scope-of-") ? "Medical specialties" : "Career guidance"}
                   </span>
                   <h2
@@ -74,7 +73,7 @@ function BlogsListing() {
                   >
                     {blog.title}
                   </h2>
-                  <div className="mt-auto flex items-center justify-between border-t border-border pt-3 text-sm font-medium text-[#800020]">
+                  <div className="resource-card-action mt-auto flex items-center justify-between border-t pt-3 text-sm font-semibold">
                     Read article
                     <ChevronRight className="h-4 w-4" aria-hidden="true" />
                   </div>

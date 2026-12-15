@@ -97,7 +97,7 @@ function AdminDashboard() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="mb-2 text-sm font-semibold text-[#9a3953]">Overview</p>
+        <p className="mb-2 text-sm font-semibold text-[#800020]">Overview</p>
         <h1 className="text-3xl font-bold text-navy-deep">Admin Dashboard</h1>
         <p className="text-gray-600 mt-2">Your workspace at a glance.</p>
       </div>

@@ -83,7 +83,7 @@ function CourseCardComponent({
     <Link
       to="/courses/$slug"
       params={{ slug: course.slug }}
-      className="group relative flex h-full flex-col [container:course-card/inline-size] overflow-hidden rounded-lg bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(15,27,61,0.45)]"
+      className={`group relative flex h-full flex-col [container:course-card/inline-size] overflow-hidden rounded-lg bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(15,27,61,0.45)] ${compact ? "course-catalogue-card" : ""}`}
     >
       <div className="aspect-[5/3] relative overflow-hidden bg-navy-deep">
         <img
@@ -129,7 +129,7 @@ function CourseCardComponent({
       <div className={`flex flex-1 flex-col ${compact ? "p-3.5" : "px-3.5 py-3 sm:px-4"}`}>
         <div
           title={course.title}
-          className={`mb-1.5 truncate font-display font-bold leading-tight text-slate-950 ${compact ? "text-base" : "text-lg"}`}
+          className={`course-card-title mb-1.5 font-display font-bold leading-tight text-slate-950 ${compact ? "text-base" : "truncate text-lg"}`}
         >
           {course.title}
         </div>

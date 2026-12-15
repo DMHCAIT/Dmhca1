@@ -192,7 +192,7 @@ function RootComponent() {
             <main className="flex-1">
               <Outlet />
             </main>
-            {!isAdminRoute && <Footer />}
+            {!isAdminRoute && <Footer isHomePage={pathname === "/"} />}
 
             {!isAdminRoute && showPopin && (
               <Suspense fallback={<AuthModalLoading onClose={dismissPopin} />}>

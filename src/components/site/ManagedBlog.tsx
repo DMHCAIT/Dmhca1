@@ -97,19 +97,23 @@ export function ManagedBlog() {
   if (blog.layout === "standard") {
     const image = blogArticleImage(blog.image_url, blog.article_image_url);
     return (
-      <div className="home-page resource-page resource-article min-h-screen">
+      <div className="home-page resource-page resource-article resource-standard-article min-h-screen">
         <section className="resource-hero">
           <div className="container-x py-10">
-            <a href="/blog" className="text-sm text-white">
-              Back to Blogs
+            <a href="/blog" className="mbbs-guide-back">
+              <ArrowLeft size={16} aria-hidden="true" /> Back to Blogs
             </a>
             <h1 className="mt-4 font-display text-3xl font-bold text-white">{blog.title}</h1>
             {blog.description && <p className="mt-3 text-white">{blog.description}</p>}
           </div>
         </section>
         {image && (
-          <div className="container-x py-8">
-            <img src={image} alt={blog.title} className="mx-auto w-full max-w-4xl rounded-xl" />
+          <div className="resource-standard-image container-x py-8">
+            <img
+              src={image}
+              alt={blog.image_alt || blog.title}
+              className="mx-auto w-full max-w-4xl rounded-xl"
+            />
           </div>
         )}
         <article

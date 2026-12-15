@@ -59,7 +59,7 @@ function AdminLogin() {
           <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#800020] text-white">
             <LogIn className="h-6 w-6" />
           </div>
-          <p className="mb-2 text-sm font-semibold text-[#9a3953]">DMHCA workspace</p>
+          <p className="mb-2 text-sm font-semibold text-[#800020]">DMHCA workspace</p>
           <h1 className="text-2xl font-bold text-navy-deep">Admin Login</h1>
           <p className="mt-2 text-sm text-slate-500">Sign in to manage your admin workspace.</p>
         </div>

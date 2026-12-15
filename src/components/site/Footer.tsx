@@ -3,15 +3,17 @@ import { Mail, Phone, MapPin, Facebook, Youtube, Instagram, Linkedin } from "luc
 
 import { BrandLogo } from "@/components/site/BrandLogo";
 
-export function Footer() {
+export function Footer({ isHomePage }: { isHomePage: boolean }) {
   return (
-    <footer className="site-footer mt-8 pb-16 md:mt-12 md:pb-20 text-primary-foreground">
+    <footer
+      className={`site-footer ${isHomePage ? "site-footer-home" : "mt-8 md:mt-12"} pb-16 md:pb-20 text-primary-foreground`}
+    >
       <div className="container-x py-6 md:py-10 grid gap-x-6 gap-y-5 md:gap-8 grid-cols-2 md:grid-cols-4 lg:grid-cols-12">
         <div className="col-span-2 md:col-span-2 lg:col-span-4">
           <Link to="/" className="footer-brand inline-flex transition-opacity hover:opacity-75">
             <BrandLogo />
           </Link>
-          <p className="mt-3 md:mt-6 text-sm text-primary-foreground/70">
+          <p className="mt-3 max-w-[20rem] text-sm text-primary-foreground/70 md:mt-6">
             Explore online medical programs, fellowship training, PG Diplomas and certificate
             courses for doctors and healthcare professionals.
           </p>

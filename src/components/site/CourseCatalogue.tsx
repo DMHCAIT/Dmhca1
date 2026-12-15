@@ -1,6 +1,14 @@
+import { useRef } from "react";
 import { BookOpen, Search, SlidersHorizontal } from "lucide-react";
 import { categories, type Course } from "@/data/courses";
 import { CourseCard } from "@/components/site/CourseCard";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 const formats = [
   { label: "All", slug: "all" },
@@ -13,6 +21,7 @@ export function CourseCatalogue({
   title,
   description,
   courses,
+  isLoading,
   selectedFormat,
   selectedSpecialty,
   search,
@@ -24,6 +33,7 @@ export function CourseCatalogue({
   title: string;
   description: string;
   courses: Course[];
+  isLoading: boolean;
   selectedFormat: string;
   selectedSpecialty: string;
   search: string;
@@ -32,60 +42,53 @@ export function CourseCatalogue({
   specialtyHref: (slug: string) => string;
   resetHref: string;
 }) {
-  const headingLength = Math.max(title.length, 1);
-  const headingViewportScale = 80 / (headingLength * 0.58);
-  const headingContainerScale = 95 / (headingLength * 0.58);
+  const formatTriggerRef = useRef<HTMLButtonElement>(null);
+  const specialtyTriggerRef = useRef<HTMLButtonElement>(null);
+
+  const makeRoomBelow = (open: boolean, trigger: HTMLButtonElement | null) => {
+    if (open && trigger && window.innerHeight - trigger.getBoundingClientRect().bottom < 248) {
+      trigger.scrollIntoView({ block: "center", behavior: "instant" });
+    }
+  };
 
   return (
     <div className="course-catalogue-page course-page home-page min-h-screen">
-      <section className="course-hero relative mx-auto mt-6 w-[calc(100%-2.5rem)] max-w-[92rem] md:mt-8 md:w-[calc(100%-4rem)]">
-        <div className="course-hero-content">
-          <div className="course-hero-copy w-full space-y-5">
-            <h1
-              className="whitespace-nowrap font-display leading-tight tracking-[-0.04em] text-navy-deep"
-              style={{
-                fontSize: `clamp(0.625rem, min(${headingViewportScale.toFixed(2)}vw, ${headingContainerScale.toFixed(2)}cqi), 4.25rem)`,
-              }}
-            >
-              {title}
-            </h1>
-            <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              {description}
-            </p>
-          </div>
+      <section className="catalogue-hero">
+        <div className="container-home">
+          <p className="catalogue-eyebrow">Medical education at DMHCA</p>
+          <h1>{title}</h1>
+          <p className="catalogue-hero-description">{description}</p>
         </div>
       </section>
 
-      <section className="home-surface py-7 md:py-9">
-        <div className="container-home max-w-[96rem]">
-          <div className="course-catalogue-heading mb-7 sm:mb-8">
-            <div className="mb-2 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold">
-              <BookOpen className="h-4 w-4" aria-hidden="true" />
-              Find your next step
-            </div>
-            <h2 className="font-display text-2xl font-bold text-navy-deep sm:text-3xl">
-              Browse the catalogue
-            </h2>
+      <section className="catalogue-content py-10 md:py-14" aria-labelledby="catalogue-heading">
+        <div className="container-home">
+          <div className="home-popular-heading">
+            <h2 id="catalogue-heading">Browse the catalogue</h2>
           </div>
 
-          <div className="course-catalogue-filters mb-8 space-y-6 rounded-2xl border border-border bg-card p-4 shadow-[0_18px_45px_-35px_rgba(41,51,74,0.45)] sm:p-6">
-            <div className="grid gap-5 lg:grid-cols-[minmax(240px,1fr)_auto] lg:items-center">
+          <div className="course-catalogue-filters mb-8 space-y-6 rounded-2xl p-4 sm:p-6">
+            <div className="grid gap-5 lg:grid-cols-[minmax(240px,1fr)_auto] lg:items-end">
               <label className="relative block">
-                <span className="sr-only">Search courses by title</span>
-                <Search
-                  className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-                  aria-hidden="true"
-                />
-                <input
-                  value={search}
-                  onChange={(event) => onSearchChange(event.target.value)}
-                  placeholder="Search courses by title…"
-                  className="w-full rounded-full border border-border bg-background py-3 pl-11 pr-4 text-sm text-foreground transition placeholder:text-muted-foreground/80 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/15"
-                />
+                <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#6b5b68]">
+                  Search courses
+                </span>
+                <span className="relative block">
+                  <Search
+                    className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b5b68]"
+                    aria-hidden="true"
+                  />
+                  <input
+                    value={search}
+                    onChange={(event) => onSearchChange(event.target.value)}
+                    placeholder="Search courses by title…"
+                    className="w-full rounded-full border border-[#e7cbd7] bg-white py-3 pl-11 pr-4 text-sm text-[#29334a] placeholder:text-[#716679] focus:border-[#800020] focus:outline-none focus:ring-2 focus:ring-[#800020]/20"
+                  />
+                </span>
               </label>
 
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="mr-1 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+              <div className="hidden flex-wrap items-center gap-2 sm:flex">
+                <span className="mr-1 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#6b5b68]">
                   <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
                   Format
                 </span>
@@ -94,7 +97,7 @@ export function CourseCatalogue({
                     key={format.slug}
                     href={formatHref(format.slug)}
                     aria-current={selectedFormat === format.slug ? "page" : undefined}
-                    className={`rounded-full border px-4 py-2 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${selectedFormat === format.slug ? "border-[#800020] bg-[#800020] text-white" : "border-border bg-background text-muted-foreground hover:text-[#800020]"}`}
+                    className="catalogue-filter"
                   >
                     {format.label}
                   </a>
@@ -102,15 +105,95 @@ export function CourseCatalogue({
               </div>
             </div>
 
-            <div className="course-catalogue-specialties border-t border-border pt-5">
-              <div className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+            <div className="grid gap-3 min-[400px]:grid-cols-2 sm:hidden">
+              <div className="block min-w-0">
+                <label
+                  htmlFor="catalogue-format"
+                  className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#6b5b68]"
+                >
+                  Format
+                </label>
+                <Select
+                  value={selectedFormat}
+                  onValueChange={(value) => window.location.assign(formatHref(value))}
+                  onOpenChange={(open) => makeRoomBelow(open, formatTriggerRef.current)}
+                >
+                  <SelectTrigger
+                    ref={formatTriggerRef}
+                    id="catalogue-format"
+                    className="catalogue-mobile-select"
+                  >
+                    <SelectValue>
+                      {selectedFormat === "all"
+                        ? "All formats"
+                        : (formats.find((format) => format.slug === selectedFormat)?.label ??
+                          selectedFormat)}
+                    </SelectValue>
+                  </SelectTrigger>
+                  <SelectContent
+                    className="catalogue-filter-menu"
+                    side="bottom"
+                    sideOffset={4}
+                    avoidCollisions={false}
+                  >
+                    {formats.map((format) => (
+                      <SelectItem key={format.slug} value={format.slug}>
+                        {format.slug === "all" ? "All formats" : format.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="block min-w-0">
+                <label
+                  htmlFor="catalogue-specialty"
+                  className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#6b5b68]"
+                >
+                  Specialty
+                </label>
+                <Select
+                  value={selectedSpecialty}
+                  onValueChange={(value) => window.location.assign(specialtyHref(value))}
+                  onOpenChange={(open) => makeRoomBelow(open, specialtyTriggerRef.current)}
+                >
+                  <SelectTrigger
+                    ref={specialtyTriggerRef}
+                    id="catalogue-specialty"
+                    className="catalogue-mobile-select"
+                  >
+                    <SelectValue>
+                      {selectedSpecialty === "all"
+                        ? "All specialties"
+                        : (categories.find((category) => category.slug === selectedSpecialty)
+                            ?.name ?? selectedSpecialty)}
+                    </SelectValue>
+                  </SelectTrigger>
+                  <SelectContent
+                    className="catalogue-filter-menu"
+                    side="bottom"
+                    sideOffset={4}
+                    avoidCollisions={false}
+                  >
+                    <SelectItem value="all">All specialties</SelectItem>
+                    {categories.map((category) => (
+                      <SelectItem key={category.slug} value={category.slug}>
+                        {category.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+
+            <div className="course-catalogue-specialties hidden border-t border-[#e7cbd7] pt-5 sm:block">
+              <div className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#6b5b68]">
                 Specialty
               </div>
               <div className="flex flex-wrap gap-2">
                 <a
                   href={specialtyHref("all")}
                   aria-current={selectedSpecialty === "all" ? "page" : undefined}
-                  className={`rounded-full border px-4 py-2 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${selectedSpecialty === "all" ? "border-[#800020] bg-[#800020] text-white" : "border-border bg-background text-muted-foreground hover:text-[#800020]"}`}
+                  className="catalogue-filter"
                 >
                   All specialties
                 </a>
@@ -119,7 +202,7 @@ export function CourseCatalogue({
                     key={category.slug}
                     href={specialtyHref(category.slug)}
                     aria-current={selectedSpecialty === category.slug ? "page" : undefined}
-                    className={`rounded-full border px-4 py-2 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${selectedSpecialty === category.slug ? "border-[#800020] bg-[#800020] text-white" : "border-border bg-background text-muted-foreground hover:text-[#800020]"}`}
+                    className="catalogue-filter"
                   >
                     {category.name}
                   </a>
@@ -128,8 +211,20 @@ export function CourseCatalogue({
             </div>
           </div>
 
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <h3 className="flex items-center gap-2 text-lg font-bold text-[#29334a]">
+              <BookOpen className="h-5 w-5 text-[#800020]" aria-hidden="true" />
+              Programs
+            </h3>
+            <p aria-live="polite" className="text-sm text-[#6b5b68]">
+              {isLoading
+                ? "Loading programs..."
+                : `${courses.length} ${courses.length === 1 ? "program" : "programs"}`}
+            </p>
+          </div>
+
           {courses.length === 0 ? (
-            <div className="rounded-2xl border border-border bg-card px-6 py-20 text-center text-muted-foreground shadow-sm">
+            <div className="rounded-2xl border border-[#eadde3] bg-[#ffffff] px-6 py-16 text-center text-[#6b5b68]">
               No courses match — try clearing filters.{" "}
               <a
                 href={resetHref}

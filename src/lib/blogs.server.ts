@@ -3,10 +3,11 @@ import { setResponseHeader } from "@tanstack/react-start/server";
 import legacyBlogs from "../data/legacy-blogs.json";
 import { sanitizeBlogContent } from "./blog-sanitize";
 import { replaceLegacyBlogImage } from "./blog-image.server";
-import { blogArticleImage, isValidBlogImageUrl } from "./blogs";
+import { blogArticleImage, isValidBlogImageUrl, sortBlogsForListing } from "./blogs";
 import type { Blog, BlogSummary } from "./blogs";
 
 const legacy: Blog[] = legacyBlogs.map((blog) => ({ ...blog, layout: "legacy" }));
+const legacySlugs = new Set(legacy.map((blog) => blog.slug));
 
 function client() {
   const url = process.env.VITE_SUPABASE_URL;
@@ -22,7 +23,7 @@ export async function listBlogs(): Promise<{ blogs: BlogSummary[]; unavailable: 
   const { data, error } = await client()
     .from("blog_posts")
     .select("slug,title,seo_title,description,image_url,image_alt,publish_at")
-    .order("updated_at", { ascending: false });
+    .order("publish_at", { ascending: false });
   const summaries = new Map<string, BlogSummary>(
     legacy.map(
       ({
@@ -38,13 +39,19 @@ export async function listBlogs(): Promise<{ blogs: BlogSummary[]; unavailable: 
   );
   if (error) {
     console.error("Could not load published blogs:", error);
-    return { blogs: Array.from(summaries.values()), unavailable: true };
+    return {
+      blogs: sortBlogsForListing(Array.from(summaries.values()), legacySlugs),
+      unavailable: true,
+    };
   }
   for (const blog of data) {
     if (!isValidBlogImageUrl(blog.image_url)) throw new Error("A blog has an invalid image URL.");
     summaries.set(blog.slug, blog);
   }
-  return { blogs: Array.from(summaries.values()), unavailable: false };
+  return {
+    blogs: sortBlogsForListing(Array.from(summaries.values()), legacySlugs),
+    unavailable: false,
+  };
 }
 
 export async function loadBlog(slug: string): Promise<Blog | null> {

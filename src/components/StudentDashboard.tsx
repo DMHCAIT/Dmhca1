@@ -1,9 +1,17 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
+import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { LogOut, BookOpen, Award, Users } from "lucide-react";
+import { ArrowRight, LogOut, BookOpen, Award, Users, GraduationCap } from "lucide-react";
 
-export function StudentDashboard({ onLogout }) {
-  const [studentData, setStudentData] = useState(null);
+interface StudentData {
+  email: string | null;
+  userId: string | null;
+  full_name: string | null;
+  interests?: string[];
+}
+
+export function StudentDashboard({ onLogout }: { onLogout?: () => void }) {
+  const [studentData, setStudentData] = useState<StudentData | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -15,12 +23,12 @@ export function StudentDashboard({ onLogout }) {
       const interests = localStorage.getItem("interests");
       const signupData = sessionStorage.getItem("signupData");
 
-      let data = { email, userId, full_name: fullName };
+      let data: StudentData = { email, userId, full_name: fullName };
       if (interests) {
         try {
           data.interests = JSON.parse(interests);
         } catch (e) {
-          // Interests might be stored differently
+          console.error("Failed to parse interests:", e);
         }
       }
       if (signupData) {
@@ -52,137 +60,158 @@ export function StudentDashboard({ onLogout }) {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-slate-900 dark:to-slate-800">
-        <p className="text-gray-600 dark:text-slate-300 text-lg">Loading dashboard...</p>
+      <div className="flex min-h-[50vh] items-center justify-center bg-[#ffffff]">
+        <p className="text-lg text-[#6b5b68]">Loading dashboard...</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
-      {/* Header */}
-      <div className="bg-white dark:bg-slate-900 shadow-sm border-b border-gray-200 dark:border-slate-700">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex items-center justify-between">
-          <div>
-            <h1 className="text-4xl font-bold text-gray-900 dark:text-slate-100">
-              Welcome Back! 👋
-            </h1>
-            <p className="text-gray-600 dark:text-slate-400 mt-2 text-lg">
-              {studentData?.full_name ? `Hi, ${studentData.full_name}` : "Student Dashboard"}
-            </p>
-          </div>
-          <Button
-            onClick={handleLogout}
-            className="bg-red-600 hover:bg-red-700 dark:bg-red-700 dark:hover:bg-red-600 text-white flex items-center gap-2 px-6 py-2"
-          >
-            <LogOut className="h-5 w-5" />
-            Logout
-          </Button>
-        </div>
-      </div>
-
-      {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {/* Profile Card */}
-        <div className="bg-white dark:bg-slate-900 rounded-xl shadow-md p-8 mb-8 border border-gray-100 dark:border-slate-700">
-          <div className="flex items-center gap-6 mb-8">
-            <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center shadow-lg">
-              <span className="text-4xl font-bold text-white">
-                {studentData?.full_name?.charAt(0).toUpperCase() || "S"}
-              </span>
+    <div className="bg-white pb-12 pt-5 sm:pb-16 sm:pt-8">
+      <div className="container-home">
+        <section className="rounded-[1.5rem] bg-gradient-to-r from-[#fff8fb] to-[#fdf2f5] px-5 py-7 sm:rounded-[2rem] sm:px-9 sm:py-10">
+          <div className="flex flex-wrap items-center justify-between gap-5">
+            <div className="min-w-0">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#800020]">
+                Your learning space
+              </p>
+              <h1 className="mt-2 break-words font-display text-3xl font-bold text-[#29334a] sm:text-4xl">
+                Welcome back{studentData?.full_name ? `, ${studentData.full_name}` : ""}!
+              </h1>
+              <p className="mt-2 text-sm text-[#6b5b68] sm:text-base">
+                Your medical learning journey starts here.
+              </p>
             </div>
-            <div>
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-slate-100">
+            <Button
+              onClick={handleLogout}
+              variant="outline"
+              className="h-11 rounded-full border-[#d6a5b8] bg-white px-5 font-semibold text-[#800020] hover:bg-[#fff5f8] hover:text-[#800020]"
+            >
+              <LogOut />
+              Logout
+            </Button>
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="profile-heading"
+          className="mt-6 rounded-2xl border border-[#eadde3] bg-[#ffffff] p-5 shadow-[0_10px_24px_-18px_#402b4366] sm:p-8"
+        >
+          <div className="flex min-w-0 items-center gap-4 sm:gap-5">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#800020] text-2xl font-bold text-white sm:h-20 sm:w-20 sm:text-3xl">
+              {studentData?.full_name?.charAt(0).toUpperCase() || "S"}
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#800020]">
+                Your profile
+              </p>
+              <h2
+                id="profile-heading"
+                className="mt-1 break-words text-xl font-bold text-[#29334a] sm:text-2xl"
+              >
                 {studentData?.full_name || "Student"}
               </h2>
-              <p className="text-gray-600 dark:text-slate-400 text-lg mt-1">{studentData?.email}</p>
+              <p className="mt-1 break-all text-sm text-[#6b5b68]">{studentData?.email}</p>
             </div>
           </div>
+          <dl className="mt-6 grid gap-3 sm:grid-cols-3">
+            <div className="rounded-xl bg-[#f9eaf1] p-4">
+              <dt className="text-sm text-[#6b5b68]">User ID</dt>
+              <dd className="mt-1 break-all font-mono text-sm font-semibold text-[#70213e]">
+                {studentData?.userId
+                  ? `${studentData.userId.substring(0, 12)}...`
+                  : "Not available"}
+              </dd>
+            </div>
+            <div className="rounded-xl bg-[#f9eaf1] p-4">
+              <dt className="text-sm text-[#6b5b68]">Account Status</dt>
+              <dd className="mt-1 font-semibold text-[#70213e]">✓ Verified</dd>
+            </div>
+            <div className="rounded-xl bg-[#f9eaf1] p-4">
+              <dt className="text-sm text-[#6b5b68]">Member Since</dt>
+              <dd className="mt-1 font-semibold text-[#70213e]">Today</dd>
+            </div>
+          </dl>
+        </section>
 
-          {/* User Info Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/30 dark:to-blue-800/30 rounded-lg p-4 border-l-4 border-blue-600">
-              <p className="text-sm text-gray-700 dark:text-slate-300 font-semibold">User ID</p>
-              <p className="text-lg font-bold text-blue-700 dark:text-white mt-2 font-mono">
-                {studentData?.userId?.substring(0, 12)}...
-              </p>
-            </div>
-            <div className="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/30 dark:to-green-800/30 rounded-lg p-4 border-l-4 border-green-600">
-              <p className="text-sm text-gray-700 dark:text-slate-300 font-semibold">
-                Account Status
-              </p>
-              <p className="text-lg font-bold text-green-600 dark:text-green-300 mt-2">
-                ✓ Verified
-              </p>
-            </div>
-            <div className="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/30 dark:to-purple-800/30 rounded-lg p-4 border-l-4 border-purple-600">
-              <p className="text-sm text-gray-700 dark:text-slate-300 font-semibold">
-                Member Since
-              </p>
-              <p className="text-lg font-bold text-purple-700 dark:text-purple-300 mt-2">Today</p>
-            </div>
+        <section aria-labelledby="progress-heading" className="mt-9">
+          <h2 id="progress-heading" className="text-xl font-bold text-[#29334a] sm:text-2xl">
+            Your learning at a glance
+          </h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-3">
+            {[
+              { label: "Courses Enrolled", value: "0", icon: BookOpen },
+              { label: "Learning Progress", value: "0%", icon: GraduationCap },
+              { label: "Certificates Earned", value: "0", icon: Award },
+            ].map(({ label, value, icon: Icon }) => (
+              <div
+                key={label}
+                className="flex items-center gap-4 rounded-2xl border border-[#eadde3] bg-[#ffffff] p-5"
+              >
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#fdf2f5] text-[#800020]">
+                  <Icon className="h-6 w-6" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-2xl font-bold text-[#29334a]">{value}</p>
+                  <p className="text-sm text-[#6b5b68]">{label}</p>
+                </div>
+              </div>
+            ))}
           </div>
-        </div>
+        </section>
 
-        {/* Interests Card */}
         {studentData?.interests && studentData.interests.length > 0 && (
-          <div className="bg-white dark:bg-slate-900 rounded-xl shadow-md p-8 mb-8 border border-gray-100 dark:border-slate-700">
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-slate-100 mb-6 flex items-center gap-2">
-              <Users className="h-6 w-6 text-blue-600" />
+          <section
+            aria-labelledby="interests-heading"
+            className="mt-8 rounded-2xl border border-[#eadde3] bg-[#ffffff] p-5 sm:p-7"
+          >
+            <h2
+              id="interests-heading"
+              className="flex items-center gap-2 text-xl font-bold text-[#29334a]"
+            >
+              <Users className="h-5 w-5 text-[#800020]" aria-hidden="true" />
               Your Interests
-            </h3>
-            <div className="flex flex-wrap gap-3">
+            </h2>
+            <div className="mt-4 flex flex-wrap gap-2">
               {studentData.interests.map((interest, idx) => (
                 <span
                   key={idx}
-                  className="px-4 py-2 bg-gradient-to-r from-blue-100 to-blue-50 dark:from-blue-900/40 dark:to-blue-800/40 text-blue-700 dark:text-white rounded-full font-semibold border border-blue-200 dark:border-blue-800 hover:shadow-md transition"
+                  className="rounded-full bg-[#fdf2f5] px-4 py-2 text-sm font-semibold text-[#800020]"
                 >
                   {interest}
                 </span>
               ))}
             </div>
-          </div>
+          </section>
         )}
 
-        {/* Quick Actions */}
-        <div className="bg-white dark:bg-slate-900 rounded-xl shadow-md p-8 mb-8 border border-gray-100 dark:border-slate-700">
-          <div className="flex items-center gap-3 mb-6">
-            <BookOpen className="h-7 w-7 text-blue-600" />
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-slate-100">
-              Explore Courses
-            </h3>
+        <section
+          aria-labelledby="explore-heading"
+          className="mt-8 flex flex-wrap items-center justify-between gap-5 rounded-2xl bg-[#fdf2f5] p-5 sm:p-8"
+        >
+          <div className="flex min-w-0 items-start gap-4">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white text-[#800020]">
+              <BookOpen className="h-6 w-6" aria-hidden="true" />
+            </span>
+            <div>
+              <h2 id="explore-heading" className="text-xl font-bold text-[#29334a] sm:text-2xl">
+                Explore Courses
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#6b5b68] sm:text-base">
+                Browse our comprehensive range of medical courses and start your learning journey
+                with DMHCA.
+              </p>
+            </div>
           </div>
-          <p className="text-gray-600 dark:text-slate-400 text-lg mb-6">
-            Browse our comprehensive range of medical courses and start your learning journey with
-            DMHCA.
-          </p>
           <Button
-            onClick={() => (window.location.href = "/top-medical-courses")}
-            className="w-full bg-blue-600 hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600 text-white font-semibold py-3 text-lg shadow-md transition-transform transform hover:-translate-y-0.5"
-            aria-label="Browse all courses"
+            asChild
+            className="h-auto min-h-11 max-w-full whitespace-normal rounded-full bg-[#800020] px-4 py-2 text-center font-semibold text-white hover:bg-[#630019] sm:px-6"
           >
-            Browse All Courses
+            <Link to="/top-medical-courses">
+              Browse All Courses <ArrowRight />
+            </Link>
           </Button>
-        </div>
-
-        {/* Stats Section */}
-        <div className="grid md:grid-cols-3 gap-6">
-          <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl shadow-lg p-8 text-white">
-            <Award className="h-8 w-8 mb-3 opacity-90" />
-            <p className="text-4xl font-bold">0</p>
-            <p className="text-blue-100 mt-2 font-semibold">Courses Enrolled</p>
-          </div>
-          <div className="bg-gradient-to-br from-green-500 to-green-600 rounded-xl shadow-lg p-8 text-white">
-            <BookOpen className="h-8 w-8 mb-3 opacity-90" />
-            <p className="text-4xl font-bold">0%</p>
-            <p className="text-green-100 mt-2 font-semibold">Learning Progress</p>
-          </div>
-          <div className="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl shadow-lg p-8 text-white">
-            <Award className="h-8 w-8 mb-3 opacity-90" />
-            <p className="text-4xl font-bold">0</p>
-            <p className="text-purple-100 mt-2 font-semibold">Certificates Earned</p>
-          </div>
-        </div>
+        </section>
       </div>
     </div>
   );

@@ -46,6 +46,7 @@ function SpecialtyCourses() {
   const specialty = categories.find((c) => c.slug === specialtySlug);
 
   const [remoteCourses, setRemoteCourses] = useState<Course[] | null>(null);
+  const [coursesLoading, setCoursesLoading] = useState(true);
 
   // Load courses from Supabase (fallback to static file if unavailable)
   useEffect(() => {
@@ -57,6 +58,8 @@ function SpecialtyCourses() {
           setRemoteCourses(remote as Course[]);
       } catch (e) {
         console.warn("Failed to load remote courses", e);
+      } finally {
+        if (mounted) setCoursesLoading(false);
       }
     })();
     return () => {
@@ -109,6 +112,7 @@ function SpecialtyCourses() {
         title={`${specialty?.name || "All"} programs.`}
         description={`Filter ${specialty?.name.toLowerCase() || "medical"} courses across all formats — Certificate, PG Diploma, and Fellowship.`}
         courses={filtered}
+        isLoading={coursesLoading}
         selectedFormat="all"
         selectedSpecialty={specialtySlug}
         search={q}

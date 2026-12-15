@@ -211,7 +211,7 @@ function AdminLayout() {
                   if (window.matchMedia("(max-width: 639px)").matches) setSidebarOpen(false);
                 }}
                 className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium text-slate-300 transition hover:bg-white/10 hover:text-white ${sidebarOpen ? "" : "justify-center"}`}
-                activeProps={{ className: "bg-white/10 text-white shadow-[inset_3px_0_0_#ed9aaf]" }}
+                activeProps={{ className: "bg-white/10 text-white shadow-[inset_3px_0_0_#f7cbd7]" }}
                 activeOptions={{ exact: item.href === "/admin" }}
               >
                 <item.icon size={18} className="shrink-0" />

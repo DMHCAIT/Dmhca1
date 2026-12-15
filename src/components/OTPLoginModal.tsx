@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Loader2, X } from "lucide-react";
 import { sendOTP } from "@/routes/api/send-otp";
 import { verifyOTP } from "@/routes/api/verify-otp";
-import { saveLogin } from "@/routes/api/save-login";
 import { saveSignup } from "@/routes/api/save-signup";
 
 const titleLogo = "/titlelogo-96.webp";
@@ -74,23 +73,6 @@ export function OTPLoginModal({ isOpen, onClose, onSuccess, onSwitchToSignup }) 
           console.warn("[OTP] Warning: Could not save signup to database:", signupError);
           // Continue even if saving to DB fails - don't show error to user
         }
-      }
-
-      // Save login data to database (for all users - signup or login)
-      try {
-        console.log("[OTP] Saving login data for user:", data.userId);
-        await saveLogin({
-          data: {
-            userId: data.userId,
-            email: email,
-            fullName: data.fullName,
-            token: data.token,
-          },
-        });
-        console.log("[OTP] Login saved successfully");
-      } catch (loginError) {
-        console.warn("[OTP] Warning: Could not save login to database:", loginError);
-        // Continue even if saving to DB fails - don't show error to user
       }
 
       onSuccess(data);

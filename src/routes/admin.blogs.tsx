@@ -130,7 +130,9 @@ function AdminBlogs() {
     try {
       const { data, error: databaseError } = await supabaseClient
         .from("blog_posts")
-        .select("slug,title,seo_title,description,meta_description,image_url,image_alt,article_image_url,content,layout,publish_at")
+        .select(
+          "slug,title,seo_title,description,meta_description,image_url,image_alt,article_image_url,content,layout,publish_at",
+        )
         .eq("slug", slug)
         .maybeSingle();
       if (databaseError) throw databaseError;
@@ -468,7 +470,14 @@ function AdminBlogs() {
     }
     applyBlogEditorFields(contentTemplateRef.current, contentFields);
     if (editor.layout === "guide") {
-      buildGuideTableOfContents(contentTemplateRef.current);
+      try {
+        buildGuideTableOfContents(contentTemplateRef.current);
+      } catch (error) {
+        setError(
+          error instanceof Error ? error.message : "Could not update the table of contents.",
+        );
+        return;
+      }
       markExternalBlogLinksNofollow(contentTemplateRef.current);
     }
     const content = contentTemplateRef.current.innerHTML.trim();
@@ -541,11 +550,11 @@ function AdminBlogs() {
   }
 
   const inputClass =
-    "mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-900 shadow-sm outline-none transition focus:border-[#a33c57] focus:ring-4 focus:ring-[#a33c57]/10 disabled:bg-slate-50 disabled:text-slate-500";
+    "mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-normal text-slate-900 shadow-sm outline-none transition focus:border-[#800020] focus:ring-4 focus:ring-[#800020]/10 disabled:bg-slate-50 disabled:text-slate-500";
   const labelClass = "block text-sm font-semibold text-slate-700";
   const cardClass = "overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm";
   const fileClass =
-    "mt-2 block w-full text-sm text-slate-500 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-[#f9e8ed] file:px-3 file:py-2 file:text-sm file:font-semibold file:text-[#862a44] hover:file:bg-[#f4d8e0] disabled:opacity-50";
+    "mt-2 block w-full text-sm text-slate-500 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-[#fdf2f5] file:px-3 file:py-2 file:text-sm file:font-semibold file:text-[#800020] hover:file:bg-[#eadde3] disabled:opacity-50";
   const legacyImage =
     editor?.layout === "legacy" ? contentFields.find((field) => field.kind === "image") : undefined;
   const articleImageUrl =
@@ -561,7 +570,7 @@ function AdminBlogs() {
     <div className="mx-auto max-w-7xl">
       <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#9a3953]">
+          <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#800020]">
             Content management
           </p>
           <h1 className="text-2xl font-bold tracking-tight text-navy-deep sm:text-3xl">
@@ -616,12 +625,17 @@ function AdminBlogs() {
       {editor ? (
         <form onSubmit={save} className="space-y-5">
           {editor.publish_at && new Date(editor.publish_at).getTime() > Date.now() && (
-            <p role="status" className="rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-800">
-              Scheduled for {new Date(editor.publish_at).toLocaleString("en-IN", {
+            <p
+              role="status"
+              className="rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-800"
+            >
+              Scheduled for{" "}
+              {new Date(editor.publish_at).toLocaleString("en-IN", {
                 timeZone: "Asia/Kolkata",
                 dateStyle: "long",
                 timeStyle: "short",
-              })} IST. Saving changes will not publish it early.
+              })}{" "}
+              IST. Saving changes will not publish it early.
             </p>
           )}
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -655,7 +669,7 @@ function AdminBlogs() {
           </div>
           <section className={cardClass}>
             <div className="flex items-start gap-3 border-b border-slate-100 px-5 py-5 sm:px-6">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f9e8ed] text-[#92324c]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#fdf2f5] text-[#92324c]">
                 <FileText size={19} />
               </span>
               <div>
@@ -1241,11 +1255,13 @@ function AdminBlogs() {
                 <p className="mt-1 break-all text-xs text-slate-500">/blog/{blog.slug}</p>
                 {blog.publish_at && new Date(blog.publish_at).getTime() > Date.now() && (
                   <p className="mt-1 text-xs font-semibold text-blue-700">
-                    Scheduled: {new Date(blog.publish_at).toLocaleString("en-IN", {
+                    Scheduled:{" "}
+                    {new Date(blog.publish_at).toLocaleString("en-IN", {
                       timeZone: "Asia/Kolkata",
                       dateStyle: "long",
                       timeStyle: "short",
-                    })} IST
+                    })}{" "}
+                    IST
                   </p>
                 )}
               </div>

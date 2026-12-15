@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabaseClient } from "@/lib/supabase";
 import { Trash2, CheckCircle2, Eye, Filter } from "lucide-react";
+import { AdminSignups } from "@/components/AdminSignups";
 
 export const Route = createFileRoute("/admin/applications")({
   head: () => ({
@@ -30,6 +31,34 @@ interface Application {
 }
 
 function AdminApplications() {
+  const [view, setView] = useState<"applications" | "signups">("applications");
+
+  return (
+    <div>
+      <div className="mb-6 flex flex-wrap gap-2" aria-label="Applications and signups">
+        <button
+          type="button"
+          aria-pressed={view === "applications"}
+          onClick={() => setView("applications")}
+          className={`rounded-lg px-4 py-2 font-medium ${view === "applications" ? "bg-[#800020] text-white" : "border border-gray-300 bg-white text-gray-700"}`}
+        >
+          Course applications
+        </button>
+        <button
+          type="button"
+          aria-pressed={view === "signups"}
+          onClick={() => setView("signups")}
+          className={`rounded-lg px-4 py-2 font-medium ${view === "signups" ? "bg-[#800020] text-white" : "border border-gray-300 bg-white text-gray-700"}`}
+        >
+          Signups and sign-ins
+        </button>
+      </div>
+      {view === "applications" ? <ApplicationsList /> : <AdminSignups />}
+    </div>
+  );
+}
+
+function ApplicationsList() {
   const [applications, setApplications] = useState<Application[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<

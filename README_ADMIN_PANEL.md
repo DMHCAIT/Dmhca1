@@ -115,6 +115,9 @@ npm run seed:courses
 ✅ 20+ editable fields per course
 
 ### 👥 Applications (`/admin/applications`)
+The **Signups and sign-ins** view lists accounts and available signup details separately
+from applications. It records the latest successful OTP sign-in after migration 031;
+earlier sign-ins are shown as not recorded. Accounts can include unverified signups.
 ✅ View all applications
 ✅ Filter by status
 ✅ Update status

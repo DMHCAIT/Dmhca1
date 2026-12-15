@@ -11,7 +11,7 @@ import {
   GraduationCap,
   Globe,
 } from "lucide-react";
-import { getCategory, relatedCourses, formatINR, type Course } from "@/data/courses";
+import { relatedCourses, formatINR, type Course } from "@/data/courses";
 import { getCoursePage } from "@/lib/course-pricing.function";
 import { courseSearchMetadata } from "@/lib/course-seo";
 import { CourseCard } from "@/components/site/CourseCard";
@@ -121,22 +121,6 @@ function CoursePage() {
     reviews: courseData.reviews || [],
   };
 
-  // Get category from local data (fallback)
-  let primaryCat: any = null;
-  if (finalCourse.categories?.[0]) {
-    try {
-      primaryCat = getCategory(finalCourse.categories[0]);
-    } catch (e) {
-      // Category not found in local data, use a default
-      primaryCat = {
-        name: finalCourse.category || "Medical Courses",
-        slug: finalCourse.category?.toLowerCase().replace(/\s+/g, "-") || "general",
-      };
-    }
-  } else {
-    primaryCat = { name: "Medical Courses", slug: "general" };
-  }
-
   // Get related courses from local data
   let related: Course[] = [];
   try {
@@ -154,7 +138,6 @@ function CoursePage() {
   return (
     <CourseDetail
       course={finalCourse}
-      primaryCat={primaryCat}
       ptype={ptype}
       gstAmount={gstAmount}
       razorpayAmount={razorpayAmount}

@@ -40,6 +40,7 @@ function AllCourses() {
   }, [searchParams]);
   const [fmt, setFmt] = useState<string>("all");
   const [remoteCourses, setRemoteCourses] = useState<Course[] | null>(null);
+  const [coursesLoading, setCoursesLoading] = useState(true);
   // Initialize fmt from URL (so external links like ?fmt=Fellowship work)
   useEffect(() => {
     try {
@@ -58,6 +59,8 @@ function AllCourses() {
           setRemoteCourses(remote as Course[]);
       } catch (e) {
         console.warn("Failed to load remote courses", e);
+      } finally {
+        if (mounted) setCoursesLoading(false);
       }
     })();
     return () => {
@@ -129,6 +132,7 @@ function AllCourses() {
         title="All programs."
         description={`Filter across ${categories.length} specialties and three program formats — Certificate, PG Diploma, and Fellowship.`}
         courses={filtered}
+        isLoading={coursesLoading}
         selectedFormat={
           fmt === "Certificate"
             ? "certificates"

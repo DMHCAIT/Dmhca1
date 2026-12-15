@@ -115,7 +115,7 @@ function AdminMessages() {
     <div className="space-y-6">
       <div className="flex flex-wrap justify-between gap-3">
         <div>
-          <p className="mb-2 text-sm font-semibold text-[#9a3953]">Inbox</p>
+          <p className="mb-2 text-sm font-semibold text-[#800020]">Inbox</p>
           <h1 className="text-3xl font-bold text-navy-deep">Contact Messages</h1>
           <p className="text-gray-600 mt-2">Review and manage contact form enquiries.</p>
         </div>

@@ -42,7 +42,10 @@ export function parseBlogEditorContent(
 } {
   const template = document.createElement("template");
   template.innerHTML = content;
-  if (guide) template.content.querySelector('nav[aria-label="Table of contents"]')?.remove();
+  if (guide) {
+    const nav = template.content.querySelector('nav[aria-label="Table of contents"]');
+    if (!nav?.classList.contains("custom-guide-toc")) nav?.remove();
+  }
   const fields: BlogContentField[] = [];
   const walker = document.createTreeWalker(
     template.content,
@@ -53,6 +56,7 @@ export function parseBlogEditorContent(
   let node: Node | null;
   while ((node = walker.nextNode())) {
     if (node instanceof HTMLElement) {
+      if (guide && node.closest("nav.custom-guide-toc")) continue;
       if (
         (guide
           ? node.tagName === "H2" && node.parentElement?.classList.contains("guide-section")
@@ -88,6 +92,7 @@ export function parseBlogEditorContent(
       }
     } else if (node instanceof Text && node.data.trim()) {
       const parent = node.parentElement;
+      if (guide && parent?.closest("nav.custom-guide-toc")) continue;
       const container = parent?.closest("h1,h2,h3,h4,h5,h6,p,li,td,th,summary,button");
       const tag = container?.tagName ?? parent?.tagName ?? "";
       const label = /^H[1-6]$/.test(tag)
@@ -121,6 +126,18 @@ export function parseBlogEditorContent(
 export function buildGuideTableOfContents(template: HTMLTemplateElement): void {
   const copy = template.content.querySelector(".blog-copy");
   if (!copy) throw new Error("The guide content is missing its article container.");
+  const customNav = copy.querySelector('nav.custom-guide-toc[aria-label="Table of contents"]');
+  if (customNav) {
+    for (const link of customNav.querySelectorAll<HTMLAnchorElement>("a[href^='#']")) {
+      const id = link.getAttribute("href")?.slice(1);
+      const heading = Array.from(copy.querySelectorAll<HTMLElement>("h2[id], h3[id]")).find(
+        (item) => item.id === id,
+      );
+      if (!heading) throw new Error(`Table of contents heading not found: ${id}`);
+      link.textContent = heading.textContent;
+    }
+    return;
+  }
   copy.querySelector('nav[aria-label="Table of contents"]')?.remove();
   const headings = Array.from(
     copy.querySelectorAll<HTMLElement>(

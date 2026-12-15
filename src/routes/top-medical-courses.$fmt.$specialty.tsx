@@ -123,17 +123,19 @@ export const Route = createFileRoute("/top-medical-courses/$fmt/$specialty")({
     const formatName = formatMap[params.fmt] || "Courses";
     const specialty = categories.find((category) => category.slug === params.specialty);
     const seo = params.fmt === "fellowships" ? fellowshipSeo[params.specialty] : undefined;
-    const title = seo?.title ?? (specialty
-      ? `${specialty.name} ${formatName} — DMHCA`
-      : `${formatName} — DMHCA`);
+    const title =
+      seo?.title ??
+      (specialty ? `${specialty.name} ${formatName} — DMHCA` : `${formatName} — DMHCA`);
     return {
       meta: [
         { title },
         {
           name: "description",
-          content: seo?.description ?? (specialty
-            ? `Browse ${formatName.toLowerCase()} in ${specialty.name.toLowerCase()}.`
-            : `Browse ${formatName.toLowerCase()} across all specialties.`),
+          content:
+            seo?.description ??
+            (specialty
+              ? `Browse ${formatName.toLowerCase()} in ${specialty.name.toLowerCase()}.`
+              : `Browse ${formatName.toLowerCase()} across all specialties.`),
         },
       ],
     };
@@ -152,6 +154,7 @@ function FilteredCourses() {
   const format = formatMap[formatSlug];
   const specialty = categories.find((category) => category.slug === specialtySlug);
   const [remoteCourses, setRemoteCourses] = useState<Course[] | null>(null);
+  const [coursesLoading, setCoursesLoading] = useState(true);
   const [search, setSearch] = useState<string>(() => {
     return "";
   });
@@ -166,6 +169,8 @@ function FilteredCourses() {
         }
       } catch (error) {
         console.warn("Failed to load remote courses", error);
+      } finally {
+        if (mounted) setCoursesLoading(false);
       }
     })();
     return () => {
@@ -213,6 +218,7 @@ function FilteredCourses() {
         title={`${specialty?.name || "Medical"} ${format.toLowerCase()} programs.`}
         description={`Filter ${specialty?.name.toLowerCase() || "medical"} ${format.toLowerCase()} courses.`}
         courses={filteredCourses}
+        isLoading={coursesLoading}
         selectedFormat={formatSlug}
         selectedSpecialty={specialtySlug}
         search={search}

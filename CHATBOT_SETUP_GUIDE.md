@@ -201,7 +201,10 @@ await transporter.sendMail({
 ### **Data Not Saving?**
 
 1. Check Supabase connection in browser DevTools
-2. Verify database migration was applied
+2. Verify migrations 014 and 021 have been applied. Migration 021 adds the
+   `event_id` and CRM delivery columns required to save chatbot inquiries.
+   Apply missing migrations individually; do not rerun all migrations on an
+   existing database because migration 013 drops the applications table.
 3. Check `/api/chatbot-inquiry` responds with 200
 4. Look for CORS errors in console
 

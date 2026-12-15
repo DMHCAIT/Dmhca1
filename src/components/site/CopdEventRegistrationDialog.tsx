@@ -154,7 +154,7 @@ export function CopdEventRegistrationDialog() {
           </div>
         ) : (
           <>
-            <div className="shrink-0 border-b border-[#29334a]/15 bg-[#f7cbd7]/40 px-5 py-5 pr-12 sm:px-8 sm:pr-14">
+            <div className="shrink-0 border-b border-[#29334a]/15 bg-[#800020]/10 px-5 py-5 pr-12 sm:px-8 sm:pr-14">
               <DialogHeader className="text-left">
                 <DialogTitle className="font-display text-xl leading-tight text-[#29334a] sm:text-2xl">
                   Register for the webinar

@@ -110,6 +110,7 @@ function CataloguePage({
   const specialty = categories.find((category) => category.slug === specialtySlug);
   const selectedSpecialty = specialtySlug || "all";
   const [remoteCourses, setRemoteCourses] = useState<Course[] | null>(null);
+  const [coursesLoading, setCoursesLoading] = useState(true);
   const [search, setSearch] = useState<string>(() => {
     return "";
   });
@@ -124,6 +125,8 @@ function CataloguePage({
         }
       } catch (error) {
         console.warn("Failed to load remote courses", error);
+      } finally {
+        if (mounted) setCoursesLoading(false);
       }
     })();
     return () => {
@@ -185,6 +188,7 @@ function CataloguePage({
         title={title}
         description={description}
         courses={filteredCourses}
+        isLoading={coursesLoading}
         selectedFormat={formatSlug || "all"}
         selectedSpecialty={selectedSpecialty}
         search={search}
