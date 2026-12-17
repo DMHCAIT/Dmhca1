@@ -3,10 +3,12 @@ import { ChevronRight } from "lucide-react";
 import { ResourceHero } from "@/components/site/ResourceHero";
 import { getBlogs } from "@/lib/blogs.function";
 import { useBlogRefresh } from "@/hooks/useBlogRefresh";
+import listingHeroStyles from "../listing-hero.css?url";
 
 export const Route = createFileRoute("/blog/")({
   loader: () => getBlogs(),
   head: () => ({
+    links: [{ rel: "stylesheet", href: listingHeroStyles }],
     meta: [
       { title: "Medical Blogs — DMHCA" },
       {
@@ -24,11 +26,13 @@ function BlogsListing() {
   const { blogs: blogsList, unavailable } = Route.useLoaderData();
   return (
     <div className="home-page resource-page resource-blogs-page min-h-screen">
-      <ResourceHero
-        eyebrow="Insights for your medical career"
-        title="Medical Blogs"
-        description="Explore comprehensive articles on medical specializations, career guidance, and educational resources."
-      />
+      <div className="flow-root bg-white pb-6">
+        <ResourceHero
+          eyebrow="Insights for your medical career"
+          title="Medical Blogs"
+          description="Explore comprehensive articles on medical specializations, career guidance, and educational resources."
+        />
+      </div>
 
       <section className="resource-list-section" aria-labelledby="blogs-heading">
         <div className="container-home">

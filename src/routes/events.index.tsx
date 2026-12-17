@@ -2,8 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { getAllEvents } from "@/data/events";
 import { ArrowUpRight, Calendar, Clock, MapPin } from "lucide-react";
 import { ResourceHero } from "@/components/site/ResourceHero";
+import listingHeroStyles from "../listing-hero.css?url";
 
 export const Route = createFileRoute("/events/")({
+  head: () => ({ links: [{ rel: "stylesheet", href: listingHeroStyles }] }),
   component: EventsIndexPage,
 });
 
@@ -12,11 +14,13 @@ function EventsIndexPage() {
 
   return (
     <div className="home-page resource-page resource-events-page min-h-screen">
-      <ResourceHero
-        eyebrow="Learn with the medical community"
-        title="Events & Webinars"
-        description="Join us for insightful events, webinars, and workshops featuring expert speakers from across the medical field."
-      />
+      <div className="flow-root bg-white pb-6">
+        <ResourceHero
+          eyebrow="Learn with the medical community"
+          title="Events & Webinars"
+          description="Join us for insightful events, webinars, and workshops featuring expert speakers from across the medical field."
+        />
+      </div>
 
       <section className="resource-list-section" aria-labelledby="events-heading">
         <div className="container-home">

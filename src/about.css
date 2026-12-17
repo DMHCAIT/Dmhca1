@@ -1,0 +1,167 @@
+@scope (.about-reference-page) {
+  :scope .about-hero {
+    --foreground: #ffffff;
+    --gold: #f7cbd7;
+    --brand-accent-foreground: #68001e;
+    display: block;
+    min-height: 0;
+    background:
+      radial-gradient(ellipse at 50% 15%, #b0395b80 0%, transparent 65%),
+      linear-gradient(120deg, #851733, #76223f 55%, #402b43);
+    color: var(--foreground);
+    box-shadow: 0 4px 12px -8px #29334a14;
+  }
+
+  .hero-artwork {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 75% 85%, #f7cbd710, transparent 55%),
+      radial-gradient(ellipse at 15% 20%, #ffffff08, transparent 45%);
+    opacity: 0.55;
+    mask-image: radial-gradient(ellipse at 50% 40%, transparent 38%, black 100%);
+  }
+
+  .hero-artwork-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .about-introduction,
+  .about-clinical {
+    background: #ffffff;
+  }
+
+  .about-introduction > .container-home {
+    padding-bottom: 32px;
+  }
+
+  :scope .about-learning {
+    background: linear-gradient(120deg, #f3e7ed, #eee8f0);
+  }
+
+  .about-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    list-style: none;
+    margin: 0;
+    padding: 8px 0 0;
+  }
+
+  .about-step {
+    position: relative;
+    min-width: 0;
+  }
+
+  .about-step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 28px;
+    left: 68px;
+    right: -20px;
+    height: 1px;
+    background: linear-gradient(90deg, #80002055, #29334a26);
+  }
+
+  .about-step-number {
+    display: inline-flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #800020, #402b43);
+    color: #ffffff;
+    font-size: 22px;
+  }
+
+  .about-step-content {
+    margin-top: 20px;
+    max-width: 340px;
+  }
+
+  .about-feature-icon {
+    background: #8000200d;
+    color: #800020;
+  }
+
+  .about-image-stats {
+    --foreground: #ffffff;
+    --gold: #f7cbd7;
+    background: linear-gradient(120deg, #29334a, #402b43);
+    color: var(--foreground);
+  }
+
+  .about-faculty {
+    background: linear-gradient(180deg, #f8f9fc, #f4eef2);
+  }
+
+  :scope .about-admissions {
+    width: calc(100% - 3rem);
+    max-width: 64rem;
+    margin-inline: auto;
+    margin-block: 28px;
+    border: 1px solid #ffffff1a;
+    border-radius: 24px;
+    background:
+      radial-gradient(ellipse at 50% 110%, #80002099, transparent 70%),
+      linear-gradient(125deg, #402b43, #29334a 75%);
+    box-shadow: none;
+  }
+
+  .about-admissions-accent {
+    width: 48px;
+    height: 3px;
+    margin: 0 auto 18px;
+    border-radius: 999px;
+    background: #f7cbd7;
+  }
+
+  .about-admissions a {
+    border: 1px solid #ffffff33;
+  }
+
+  @media (max-width: 767px) {
+    .about-steps {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+
+    .about-step {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .about-step:not(:last-child)::before {
+      top: 68px;
+      bottom: -16px;
+      left: 28px;
+      right: auto;
+      width: 1px;
+      height: auto;
+      background: linear-gradient(#80002055, #29334a26);
+    }
+
+    .about-step-content {
+      margin-top: 4px;
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .hero-artwork {
+      opacity: 0.3;
+    }
+
+    :scope .about-admissions {
+      width: calc(100% - 1.5rem);
+    }
+  }
+}

@@ -1,0 +1,13 @@
+@scope (.course-reference-page) {
+  :scope.course-detail-page.course-page.home-page {
+    background: linear-gradient(180deg, #f7cbd726, #f8f9fc 38rem);
+  }
+
+  :scope.course-detail-page .home-surface {
+    background: transparent;
+  }
+
+  :scope.course-detail-page .course-hero .course-hero-training > div:first-child {
+    color: #f7cbd7;
+  }
+}

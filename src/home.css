@@ -1,0 +1,514 @@
+@scope (.home-reference-page) {
+  .home-hero {
+    display: block;
+    grid-template-columns: none;
+  }
+  .home-review-card,
+  .academic-logo-grid,
+  .academic-logo-item,
+  .training-logo-item {
+    all: revert-layer;
+  }
+  .home-impact {
+    border: 0;
+  }
+  .home-impact-value {
+    font-size: revert-layer;
+    font-weight: revert-layer;
+    line-height: revert-layer;
+  }
+  .home-academic,
+  .home-training {
+    padding-bottom: revert-layer;
+  }
+  .home-alumni {
+    padding: revert-layer;
+  }
+
+  .home-impact {
+    --foreground: #ffffff;
+    background:
+      radial-gradient(ellipse at 50% 0%, #9c47682b, transparent 70%),
+      linear-gradient(115deg, #29334a, #392a40 60%, #4c283d);
+    color: var(--foreground);
+    box-shadow: 0 4px 12px -8px #29334a14;
+  }
+
+  .home-impact-value {
+    color: #f7cbd7;
+  }
+
+  :scope {
+    --background: #f8f9fc;
+    --foreground: #29334a;
+    --navy-deep: #29334a;
+    --navy: #402b43;
+    --card: #ffffff;
+    --card-foreground: #29334a;
+    --muted-foreground: #6b5b68;
+    --gold: #800020;
+    --brand-accent: #800020;
+    background: var(--background);
+    color: var(--foreground);
+  }
+
+  .home-surface {
+    background: #f8f9fc;
+  }
+
+  .home-specialties {
+    background: linear-gradient(180deg, #f8f9fc, #ffffff);
+  }
+
+  .home-section-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: #8000200d;
+    color: #800020;
+    font-weight: 600;
+    transition: background-color 180ms ease;
+  }
+
+  .home-section-link:hover {
+    background: #8000201a;
+  }
+
+  .home-section-link:focus-visible {
+    outline: 2px solid #800020;
+    outline-offset: 4px;
+  }
+
+  .home-surface .text-navy-deep {
+    color: #29334a !important;
+  }
+
+  .home-surface a.text-navy-deep:hover {
+    color: #800020 !important;
+  }
+
+  .home-admissions {
+    --foreground: #ffffff;
+    --primary-foreground: #ffffff;
+    --gold: #f7cbd7;
+    --brand-accent-foreground: #68001e;
+    background:
+      radial-gradient(ellipse at 0% 100%, #80002080, transparent 65%),
+      linear-gradient(120deg, #402b43, #29334a);
+    color: var(--foreground);
+  }
+
+  .admissions-eyebrow {
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: #f7cbd710;
+  }
+
+  .admissions-actions {
+    --foreground: #29334a;
+    --muted-foreground: #6b5b68;
+    --gold: #800020;
+    background: #fcf7fa;
+    color: var(--foreground);
+    box-shadow: 0 20px 40px -24px #10182e66;
+  }
+
+  .admissions-actions .admissions-primary {
+    background: #800020;
+    color: #ffffff;
+  }
+
+  .admissions-actions .admissions-primary:hover {
+    background: #68001e;
+  }
+
+  .admissions-actions .admissions-secondary {
+    color: #800020;
+  }
+
+  .admissions-secondary:hover {
+    background: #8000200a;
+  }
+
+  .home-light-panel {
+    --foreground: #29334a;
+    --primary-foreground: #29334a;
+    --gold: #800020;
+    --brand-accent-foreground: #ffffff;
+    background: linear-gradient(120deg, #f3e7ed, #eee8f0);
+    color: var(--foreground);
+  }
+
+  .home-light-panel button {
+    background: #8000200d;
+  }
+
+  .home-light-panel button:hover {
+    background: #8000201a;
+  }
+
+  .home-light-panel .bg-card {
+    --foreground: #29334a;
+    --card-foreground: #29334a;
+    --muted-foreground: #6b5b68;
+    --gold: #800020;
+    --brand-accent-foreground: #ffffff;
+    color: var(--foreground);
+    background: #fffafb;
+  }
+
+  .home-programs {
+    background:
+      radial-gradient(ellipse at 100% 0%, #f7cbd752, transparent 55%),
+      linear-gradient(135deg, #f4eef2, #eceef5);
+  }
+
+  .home-alumni {
+    background:
+      radial-gradient(ellipse at 0% 100%, #f7cbd74d, transparent 65%),
+      linear-gradient(120deg, #e0e4ef, #e8dce6);
+  }
+
+  .home-academic {
+    --foreground: #29334a;
+    --muted-foreground: #6b5b68;
+    --gold: #800020;
+    background: transparent;
+    color: var(--foreground);
+  }
+
+  .academic-intro {
+    position: relative;
+    padding-left: 20px;
+  }
+
+  .academic-intro::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    width: 3px;
+    border-radius: 999px;
+    background: linear-gradient(#800020, #b0395b55);
+  }
+
+  .academic-logo-item {
+    min-width: 0;
+    border: 1px solid #29334a12;
+    border-radius: 1rem;
+    background: #ffffff;
+    box-shadow: 0 4px 16px -12px #29334a24;
+  }
+
+  .academic-logo-item img {
+    width: auto;
+    height: auto;
+    flex-shrink: 1;
+    min-width: 0;
+    max-height: 96px;
+    max-width: 100%;
+  }
+
+  .home-training {
+    background: transparent;
+  }
+
+  .home-logo-marquee {
+    mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent);
+  }
+
+  .training-logo-track {
+    display: flex;
+    width: max-content;
+    animation: training-logo-scroll 36s linear infinite;
+  }
+
+  .training-logo-group {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding-right: 2rem;
+  }
+
+  .training-logo-item img {
+    width: auto;
+    height: auto;
+    flex-shrink: 1;
+    min-width: 0;
+    max-height: 80px;
+  }
+
+  .home-logo-marquee:hover .training-logo-track {
+    animation-play-state: paused;
+  }
+
+  .home-program-grid > a {
+    border-radius: 18px;
+    box-shadow: 0 12px 32px -22px #29334a66;
+  }
+
+  .home-program-grid > a:hover {
+    box-shadow: 0 20px 40px -24px #76223f66;
+  }
+
+  .home-alumni .home-review-card {
+    box-shadow: 0 16px 36px -24px #402b4366;
+  }
+
+  .home-section-panel {
+    position: relative;
+    overflow: hidden;
+    margin: 1rem 0.75rem;
+    border-radius: 1.75rem;
+    box-shadow: 0 4px 12px -8px #29334a14;
+  }
+
+  @media (min-width: 640px) {
+    .home-section-panel {
+      margin: 1.25rem 1.5rem;
+      border-radius: 2rem;
+    }
+  }
+
+  @media (max-width: 639px) {
+    :scope :is(.home-specialties, .home-academic, .home-training) {
+      padding-block: 2.5rem;
+    }
+  }
+
+  @media (max-width: 639px) {
+    :scope :is(.home-specialties, .home-academic, .home-training) > .container-home {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (max-width: 639px) {
+    :scope .academic-intro {
+      margin-left: -14px;
+      padding-left: 14px;
+    }
+  }
+
+  @media (max-width: 639px) {
+    :scope .academic-logo-grid {
+      margin-top: 1.5rem;
+      column-gap: 1rem;
+      row-gap: 1rem;
+    }
+  }
+
+  @media (max-width: 639px) {
+    :scope .academic-logo-item {
+      height: 5.5rem;
+      padding-inline: 0.5rem;
+    }
+  }
+
+  @media (max-width: 639px) {
+    :scope .academic-logo-grid > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 639px) {
+    :scope .home-impact > .container-home {
+      padding-inline: 1.25rem;
+    }
+  }
+
+  .home-light-panel .bg-card :is(.text-slate-950, .text-slate-800) {
+    color: #29334a !important;
+  }
+
+  .home-light-panel .bg-card .text-slate-700 {
+    color: #6b5b68 !important;
+  }
+
+  .home-specialty-card {
+    --gold: #f7cbd7;
+    background: linear-gradient(135deg, #851733, #402b43);
+    box-shadow: 0 14px 28px -22px #29334a99;
+  }
+
+  .home-specialty-card img {
+    transition: transform 350ms ease;
+  }
+
+  .home-specialty-card:hover img {
+    transform: scale(1.035);
+  }
+
+  .home-specialty-overlay {
+    background: linear-gradient(0deg, #402b43f2, #80002030 55%, transparent);
+  }
+
+  .home-hero-actions-enter {
+    animation: home-enter-up 0.6s ease 0.5s both;
+  }
+
+  .home-hero-details-enter {
+    animation: home-enter-up 0.6s ease 0.6s both;
+  }
+
+  .home-hero-specialty-enter {
+    animation: home-enter-left 0.4s ease both;
+  }
+
+  .home-specialty-grid.is-visible > div {
+    animation: home-enter-up 0.6s ease both;
+  }
+
+  .home-review-enter {
+    animation: home-enter-right 0.4s ease both;
+  }
+
+  .home-review-avatar {
+    color: #800020;
+    background: #f7cbd75c;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-hero-actions-enter,
+    .home-hero-details-enter,
+    .home-hero-specialty-enter,
+    .home-specialty-grid.is-visible > div,
+    .home-review-enter {
+      animation: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-specialty-card img {
+      transition: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-specialty-card:hover img {
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-logo-marquee .training-logo-track {
+      animation: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-logo-marquee {
+      overflow-x: auto;
+      mask-image: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .training-logo-group[aria-hidden="true"] {
+      display: none;
+    }
+  }
+
+  .hero-details {
+    position: relative;
+  }
+
+  .hero-details::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #f7cbd72b 25%, #f7cbd72b 75%, transparent);
+  }
+
+  .home-hero .hero-specialties-label {
+    color: #f7cbd7;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .home-hero p:not(.hero-specialties-label),
+  .home-hero .hero-primary-action,
+  .home-hero a:not(.hero-specialty-link),
+  .home-hero a > span {
+    font-size: 15px;
+  }
+
+  .home-hero .text-xs,
+  .home-hero .hero-specialty-link {
+    font-size: 13px;
+  }
+
+  .home-hero .hero-trust-item .text-2xl {
+    font-size: 26px;
+  }
+
+  .home-hero button {
+    font-size: 18px;
+  }
+
+  .hero-specialty-link {
+    background: #ffffff08;
+  }
+
+  .hero-specialty-link:hover {
+    background: #ffffff18;
+  }
+
+  .hero-trust-item + .hero-trust-item {
+    margin-left: 8px;
+  }
+  .home-hero {
+    --foreground: #ffffff;
+    --gold: #f7cbd7;
+    --brand-accent-foreground: #68001e;
+    background:
+      radial-gradient(ellipse at 50% 15%, #b0395b80 0%, transparent 65%),
+      linear-gradient(120deg, #851733, #76223f 55%, #402b43);
+    color: var(--foreground);
+    box-shadow: 0 4px 12px -8px #29334a14;
+  }
+
+  .hero-artwork {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 75% 85%, #f7cbd710, transparent 55%),
+      radial-gradient(ellipse at 15% 20%, #ffffff08, transparent 45%);
+    opacity: 0.55;
+    mask-image: radial-gradient(ellipse at 50% 40%, transparent 38%, black 100%);
+  }
+
+  .hero-artwork-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (max-width: 639px) {
+    .hero-artwork {
+      opacity: 0.3;
+    }
+  }
+
+  .home-hero-highlight {
+    color: #f7cbd7;
+  }
+
+  .home-hero .text-gold {
+    color: var(--gold) !important;
+  }
+
+  .home-hero .hero-primary-action {
+    background: #f7cbd7;
+    color: #68001e !important;
+  }
+
+  .home-hero .hero-primary-action:hover {
+    background: #ffffff;
+  }
+}

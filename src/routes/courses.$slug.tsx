@@ -16,6 +16,7 @@ import { getCoursePage } from "@/lib/course-pricing.function";
 import { courseSearchMetadata } from "@/lib/course-seo";
 import { CourseCard } from "@/components/site/CourseCard";
 import CourseDetail from "@/components/site/CourseDetail";
+import courseDetailStyles from "../course-detail.css?url";
 
 export const Route = createFileRoute("/courses/$slug")({
   loader: async ({ params }) => {
@@ -69,15 +70,18 @@ export const Route = createFileRoute("/courses/$slug")({
               },
             ]
           : [],
-      links: loaderData
-        ? [
-            {
-              rel: "preload",
-              as: "image",
-              href: loaderData.course.image || loaderData.course.heroImage,
-            },
-          ]
-        : [],
+      links: [
+        { rel: "stylesheet", href: courseDetailStyles },
+        ...(loaderData
+          ? [
+              {
+                rel: "preload",
+                as: "image",
+                href: loaderData.course.image || loaderData.course.heroImage,
+              },
+            ]
+          : []),
+      ],
     };
   },
   notFoundComponent: () => (

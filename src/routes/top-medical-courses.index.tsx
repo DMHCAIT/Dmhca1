@@ -129,6 +129,7 @@ function AllCourses() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(allCoursesSchema) }}
       />
       <CourseCatalogue
+        allProgramsHero
         title="All programs."
         description={`Filter across ${categories.length} specialties and three program formats — Certificate, PG Diploma, and Fellowship.`}
         courses={filtered}

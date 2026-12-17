@@ -324,7 +324,7 @@ export function CourseDetail({
       : null;
 
   return (
-    <div className="course-detail-page course-page home-page min-h-screen">
+    <div className="course-detail-page course-page home-page course-reference-page min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(courseSchema) }}
@@ -344,80 +344,76 @@ export function CourseDetail({
         />
       )}
 
-      <section className="home-surface min-h-screen">
-        <div className="container-home mx-auto max-w-[96rem] pb-6 lg:pb-8">
-          <div className="course-detail-layout">
-            <div className="course-detail-hero-background" aria-hidden="true" />
-            <section className="course-hero course-detail-hero relative w-full">
-              <div className="course-hero-content">
-                <div className="course-hero-copy">
-                  <h1 className="max-w-6xl text-balance font-display text-3xl leading-tight tracking-[-0.04em] text-navy-deep sm:text-4xl lg:text-5xl">
-                    {course.title}
-                  </h1>
-                  {course.heroDescription && (
-                    <p className="mt-2 text-sm leading-normal text-muted-foreground sm:text-[0.9375rem]">
-                      {course.heroDescription}
-                    </p>
-                  )}
-                  {(isFellowship || isPgDiploma) && (
-                    <div className="course-hero-training mt-3 flex w-fit max-w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border px-4 py-2">
-                      <div className="inline-flex items-center gap-2 font-semibold uppercase tracking-wider">
-                        <Clock className="h-4 w-4" aria-hidden="true" />
-                        {trainingLabel}
-                      </div>
-                      <div className="text-balance text-sm font-medium leading-snug">
-                        {clinicalTraining}
-                      </div>
-                    </div>
-                  )}
-                  <div className="course-hero-metadata mt-3 flex max-w-5xl flex-wrap gap-2.5 md:text-sm">
-                    {course.rating && (
-                      <div className="course-hero-meta inline-flex items-center gap-2 rounded-full border px-3 py-1.5">
-                        <div className="flex items-center gap-1">
-                          <Star
-                            className="w-4 h-4 fill-[#800020] text-[#800020]"
-                            aria-hidden="true"
-                          />{" "}
-                          <span className="font-semibold">{course.rating}</span>
-                        </div>{" "}
-                        <span>({course.reviewCount} reviews)</span>
-                      </div>
-                    )}
-                    {course.lessons != null && (
-                      <div className="course-hero-meta inline-flex items-center gap-2 rounded-full border px-3 py-1.5">
-                        <BookOpen className="w-4 h-4 text-[#800020]" aria-hidden="true" />{" "}
-                        <span className="font-medium">{course.lessons} lessons</span>
-                      </div>
-                    )}
-                    {course.months != null && (
-                      <div className="course-hero-meta inline-flex items-center gap-2 rounded-full border px-3 py-1.5">
-                        <Clock className="w-4 h-4 text-[#800020]" aria-hidden="true" />{" "}
-                        <span className="font-medium">{course.months} months</span>
-                      </div>
-                    )}
-                    <div className="course-hero-meta inline-flex items-center gap-2 rounded-full border px-3 py-1.5">
-                      <Award className="w-4 h-4 text-[#800020]" aria-hidden="true" />{" "}
-                      <span className="font-medium">{ptype}</span>
-                    </div>
-                    <div className="course-hero-meta inline-flex items-center gap-2 rounded-full border px-3 py-1.5">
-                      <GraduationCap className="w-4 h-4 text-[#800020]" aria-hidden="true" />{" "}
-                      <span className="font-medium">
-                        {ptype === "Certificate"
-                          ? "Intermediate"
-                          : ptype === "PG Diploma" || ptype === "Fellowship"
-                            ? "Expert"
-                            : course.level}
-                      </span>
-                    </div>
-                  </div>
+      <section className="course-hero relative mx-auto mt-6 w-[calc(100%-2.5rem)] max-w-[92rem] md:mt-8 md:w-[calc(100%-4rem)]">
+        <div className="course-hero-content">
+          <div className="course-hero-copy">
+            <h1 className="max-w-6xl text-balance font-display text-3xl leading-tight tracking-[-0.04em] text-navy-deep sm:text-4xl lg:text-5xl">
+              {course.title}
+            </h1>
+            {course.heroDescription && (
+              <p className="mt-3 max-w-4xl text-pretty text-sm leading-relaxed text-muted-foreground md:text-base">
+                {course.heroDescription}
+              </p>
+            )}
+            {(isFellowship || isPgDiploma) && (
+              <div className="course-hero-training mt-4 flex w-fit max-w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border px-4 py-2">
+                <div className="inline-flex items-center gap-2 font-semibold uppercase tracking-wider">
+                  <Clock className="h-4 w-4" aria-hidden="true" />
+                  {trainingLabel}
+                </div>
+                <div className="text-balance text-sm font-medium leading-snug">
+                  {clinicalTraining}
                 </div>
               </div>
-            </section>
+            )}
+            <div className="course-hero-metadata mt-5 flex max-w-5xl flex-wrap gap-2.5 md:text-sm">
+              {course.rating && (
+                <div className="course-hero-meta inline-flex items-center gap-2 rounded-full border px-3 py-1.5">
+                  <div className="flex items-center gap-1">
+                    <Star className="w-4 h-4 fill-[#800020] text-[#800020]" aria-hidden="true" />{" "}
+                    <span className="font-semibold">{course.rating}</span>
+                  </div>{" "}
+                  <span>({course.reviewCount} reviews)</span>
+                </div>
+              )}
+              {course.lessons != null && (
+                <div className="course-hero-meta inline-flex items-center gap-2 rounded-full border px-3 py-1.5">
+                  <BookOpen className="w-4 h-4 text-[#800020]" aria-hidden="true" />{" "}
+                  <span className="font-medium">{course.lessons} lessons</span>
+                </div>
+              )}
+              {course.months != null && (
+                <div className="course-hero-meta inline-flex items-center gap-2 rounded-full border px-3 py-1.5">
+                  <Clock className="w-4 h-4 text-[#800020]" aria-hidden="true" />{" "}
+                  <span className="font-medium">{course.months} months</span>
+                </div>
+              )}
+              <div className="course-hero-meta inline-flex items-center gap-2 rounded-full border px-3 py-1.5">
+                <Award className="w-4 h-4 text-[#800020]" aria-hidden="true" />{" "}
+                <span className="font-medium">{ptype}</span>
+              </div>
+              <div className="course-hero-meta inline-flex items-center gap-2 rounded-full border px-3 py-1.5">
+                <GraduationCap className="w-4 h-4 text-[#800020]" aria-hidden="true" />{" "}
+                <span className="font-medium">
+                  {ptype === "Certificate"
+                    ? "Intermediate"
+                    : ptype === "PG Diploma" || ptype === "Fellowship"
+                      ? "Expert"
+                      : course.level}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
+      <section className="home-surface min-h-screen">
+        <div className="container-home mx-auto max-w-[96rem] py-6 lg:py-8">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[15rem_minmax(0,1fr)_18rem] lg:gap-8 xl:grid-cols-[16rem_minmax(0,1fr)_20rem]">
             {/* LEFT SIDEBAR - COURSE DETAILS (static on large screens) */}
-            <aside className="course-detail-info min-w-0 h-fit space-y-5 lg:sticky lg:top-32 lg:self-start">
+            <aside className="min-w-0 h-fit space-y-5 lg:sticky lg:top-32 lg:self-start">
               {/* Course Details Card */}
-              <div className="course-detail-panel bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-4 sm:p-5 space-y-4">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-4 sm:p-5 space-y-4">
                 <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-tight sm:tracking-wider">
                   Course Details
                 </h3>
@@ -490,8 +486,8 @@ export function CourseDetail({
               </div>
 
               {/* Level Badge */}
-              <div className="course-detail-level rounded-2xl p-4 sm:p-5">
-                <div className="text-xs font-bold uppercase tracking-tight sm:tracking-wider mb-2">
+              <div className="bg-gradient-to-br from-[#800020] to-[#402b43] rounded-2xl p-4 sm:p-5 text-white shadow-lg">
+                <div className="text-xs font-bold uppercase tracking-tight sm:tracking-wider opacity-90 mb-2">
                   Level
                 </div>
                 <div className="text-xl sm:text-2xl font-bold">
@@ -505,13 +501,13 @@ export function CourseDetail({
             </aside>
 
             {/* MAIN CONTENT */}
-            <div ref={contentRef} className="course-detail-main min-w-0 space-y-8">
+            <div ref={contentRef} className="min-w-0 space-y-8">
               <div id="overview" className="scroll-mt-24">
                 <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-4 flex items-center gap-3">
                   <div className="w-1 h-6 bg-gradient-to-b from-navy-deep to-navy"></div>
                   Course Overview
                 </h2>
-                <div className="course-detail-panel bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl p-3 sm:p-6 shadow-sm hover:shadow-md transition-shadow">
+                <div className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl p-3 sm:p-6 shadow-sm hover:shadow-md transition-shadow">
                   <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-sm sm:text-base font-medium tracking-wide">
                     {course.overview}
                   </p>
@@ -567,7 +563,7 @@ export function CourseDetail({
                     {course.learn.map((o: string, idx: number) => (
                       <div
                         key={idx}
-                        className="course-detail-panel border border-slate-300 dark:border-slate-700 rounded-xl p-3 sm:p-5 bg-white dark:bg-slate-900 hover:shadow-md transition-all"
+                        className="border border-slate-300 dark:border-slate-700 rounded-xl p-3 sm:p-5 bg-white dark:bg-slate-900 hover:shadow-md transition-all"
                       >
                         <div className="flex gap-2 sm:gap-3">
                           <div className="w-5 sm:w-6 h-5 sm:h-6 rounded-full bg-[#800020]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -625,7 +621,7 @@ export function CourseDetail({
                     {course.modules.map((m: string, i: number) => (
                       <details
                         key={m + i}
-                        className="course-detail-panel group border border-slate-300 dark:border-slate-700 rounded-xl overflow-hidden transition-all bg-white dark:bg-slate-900 hover:shadow-md"
+                        className="group border border-slate-300 dark:border-slate-700 rounded-xl overflow-hidden transition-all bg-white dark:bg-slate-900 hover:shadow-md"
                       >
                         <summary className="curriculum-summary cursor-pointer px-3 sm:px-6 py-3 sm:py-5 flex items-center justify-between font-semibold text-slate-900 dark:text-slate-100 hover:bg-navy-deep/5 dark:hover:bg-slate-800 transition list-none">
                           <div className="curriculum-module-heading flex min-w-0 items-center gap-2 sm:gap-4">
@@ -716,7 +712,7 @@ export function CourseDetail({
                   ).map((trainer: any, idx: number) => (
                     <div
                       key={idx}
-                      className="course-detail-panel min-w-0 border border-slate-300 dark:border-slate-700 rounded-xl p-3 sm:p-6 bg-white dark:bg-slate-900 hover:shadow-lg transition-all"
+                      className="min-w-0 border border-slate-300 dark:border-slate-700 rounded-xl p-3 sm:p-6 bg-white dark:bg-slate-900 hover:shadow-lg transition-all"
                     >
                       <div className="flex gap-2 sm:gap-4">
                         <div className="w-12 sm:w-16 h-12 sm:h-16 rounded-full flex items-center justify-center flex-shrink-0 overflow-hidden border-2 sm:border-3 border-slate-200 dark:border-slate-400 bg-slate-100 dark:bg-white/20">
@@ -750,7 +746,7 @@ export function CourseDetail({
                     <div className="w-1 h-6 rounded-full bg-gradient-to-b from-[#800020] to-[#402b43]"></div>
                     Frequently Asked Questions
                   </h2>
-                  <div className="course-detail-panel border border-slate-300 dark:border-slate-700 rounded-xl overflow-hidden bg-white dark:bg-slate-900 shadow-sm divide-y divide-slate-300 dark:divide-slate-700">
+                  <div className="border border-slate-300 dark:border-slate-700 rounded-xl overflow-hidden bg-white dark:bg-slate-900 shadow-sm divide-y divide-slate-300 dark:divide-slate-700">
                     {course.faqs.map((f: { q: string; a: string }, i: number) => (
                       <details key={i} className="group" open={i === 0}>
                         <summary className="cursor-pointer px-3 sm:px-6 py-3 sm:py-5 font-medium text-sm sm:text-base text-slate-900 dark:text-slate-100 hover:bg-[#800020]/5 transition flex items-center justify-between gap-4 list-none">
@@ -782,7 +778,7 @@ export function CourseDetail({
             </div>
 
             {/* RIGHT SIDEBAR - RELATED COURSES */}
-            <aside className="course-detail-sidebar min-w-0">
+            <aside className="min-w-0">
               <div className="lg:sticky lg:top-32">
                 {/* Video Card */}
                 <div className="bg-[#29334a] border border-[#29334a]/20 rounded-2xl overflow-hidden shadow-xl mb-6">
@@ -803,7 +799,7 @@ export function CourseDetail({
                               "https://img.youtube.com/vi/5-2QOkBu180/hqdefault.jpg";
                           }}
                         />
-                        <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition" />
+                        <div className="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition" />
                         {/* Play Button */}
                         <button
                           onClick={() => setIsVideoPlaying(true)}
@@ -848,9 +844,9 @@ export function CourseDetail({
                 </div>
 
                 {/* Pricing Card */}
-                <div className="course-detail-panel course-detail-price bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all mb-6">
+                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all mb-6">
                   {(isFellowship || isPgDiploma) && (
-                    <div className="course-detail-training border-b border-[#800020]/15 px-5 py-3 sm:px-6">
+                    <div className="border-b border-[#800020]/15 bg-[#800020]/5 px-5 py-3 sm:px-6">
                       <div className="mb-1 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#800020]">
                         <Clock className="h-4 w-4" aria-hidden="true" />
                         {trainingLabel}
@@ -861,17 +857,18 @@ export function CourseDetail({
                     </div>
                   )}
                   {/* Header */}
-                  <div className="course-detail-price-header @container px-5 py-5 sm:px-6">
-                    <div className="mb-2 text-xs font-bold uppercase tracking-wider text-[#800020]">
+                  <div className="@container bg-gradient-to-r from-[#800020] to-[#402b43] px-5 sm:px-6 py-4 text-white">
+                    <div className="text-xs font-bold uppercase tracking-wider opacity-90 mb-1">
                       Course Fee
                     </div>
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <div className="flex flex-nowrap items-baseline gap-2">
                       <div
                         className={
                           quote
-                            ? "whitespace-nowrap text-[min(2.125rem,12cqi)] font-bold leading-tight tracking-tight"
+                            ? "whitespace-nowrap text-[min(2.25rem,12cqi)] font-black"
                             : "text-lg font-semibold leading-snug"
                         }
+                        style={{ letterSpacing: "0.02em" }}
                       >
                         {quote
                           ? formatCourseMoney(quote.subtotal, quote.currency)
@@ -880,25 +877,28 @@ export function CourseDetail({
                             : pricingError || "Contact us for pricing"}
                       </div>
                       {quote?.currency === "INR" && (
-                        <div className="shrink-0 whitespace-nowrap rounded-full bg-[#fdf2f5] px-2.5 py-1 text-xs font-semibold text-[#800020]">
+                        <div className="shrink-0 whitespace-nowrap text-sm sm:text-base font-bold">
                           +GST
                         </div>
                       )}
                     </div>
+                  </div>
+
+                  {/* Content */}
+                  <div className="p-5 sm:p-6 space-y-4">
                     {quote?.currency !== "USD" && (
-                      <div className="mt-4 flex flex-wrap items-baseline gap-x-1.5 gap-y-1 border-t border-[#eadde3] pt-4 text-sm font-medium text-slate-600">
-                        <span>Total:</span>
-                        <span className="text-base font-bold text-slate-900">
+                      <div className="text-sm text-slate-600 dark:text-slate-300 font-semibold">
+                        Total:{" "}
+                        <span
+                          className="text-slate-900 dark:text-slate-100 font-bold"
+                          style={{ letterSpacing: "0.02em" }}
+                        >
                           {quote
                             ? formatCourseMoney(quote.subtotal + quote.gst, quote.currency)
                             : "Unavailable"}
                         </span>
                       </div>
                     )}
-                  </div>
-
-                  {/* Content */}
-                  <div className="px-5 pb-5 sm:px-6 sm:pb-6">
                     {/* CTAs */}
                     <div className="space-y-3">
                       <button
@@ -952,13 +952,13 @@ export function CourseDetail({
                             console.error("Add to cart failed", e);
                           }
                         }}
-                        className="w-full inline-flex justify-center items-center px-5 py-3 bg-[#800020] hover:bg-[#630019] text-white text-base font-bold rounded-full transition tracking-wide disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full inline-flex justify-center items-center px-5 py-3 bg-[#800020] hover:bg-[#68001e] text-white text-base font-bold rounded-xl transition shadow-lg hover:shadow-xl tracking-wide disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         Add to Cart
                       </button>
                       <Link
                         to="/contact-us"
-                        className="w-full inline-flex justify-center items-center px-5 py-3 border border-[#800020] bg-white hover:bg-[#fff5f8] text-[#800020] text-base font-bold rounded-full transition tracking-wide"
+                        className="w-full inline-flex justify-center items-center px-5 py-3 bg-[#800020] hover:bg-[#68001e] text-white text-base font-bold rounded-xl transition shadow-lg hover:shadow-xl tracking-wide"
                       >
                         Talk to Counsellor
                       </Link>
@@ -967,7 +967,7 @@ export function CourseDetail({
                 </div>
 
                 {course.sampleCertificateUrl && (
-                  <div className="course-detail-panel bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-5 sm:p-6">
+                  <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-5 sm:p-6">
                     <h4 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">
                       Resources
                     </h4>
@@ -1032,7 +1032,7 @@ export function CourseDetail({
                 {/* Related Courses */}
                 {related.length > 0 && (
                   <div
-                    className={`${course.sampleCertificateUrl ? "mt-4 " : ""}course-detail-panel bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-5 sm:p-6`}
+                    className={`${course.sampleCertificateUrl ? "mt-4 " : ""}bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-5 sm:p-6`}
                   >
                     <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider mb-4">
                       Recommended Courses

@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { parsePhoneNumberFromString } from "libphonenumber-js";
 import { submitContactForm } from "@/lib/api/contact-form.function";
 import { ResourceHero } from "@/components/site/ResourceHero";
-import { GraduationCap, MapPin } from "lucide-react";
+import contactStyles from "../contact.css?url";
 
 function Contact() {
   // Remove any trailing hash from URL (e.g., /contact-us/#) on mount
@@ -112,7 +112,7 @@ function Contact() {
   };
 
   return (
-    <div className="home-page resource-page resource-contact-page">
+    <div className="home-page resource-page resource-contact-page contact-reference-page">
       {/* Hero Header */}
       <ResourceHero
         eyebrow="We're here to help"
@@ -123,16 +123,23 @@ function Contact() {
       <div className="container-home py-12 lg:py-16">
         <div className="mx-auto max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
-            <div className="contact-main lg:col-span-2">
-              <section className="contact-panel bg-white p-6 md:p-8 rounded-2xl shadow-lg border border-[#29334a]/15">
+            <div className="lg:col-span-2 space-y-6">
+              <section className="bg-white p-6 md:p-8 rounded-2xl shadow-lg border border-[#29334a]/15">
                 <div className="flex items-start gap-4 mb-2">
-                  <div className="w-8 h-8 bg-[#800020]/5 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-5 h-5 text-[#800020]" aria-hidden="true" />
+                  <div className="w-8 h-8 bg-[#f7cbd7]/25 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <svg
+                      className="w-5 h-5 text-[#800020]"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z" />
+                    </svg>
                   </div>
                   <h2 className="font-display text-2xl text-navy-deep">Our Addresses</h2>
                 </div>
                 <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="p-4 bg-gradient-to-br from-[#800020]/5 to-[#800020]/5 rounded-lg border border-[#800020]/20">
+                  <div className="p-4 bg-gradient-to-br from-[#f7cbd7]/25 to-[#f7cbd7]/25 rounded-lg border border-[#f7cbd7]">
                     <h3 className="font-bold text-navy-deep text-lg">Delhi</h3>
                     <p className="text-sm mt-3 text-[#29334a] leading-relaxed">
                       Buliding No.-581/2, First Floor, Khatana Farm, Mandi Rd, Sultanpur, New
@@ -143,7 +150,7 @@ function Contact() {
                       <p className="text-sm text-[#6b5b68]">info@dmhca.in</p>
                     </div>
                   </div>
-                  <div className="p-4 bg-gradient-to-br from-[#800020]/5 to-[#800020]/5 rounded-lg border border-[#800020]/20">
+                  <div className="p-4 bg-gradient-to-br from-[#f7cbd7]/25 to-[#f7cbd7]/25 rounded-lg border border-[#f7cbd7]">
                     <h3 className="font-bold text-navy-deep text-lg">Hyderabad</h3>
                     <p className="text-sm mt-3 text-[#29334a] leading-relaxed">
                       DMHCA, 8-2-351/W/B 1st Floor, Green Valley, Navodaya society, Banjara Hills
@@ -157,10 +164,17 @@ function Contact() {
                 </div>
               </section>
 
-              <section className="contact-panel bg-white p-6 md:p-8 rounded-2xl shadow-lg border border-[#29334a]/15">
+              <section className="bg-white p-6 md:p-8 rounded-2xl shadow-lg border border-[#29334a]/15">
                 <div className="flex items-start gap-4 mb-2">
-                  <div className="w-8 h-8 bg-[#800020]/5 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <GraduationCap className="w-5 h-5 text-[#800020]" aria-hidden="true" />
+                  <div className="w-8 h-8 bg-[#f7cbd7]/25 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <svg
+                      className="w-5 h-5 text-[#800020]"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6z" />
+                    </svg>
                   </div>
                   <h2 className="font-display text-2xl text-navy-deep">For Academic Support</h2>
                 </div>
@@ -168,13 +182,13 @@ function Contact() {
                   Contact our academic services team for guidance, resources, and personalized
                   assistance.
                 </p>
-                <div className="mt-4 p-4 bg-[#800020]/5 rounded-lg border border-[#800020]/20">
+                <div className="mt-4 p-4 bg-[#f7cbd7]/25 rounded-lg border border-[#f7cbd7]">
                   <p className="font-semibold text-navy-deep">M. No. – 9289980479</p>
                   <p className="text-sm text-[#6b5b68] mt-1">Email – support@dmhca.in</p>
                 </div>
               </section>
 
-              <section className="contact-panel bg-white p-6 md:p-8 rounded-2xl shadow-lg border border-[#29334a]/15">
+              <section className="bg-white p-6 md:p-8 rounded-2xl shadow-lg border border-[#29334a]/15">
                 <h2 className="font-display text-2xl text-navy-deep">Send a Message</h2>
                 <p className="mt-2 text-sm text-[#6b5b68]">
                   Send us a message and we'll get back to you shortly.
@@ -183,7 +197,7 @@ function Contact() {
                   {submitted && (
                     <div
                       role="status"
-                      className="p-4 bg-[#800020]/5 border border-[#800020]/20 rounded-lg flex items-start gap-3"
+                      className="p-4 bg-[#f7cbd7]/25 border border-[#f7cbd7] rounded-lg flex items-start gap-3"
                     >
                       <svg
                         className="w-5 h-5 text-[#800020] mt-0.5 flex-shrink-0"
@@ -201,7 +215,7 @@ function Contact() {
                   {error && (
                     <div
                       role="alert"
-                      className="p-4 bg-[#800020]/5 border border-[#800020]/20 rounded-lg flex items-start gap-3"
+                      className="p-4 bg-[#f7cbd7]/25 border border-[#f7cbd7] rounded-lg flex items-start gap-3"
                     >
                       <svg
                         className="w-5 h-5 text-[#800020] mt-0.5 flex-shrink-0"
@@ -226,7 +240,7 @@ function Contact() {
                       name="name"
                       value={formData.name}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 border-2 border-[#29334a]/15 rounded-lg focus:outline-none focus:border-[#800020] focus:ring-2 focus:ring-[#800020]/30 transition text-[#29334a] placeholder-[#6b5b68]"
+                      className="w-full px-4 py-3 border-2 border-[#29334a]/15 rounded-lg focus:outline-none focus:border-[#800020] focus:ring-2 focus:ring-[#f7cbd7] transition text-[#29334a] placeholder-[#6b5b68]"
                       placeholder="Your name"
                       required
                     />
@@ -244,7 +258,7 @@ function Contact() {
                       name="email"
                       value={formData.email}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 border-2 border-[#29334a]/15 rounded-lg focus:outline-none focus:border-[#800020] focus:ring-2 focus:ring-[#800020]/30 transition text-[#29334a] placeholder-[#6b5b68]"
+                      className="w-full px-4 py-3 border-2 border-[#29334a]/15 rounded-lg focus:outline-none focus:border-[#800020] focus:ring-2 focus:ring-[#f7cbd7] transition text-[#29334a] placeholder-[#6b5b68]"
                       placeholder="you@example.com"
                       required
                     />
@@ -262,7 +276,7 @@ function Contact() {
                       name="phone"
                       value={formData.phone}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 border-2 border-[#29334a]/15 rounded-lg focus:outline-none focus:border-[#800020] focus:ring-2 focus:ring-[#800020]/30 transition text-[#29334a] placeholder-[#6b5b68]"
+                      className="w-full px-4 py-3 border-2 border-[#29334a]/15 rounded-lg focus:outline-none focus:border-[#800020] focus:ring-2 focus:ring-[#f7cbd7] transition text-[#29334a] placeholder-[#6b5b68]"
                       placeholder="+91 98765 43210"
                       title="Enter a valid mobile number with + and country code"
                       required
@@ -280,7 +294,7 @@ function Contact() {
                       name="message"
                       value={formData.message}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 border-2 border-[#29334a]/15 rounded-lg focus:outline-none focus:border-[#800020] focus:ring-2 focus:ring-[#800020]/30 transition text-[#29334a] placeholder-[#6b5b68] resize-none h-36"
+                      className="w-full px-4 py-3 border-2 border-[#29334a]/15 rounded-lg focus:outline-none focus:border-[#800020] focus:ring-2 focus:ring-[#f7cbd7] transition text-[#29334a] placeholder-[#6b5b68] resize-none h-36"
                       placeholder="Write your message..."
                       required
                     ></textarea>
@@ -288,7 +302,7 @@ function Contact() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="contact-submit w-full md:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-full font-semibold transition"
+                    className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 bg-gradient-to-br from-navy-deep via-navy-deep/95 to-navy-deep/90 hover:from-navy-deep/90 hover:via-navy-deep/85 hover:to-navy-deep/80 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-lg shadow-lg font-semibold transition"
                   >
                     <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M16.6915026,12.4744748 L3.50612381,13.2599618 C3.19218622,13.2599618 3.03521743,13.4170592 3.03521743,13.5741566 L1.15159189,20.0151496 C0.8376543,20.8006365 0.99,21.89 1.77946707,22.52 C2.41,22.99 3.50612381,23.1 4.13399899,22.9429026 L21.714504,14.0454487 C22.6563168,13.5741566 23.1272231,12.6315722 22.9702544,11.6889879 L4.13399899,1.11270045 C3.34915502,0.9 2.40734225,0.9 1.77946707,1.38775721 C0.994623095,2.03399899 0.837654308,3.0765834 1.15159189,3.86207722 L3.03521743,10.3030703 C3.03521743,10.4601677 3.19218622,10.6172651 3.50612381,10.6172651 L16.6915026,11.4027521 C16.6915026,11.4027521 17.1624089,11.4027521 17.1624089,11.9740536 C17.1624089,12.4744748 16.6915026,12.4744748 16.6915026,12.4744748 Z" />
@@ -371,6 +385,7 @@ function Contact() {
 // Register route so file-based router picks up /contact-us
 export const Route = createFileRoute("/contact-us")({
   head: () => ({
+    links: [{ rel: "stylesheet", href: contactStyles }],
     meta: [
       { title: "Contact DMHCA | Medical Course & Student Support Team" },
       {

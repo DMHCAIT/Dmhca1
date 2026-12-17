@@ -29,6 +29,7 @@ export function CourseCatalogue({
   formatHref,
   specialtyHref,
   resetHref,
+  allProgramsHero = false,
 }: {
   title: string;
   description: string;
@@ -41,6 +42,7 @@ export function CourseCatalogue({
   formatHref: (slug: string) => string;
   specialtyHref: (slug: string) => string;
   resetHref: string;
+  allProgramsHero?: boolean;
 }) {
   const formatTriggerRef = useRef<HTMLButtonElement>(null);
   const specialtyTriggerRef = useRef<HTMLButtonElement>(null);
@@ -53,13 +55,31 @@ export function CourseCatalogue({
 
   return (
     <div className="course-catalogue-page course-page home-page min-h-screen">
-      <section className="catalogue-hero">
-        <div className="container-home">
-          <p className="catalogue-eyebrow">Medical education at DMHCA</p>
-          <h1>{title}</h1>
-          <p className="catalogue-hero-description">{description}</p>
+      {allProgramsHero ? (
+        <div className="bg-white pt-6 md:pt-8">
+          <section className="course-hero relative mx-auto w-[calc(100%-2.5rem)] max-w-[92rem] md:w-[calc(100%-4rem)]">
+            <p className="sr-only">Medical education at DMHCA</p>
+            <div className="course-hero-content">
+              <div className="course-hero-copy w-full space-y-5">
+                <h1 className="font-display text-[clamp(2rem,8vw,4.25rem)] leading-tight tracking-[-0.04em] text-navy-deep">
+                  {title}
+                </h1>
+                <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  {description}
+                </p>
+              </div>
+            </div>
+          </section>
         </div>
-      </section>
+      ) : (
+        <section className="catalogue-hero">
+          <div className="container-home">
+            <p className="catalogue-eyebrow">Medical education at DMHCA</p>
+            <h1>{title}</h1>
+            <p className="catalogue-hero-description">{description}</p>
+          </div>
+        </section>
+      )}
 
       <section className="catalogue-content py-10 md:py-14" aria-labelledby="catalogue-heading">
         <div className="container-home">

@@ -1,88 +1,29 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useLocation } from "@tanstack/react-router";
 import {
-  ArrowRight,
   ArrowUpRight,
-  BookOpen,
-  CalendarDays,
+  Star,
+  StarHalf,
+  Quote,
   ChevronLeft,
   ChevronRight,
-  Clock3,
-  GraduationCap,
-  Network,
-  Stethoscope,
+  Users,
 } from "lucide-react";
-import { useState, useEffect, useMemo } from "react";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+import { lazy, Suspense, useState, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { categories } from "@/data/course-categories";
+import { HeroArtwork } from "@/components/site/HeroArtwork";
+import homeStyles from "../home.css?url";
 
-const popularCourses = [
-  {
-    title: "Fellowship in Radiology",
-    slug: "fellowship-in-radiology",
-    image: "/courses/fellowship_radiology_course.webp",
-    program: "Fellowship",
-    lessons: 75,
-  },
-  {
-    title: "Fellowship in Clinical Cardiology",
-    slug: "fellowship-in-clinical-cardiology",
-    image: "/courses/21003304_cardio_onc_og-410x290.webp",
-    program: "Fellowship",
-    lessons: 70,
-  },
-  {
-    title: "PG Diploma in Dermatology",
-    slug: "pg-diploma-in-dermatology",
-    image: "/courses/pg_diploma_dermatology.webp",
-    program: "PG Diploma",
-    lessons: 38,
-  },
-];
+const FeaturedPrograms = lazy(() => import("@/components/site/FeaturedPrograms"));
 
-const specialtyLearningAreas = [
-  { title: "Radiology", description: "Diagnostic imaging, ultrasound, CT and MRI", icon: "radiology" },
-  {
-    title: "Cardiology",
-    description: "Clinical cardiology, echocardiography, hypertension and cardiovascular risk",
-    icon: "cardiology",
-  },
-  {
-    title: "Dermatology",
-    description: "Skin disorders, hair/scalp conditions and cosmetology",
-    icon: "dermatology",
-  },
-  {
-    title: "Obstetrics & Gynaecology",
-    description: "Antenatal care, fetal medicine, high-risk pregnancy and infertility",
-    icon: "gynaecology",
-  },
-  {
-    title: "Emergency Medicine",
-    description: "Emergency assessment, trauma, critical care and acute conditions",
-    icon: "emergency",
-  },
-  {
-    title: "Endocrinology",
-    description: "Diabetes, thyroid, obesity and hormonal disorders",
-    icon: "endocrinology",
-  },
-];
-
-// Illustrative stock photos, not portraits of the reviewers:
-// https://www.pexels.com/photo/doctor-19438557/
-// https://www.pexels.com/photo/portrait-of-female-doctor-with-stethoscope-37476742/
-// https://www.pexels.com/photo/portrait-of-a-doctor-in-a-medical-apron-14438788/
-const reviewIllustrations = [
-  "/reviews/illustrative-doctor-1.jpg",
-  "/reviews/illustrative-doctor-2.jpg",
-  "/reviews/illustrative-doctor-3.jpg",
-];
+function FeaturedProgramsLoading() {
+  return (
+    <div className="home-program-grid grid sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-busy="true">
+      {Array.from({ length: 3 }).map((_, i) => (
+        <div key={i} className="h-64 rounded-md bg-card animate-pulse" />
+      ))}
+    </div>
+  );
+}
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -126,7 +67,10 @@ export const Route = createFileRoute("/")({
       { name: "twitter:image", content: "https://www.dmhca.in/logo.webp" },
       { name: "theme-color", content: "#1a2a4a" },
     ],
-    links: [{ rel: "dns-prefetch", href: "https://cdn.jsdelivr.net" }],
+    links: [
+      { rel: "dns-prefetch", href: "https://cdn.jsdelivr.net" },
+      { rel: "stylesheet", href: homeStyles },
+    ],
     scripts: [
       {
         type: "application/ld+json",
@@ -159,9 +103,66 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
+const slides = [
+  {
+    program: "Certificate",
+    slug: "certificates",
+    titleMain: "Upskill clinically,",
+    titleSub: "fast and focused.",
+    desc: "Short certificate courses designed to build practical skills and clinical confidence for busy clinicians.",
+  },
+  {
+    program: "PG Diploma",
+    slug: "pg-diplomas",
+    titleMain: "Deep clinical training,",
+    titleSub: "structured for practice.",
+    desc: "Comprehensive PG Diploma programs blending theory and supervised clinical exposure over months.",
+  },
+  {
+    program: "Fellowship",
+    slug: "fellowships",
+    titleMain: "Medical mastery,",
+    titleSub: "delivered with precision.",
+    desc: "Develop your medical career with accessible online fellowships and hands-on training from leading universities.",
+  },
+];
+
+function HeroCarousel({
+  children,
+}: {
+  children: (state: {
+    slide: number;
+    setSlide: (slide: number) => void;
+    setIsPaused: (paused: boolean) => void;
+  }) => ReactNode;
+}) {
+  const [slide, setSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (isPaused) return;
+    setSlide((current) => (current + 1) % slides.length);
+    const timer = setInterval(() => {
+      setSlide((current) => (current + 1) % slides.length);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [isPaused]);
+
+  return children({ slide, setSlide, setIsPaused });
+}
+
 function Home() {
-  const [reviewPage, setReviewPage] = useState(0);
-  const [popularCourseImages, setPopularCourseImages] = useState<Record<string, string>>({});
+  const location = useLocation();
+  const currentFmt = (() => {
+    try {
+      const p = new URLSearchParams(location.search || "").get("fmt");
+      return p;
+    } catch (e) {
+      return null;
+    }
+  })();
+
+  const [reviewIndex, setReviewIndex] = useState(0);
   // Match the server render before reading the viewport after hydration.
   const [screenSize, setScreenSize] = useState(1024);
   useEffect(() => {
@@ -173,36 +174,44 @@ function Home() {
 
   const reviewsPerPage = screenSize < 640 ? 1 : screenSize < 1024 ? 2 : 3;
 
+  const featuredRef = useRef<HTMLElement>(null);
+  const [loadFeatured, setLoadFeatured] = useState(false);
+  const specialtyRef = useRef<HTMLDivElement>(null);
+  const [specialtiesVisible, setSpecialtiesVisible] = useState(false);
   useEffect(() => {
-    let active = true;
-
-    async function loadPopularCourseImages() {
-      try {
-        const [{ supabaseClient }, { mergeCourseListData }] = await Promise.all([
-          import("@/lib/supabase"),
-          import("@/lib/course-list-data"),
-        ]);
-        const { data, error } = await supabaseClient
-          .from("courses")
-          .select("id,slug,title,image_url,testimonials")
-          .in("slug", popularCourses.map((course) => course.slug));
-        if (error) throw error;
-
-        const images: Record<string, string> = {};
-        for (const row of data ?? []) {
-          const course = mergeCourseListData(row, []);
-          if (course.image) images[course.slug] = course.image;
+    const section = specialtyRef.current;
+    if (!section || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setSpecialtiesVisible(true);
+          observer.disconnect();
         }
-        if (active) setPopularCourseImages(images);
-      } catch (error) {
-        console.error("Unable to load popular course images:", error);
-      }
-    }
+      },
+      { threshold: 0.2 },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
-    void loadPopularCourseImages();
-    return () => {
-      active = false;
-    };
+  useEffect(() => {
+    const section = featuredRef.current;
+    if (!section) return;
+    if (!("IntersectionObserver" in window)) {
+      setLoadFeatured(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setLoadFeatured(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "600px" },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
   }, []);
 
   // Memoize reviews array to prevent recreation on every render
@@ -229,18 +238,88 @@ function Home() {
         image: "/courses/sahjad-khan-150x150.jpg",
         rating: 5,
       },
+      {
+        name: "Rahul Jain",
+        role: "Mumbai",
+        text: "Very genuine and trustworthy platform for doing fellowship in various courses. Admin team and consultation team are very helpful, specially my guide from consultation team Mr Akshay Suryavanshi is very polite, cooperative and kind person. Thanks to DMHCA",
+        image: "/courses/rahul-jain-150x150.jpg",
+        rating: 5,
+      },
+      {
+        name: "Moomin Ahmad Mir",
+        role: "Kashmir",
+        text: "I am truly grateful to DMHCA for providing me the opportunity to pursue a Fellowship in Critical Care. The admission process was extremely smooth and hassle-free. The staff members are very helpful and supportive, always ready to guide students at every step. Thanks Guys…",
+        image: "/courses/mommin-150x150.jpg",
+        rating: 4,
+      },
+      {
+        name: "Manisha Kumari",
+        role: "New Delhi",
+        text: "Highly recommend for the fellowship courses. I completed the fellowship in family medicine. It was a great learning experience. Very happy with the course content and faculty. Thank you team DMHCA",
+        image: "/courses/manisha-kumari-150x150.jpg",
+        rating: 5,
+      },
+      {
+        name: "Dr. Mutharasan Kanniah",
+        role: "Internal Medical Specialist, Dammam, KSA",
+        text: "I highly appreciate Mr. Mahender, DMHCA Coordinator, for his excellent guidance throughout my Fellowship in Internal Medicine. His prompt support, professionalism, and ability to explain concepts clearly made my learning journey smooth and valuable. Thank you, DMHCA, for such dedicated support.",
+        rating: 5,
+      },
+      {
+        name: "Dr. Feroz Ahmad",
+        role: "Neurology Fellowship, India",
+        text: "DMHCA has a dedicated and supportive team that makes learning smooth and enjoyable. Ashwani Mishra guided me throughout my Neurology Fellowship and made every step easy. I truly appreciate the team's commitment and support.",
+        rating: 4,
+      },
+      {
+        name: "Sheikh Shozib",
+        role: "Bangladesh",
+        text: "I'm pursuing a Fellowship in Clinical Neurology with DMHCA. The system is well organized, the staff are friendly and supportive, and the lectures are clear, up-to-date, and easy to understand. Looking forward to a great learning journey.",
+        rating: 5,
+      },
+      {
+        name: "Pragya Rajbhandari",
+        role: "Pediatric Neurology Fellowship",
+        text: "My Pediatric Neurology Fellowship at DMHCA was a rewarding experience. The faculty provided excellent guidance, hands-on training, and valuable clinical knowledge, helping me strengthen my skills and passion for pediatric neurology.",
+        rating: 5,
+      },
+      {
+        name: "Dr. Biplab Chatterjee",
+        role: "India",
+        text: "Very nicely managed professional institute. Got my due papers on time. Nice experience with DMHCA. Keep it up.",
+        rating: 4.5,
+      },
+      {
+        name: "Jyothsna Theegala",
+        role: "India",
+        text: "Completing the Certificate in Advanced ART from DMHCA was a transformative experience. Overall, it was a great learning experience. The best part is that it is very affordable, and the faculty are excellent.",
+        rating: 4,
+      },
+      {
+        name: "Abhishek Sharma",
+        role: "India",
+        text: "I had an excellent experience at DMHCA while pursuing PGD in Reproductive Medicine. I highly recommend the academy for its quality education and professional guidance. Special thanks to Loveleen Ji and Sajid Ji for their constant support throughout my admission journey.",
+        rating: 5,
+      },
+      {
+        name: "Devayanee Gunjate",
+        role: "India",
+        text: "DMHCA has a very good curriculum with regular and interactive online lectures. The 15-day hands-on training was highly informative and helped me gain practical knowledge. Overall, it was a valuable learning experience.",
+        rating: 5,
+      },
+      {
+        name: "Syed Mustafa Aaqib",
+        role: "India",
+        text: "I had a very good experience at the Cardiology Conclave at Virinchi. Miss Soniya was an excellent coordinator who ensured everything was well organized and supported participants throughout the event. Overall, it was a great learning experience.",
+        rating: 5,
+      },
     ],
     [],
   );
-  const reviewPageCount = Math.ceil(reviews.length / reviewsPerPage);
-  const currentReviewPage = reviewPage % reviewPageCount;
-  const displayedReviews = reviews.slice(
-    currentReviewPage * reviewsPerPage,
-    (currentReviewPage + 1) * reviewsPerPage,
-  );
-  const nextReviews = () => setReviewPage((page) => (page + 1) % reviewPageCount);
+  const displayedReviews = reviews.slice(reviewIndex, reviewIndex + reviewsPerPage);
+  const nextReviews = () => setReviewIndex((reviewIndex + reviewsPerPage) % reviews.length);
   const prevReviews = () =>
-    setReviewPage((page) => (page % reviewPageCount - 1 + reviewPageCount) % reviewPageCount);
+    setReviewIndex((reviewIndex - reviewsPerPage + reviews.length) % reviews.length);
 
   // Memoize Organization Schema for Homepage
   const organizationSchema = useMemo(
@@ -267,447 +346,615 @@ function Home() {
   );
 
   return (
-    <div className="home-page">
+    <div className="home-page home-reference-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
       />
 
-      <section className="home-hero home-banner relative w-full overflow-hidden">
-        <div className="home-hero-copy relative z-10 max-w-2xl px-6 py-8 sm:px-10 lg:px-12">
-          <p className="home-hero-eyebrow mb-3 text-[0.7rem] font-bold uppercase tracking-[0.16em] sm:text-xs">
-            Your specialty. Our expertise.
-          </p>
-          <h1 className="mb-3 max-w-xl font-display text-[1.75rem] font-bold leading-[1.12] tracking-tight text-[#29334a] lg:text-[2.25rem]">
-            <span className="home-hero-title-accent">Advance Your Medical Career </span>
-            <br className="hidden sm:block" />
-            with Specialized Online Courses
-          </h1>
-          <p className="home-hero-description mb-5 max-w-lg text-sm leading-relaxed text-[#6b5b68] sm:text-base">
-            Explore fellowships, PG Diplomas and certificate programs for doctors and healthcare
-            professionals.
-          </p>
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              to="/top-medical-courses"
-              className="hero-primary-action group inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#800020]"
-            >
-              Explore Medical Programs
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-            <Link
-              to="/contact-us"
-              className="home-hero-secondary inline-flex min-h-11 items-center rounded-full border px-5 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#800020]"
-            >
-              Speak to an Academic Counsellor
-              <ChevronRight className="ml-1 h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* Centered, text-focused hero */}
+      <HeroCarousel>
+        {({ slide, setSlide, setIsPaused }) => (
+          <section
+            className="home-hero relative overflow-hidden mx-6 my-4 rounded-[1.75rem] sm:mx-16 sm:my-5 sm:rounded-[2rem] lg:mx-32"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+          >
+            <HeroArtwork />
+            <div className="container-home max-w-[76rem] py-7 sm:py-10 lg:py-12 relative z-10">
+              <div className="mx-auto max-w-5xl space-y-4 sm:space-y-6 text-center relative z-30">
+                {/* Premium badge */}
+                <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 w-fit text-center">
+                  <div className="w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0" />
+                  <span className="text-xs font-semibold text-gold uppercase tracking-wider">
+                    Excellence in Medical Education
+                  </span>
+                </div>
+
+                <div className="space-y-3 sm:space-y-4">
+                  <h1 className="mx-auto flex min-h-[4.32em] sm:min-h-0 items-center justify-center font-display text-[1.875rem] sm:text-5xl lg:text-[3.75rem] text-foreground leading-[1.12] tracking-[-0.04em] max-w-5xl">
+                    <div>
+                      <span className="relative inline-block">{slides[slide].titleMain}</span>
+                      <br />
+                      <span className="home-hero-highlight font-semibold text-gold not-italic">
+                        {slides[slide].titleSub}
+                      </span>
+                    </div>
+                  </h1>
+
+                  <p className="mx-auto pt-1 text-sm text-foreground/75 max-w-xl leading-relaxed">
+                    {slides[slide].desc}
+                  </p>
+                </div>
+
+                <div className="home-hero-actions-enter flex flex-wrap justify-center gap-2.5">
+                  <Link
+                    to="/top-medical-courses"
+                    className="hero-primary-action group inline-flex min-h-12 items-center gap-3 px-7 py-3 text-sm font-semibold shadow-[0_12px_28px_-12px_rgba(0,0,0,0.35)] hover:-translate-y-0.5 hover:shadow-lg transition rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                  >
+                    Explore Courses{" "}
+                    <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </Link>
+                  <div className="inline-flex items-center gap-2">
+                    <Link
+                      to="/top-medical-courses/$fmt"
+                      params={{ fmt: slides[slide].slug }}
+                      className="inline-flex min-h-12 items-center px-5 py-2 rounded-full text-sm text-foreground bg-white/10 hover:bg-white/20 transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                    >
+                      {slides[slide].program}
+                    </Link>
+                    <div className="ml-2 inline-flex items-center gap-1">
+                      <button
+                        aria-label="Previous slide"
+                        onClick={() => {
+                          setSlide((slide - 1 + slides.length) % slides.length);
+                        }}
+                        className="flex h-11 w-11 items-center justify-center rounded-full text-foreground bg-white/10 hover:bg-white/20 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                      >
+                        ‹
+                      </button>
+                      <button
+                        aria-label="Next slide"
+                        onClick={() => {
+                          setSlide((slide + 1) % slides.length);
+                        }}
+                        className="flex h-11 w-11 items-center justify-center rounded-full text-foreground bg-white/10 hover:bg-white/20 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                      >
+                        ›
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="hero-details hidden sm:flex flex-wrap lg:flex-nowrap justify-center lg:justify-between items-center gap-6 pt-7 text-left">
+                  <div className="home-hero-details-enter text-center lg:text-left">
+                    <p className="hero-specialties-label uppercase tracking-widest mb-3 hidden sm:block">
+                      Trending specialties
+                    </p>
+                    <div className="flex flex-wrap justify-center lg:justify-start gap-2 text-xs font-medium">
+                      {["radiology", "dermatology", "obs-gynae", "cardiology", "endocrinology"].map(
+                        (s, i) => (
+                          <div
+                            key={s}
+                            className="home-hero-specialty-enter"
+                            style={{ animationDelay: `${700 + i * 50}ms` }}
+                          >
+                            <Link
+                              to="/top-medical-courses/$fmt"
+                              params={{ fmt: s }}
+                              className="hero-specialty-link inline-flex rounded-full px-3 py-2 text-foreground transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                            >
+                              {categories.find((c) => c.slug === s)?.name}
+                            </Link>
+                          </div>
+                        ),
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex shrink-0 flex-wrap justify-center items-stretch gap-3 text-sm">
+                    <div className="hero-trust-item flex items-center gap-3 py-2">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10">
+                        <Users className="h-5 w-5 text-gold" aria-hidden="true" />
+                      </div>
+                      <div className="text-left">
+                        <div className="font-display text-2xl font-bold leading-tight text-foreground">
+                          15,000<span className="text-gold">+</span>
+                        </div>
+                        <span className="text-xs text-foreground/75">Active Learners</span>
+                      </div>
+                    </div>
+                    <div className="hero-trust-item flex items-center gap-3 py-2">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10">
+                        <Star className="h-5 w-5 fill-gold text-gold" aria-hidden="true" />
+                      </div>
+                      <div className="text-left">
+                        <div className="flex items-baseline gap-1.5 whitespace-nowrap text-foreground">
+                          <span className="font-display text-2xl font-bold leading-tight">4.8</span>
+                          <span className="text-xs text-foreground/75">/ 5</span>
+                        </div>
+                        <span className="text-xs text-foreground/75">Learner rating</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {currentFmt ? (
+                  <div className="mt-4">
+                    <Link
+                      to="/top-medical-courses"
+                      search={{ fmt: currentFmt }}
+                      className="inline-block"
+                    >
+                      <span className="inline-block bg-navy-deep text-primary-foreground px-3 py-1 rounded-full text-sm hover:opacity-95">
+                        Showing: {currentFmt}
+                      </span>
+                    </Link>
+                  </div>
+                ) : null}
+              </div>
+            </div>
+          </section>
+        )}
+      </HeroCarousel>
 
       {/* Stats bar */}
-      <section
-        aria-label="DMHCA at a glance"
-        className="home-impact mx-6 mt-5 sm:mx-16 sm:mt-7 lg:mx-32 lg:mt-8 rounded-[1.75rem]"
-      >
-        <dl className="container-home grid grid-cols-2 md:grid-cols-4 text-center">
+      <section className="home-impact mx-6 sm:mx-16 lg:mx-32 rounded-[1.75rem]">
+        <div className="container-home py-7 grid grid-cols-2 md:grid-cols-4 gap-5 md:gap-6 text-center">
           {[
             { k: "103+", v: "Specialised programs" },
             { k: "60+", v: "Faculty worldwide" },
             { k: categories.length.toString(), v: "Clinical specialties" },
             { k: "50+", v: "Countries reached" },
           ].map((s) => (
-            <div key={s.v} className="home-impact-item">
-              <dt className="home-impact-label">{s.v}</dt>
-              <dd className="home-impact-value font-display">{s.k}</dd>
+            <div key={s.v} className="rounded-xl px-2 py-2">
+              <div className="home-impact-value font-display text-3xl sm:text-4xl font-bold tracking-tight">
+                {s.k}
+              </div>
+              <div className="text-xs font-medium tracking-wide text-foreground/80 mt-2">{s.v}</div>
             </div>
           ))}
-        </dl>
+        </div>
       </section>
 
-      {/* Popular courses */}
+      {/* Specialties - Large Image Cards */}
       <section className="home-surface home-specialties py-12 md:py-16">
         <div className="container-home">
-          <div className="home-popular-heading">
-            <h2>Explore Our Most Popular Courses</h2>
-          </div>
-          <div className="home-popular-grid grid gap-6 sm:grid-cols-3">
-            {popularCourses.map((course) => (
-              <article key={course.slug}>
-                <Link
-                  to="/courses/$slug"
-                  params={{ slug: course.slug }}
-                  className="home-popular-card"
-                >
-                  <div className="home-popular-image">
-                    <img
-                      src={popularCourseImages[course.slug] || course.image}
-                      alt=""
-                      width={380}
-                      height={230}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                    />
-                    <span className="home-popular-arrow" aria-hidden="true">
-                      <ChevronRight size={18} />
-                    </span>
-                  </div>
-                  <div className="home-popular-content">
-                    <h3>{course.title}</h3>
-                    <ul className="home-popular-details">
-                      <li>
-                        <GraduationCap aria-hidden="true" size={17} /> Program Type: {course.program}
-                      </li>
-                      <li>
-                        <Clock3 aria-hidden="true" size={17} /> Duration: 12 Months
-                      </li>
-                      <li>
-                        <BookOpen aria-hidden="true" size={17} /> Lessons: {course.lessons}
-                      </li>
-                    </ul>
-                    <span className="home-popular-cta">
-                      View Curriculum <ArrowRight aria-hidden="true" size={16} />
-                    </span>
-                  </div>
-                </Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="home-benefits-section" aria-labelledby="home-benefits-heading">
-        <div className="container-home">
-          <div className="home-benefits-panel">
-            <div className="home-benefits-intro">
-              <h2 id="home-benefits-heading">Why Choose DMHCA for Medical Education?</h2>
-              <p>
-                Build specialized skills with expert-led online medical courses designed for your
-                professional growth.
-              </p>
+          <div className="flex items-end justify-between flex-wrap gap-4 mb-10">
+            <div>
+              <div className="text-xs uppercase tracking-[0.25em] text-navy-deep dark:text-white gold-rule">
+                Specialties
+              </div>
+              <h2 className="font-display text-3xl md:text-4xl text-navy-deep dark:text-white mt-3">
+                Find your discipline
+              </h2>
             </div>
-            <ul className="home-benefits-grid">
-              {[
-                { lines: ["Experienced", "Medical Educators"], icon: GraduationCap },
-                { lines: ["Specialty-Focused", "Curriculum"], icon: BookOpen },
-                { lines: ["Flexible Learning", "Options"], icon: CalendarDays },
-                { lines: ["Multiple Learning", "Pathways"], icon: Network },
-              ].map(({ lines, icon: Icon }) => (
-                <li key={lines.join(" ")}>
-                  <Icon aria-hidden="true" size={28} />
-                  <span className="home-benefits-label">
-                    {lines[0]} <br />{lines[1]}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="home-learning-areas" aria-labelledby="home-learning-areas-heading">
-        <div className="container-home">
-          <div className="home-popular-heading">
-            <h2 id="home-learning-areas-heading">Explore Medical Specialties and Their Learning Areas</h2>
-          </div>
-          <ul className="home-learning-grid">
-            {specialtyLearningAreas.map(({ title, description, icon }) => (
-              <li key={title}>
-                <span aria-hidden="true" className={`home-learning-icon home-learning-icon-${icon}`} />
-                <div>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <div className="home-learning-action">
-            <Link to="/top-medical-courses" className="home-learning-cta">
-              Explore All Medical Specialties <ArrowRight aria-hidden="true" size={16} />
+            <Link to="/top-medical-courses" className="home-section-link text-sm">
+              All categories →
             </Link>
           </div>
+            <div
+              ref={specialtyRef}
+              className={`home-specialty-grid grid sm:grid-cols-2 lg:grid-cols-4 gap-6${specialtiesVisible ? " is-visible" : ""}`}
+            >
+              {[
+                "radiology",
+                "dermatology",
+                "endocrinology",
+                "cardiology",
+                "emergency",
+                "orthopedics",
+                "medicine",
+                "oncology",
+              ].map((slug, index) => {
+                const category = categories.find((c) => c.slug === slug);
+                if (!category) return null;
+
+                const specialtyImages: { [key: string]: string } = {
+                  radiology: "/courses/Radiology.webp",
+                  dermatology: "/courses/Dermatology.webp",
+                  endocrinology: "/courses/Endocrinology.webp",
+                  cardiology: "/courses/cardiology.webp",
+                  emergency: "/courses/emergency.webp",
+                  orthopedics: "/courses/home-orthopedics-optimized.webp",
+                  medicine: "/courses/home-medicine-optimized.webp",
+                  oncology: "/courses/home-oncology-optimized.webp",
+                };
+
+                const imageUrl = specialtyImages[slug] || "/courses/default.webp";
+                const responsiveImage = ["radiology", "dermatology", "emergency"].includes(slug)
+                  ? `/courses/home-${slug}`
+                  : null;
+
+                return (
+                  <div
+                    key={slug}
+                    style={{ animationDelay: `${100 + index * 120}ms` }}
+                  >
+                    <Link
+                      to="/top-medical-courses"
+                      search={(() => {
+                        const ss = new URLSearchParams(location.search || "");
+                        ss.set("cat", slug);
+                        return Object.fromEntries(ss.entries());
+                      })()}
+                      className="home-specialty-card group relative overflow-hidden rounded-2xl aspect-video md:aspect-[4/3] h-auto block"
+                    >
+                      <img
+                        loading="lazy"
+                        src={responsiveImage ? `${responsiveImage}-800.webp` : imageUrl}
+                        srcSet={
+                          responsiveImage
+                            ? `${responsiveImage}-400.webp 400w, ${responsiveImage}-800.webp 800w`
+                            : undefined
+                        }
+                        sizes={
+                          responsiveImage
+                            ? "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                            : undefined
+                        }
+                        width={1254}
+                        height={1254}
+                        alt={category.name}
+                        className="absolute inset-0 w-full h-full object-cover"
+                      />
+
+                      <div className="home-specialty-overlay absolute inset-0" />
+
+                      {/* Content - bottom left */}
+                      <div
+                        className="absolute bottom-0 left-0 right-0 p-5 md:p-6 z-10"
+                      >
+                        <h3 className="font-display text-lg md:text-2xl text-white leading-tight group-hover:text-gold transition">
+                          {category.name}
+                        </h3>
+                      </div>
+                    </Link>
+                  </div>
+                );
+              })}
+            </div>
+        </div>
+      </section>
+
+      {/* Featured / Top Rated */}
+      <section ref={featuredRef} className="home-light-panel home-programs home-section-panel py-10 md:py-14">
+        <div className="container-home">
+          <div className="flex items-end justify-between flex-wrap gap-4 mb-10">
+            <div>
+              <div className="text-xs uppercase tracking-[0.25em] text-gold gold-rule">
+                Top rated
+              </div>
+              <h2 className="font-display text-3xl md:text-4xl text-foreground mt-3">
+                Featured programs
+              </h2>
+            </div>
+            <Link to="/top-medical-courses" className="home-section-link text-sm">
+              View all courses →
+            </Link>
+          </div>
+          {loadFeatured ? (
+            <Suspense fallback={<FeaturedProgramsLoading />}>
+              <FeaturedPrograms loadingFallback={<FeaturedProgramsLoading />} />
+            </Suspense>
+          ) : <FeaturedProgramsLoading />}
         </div>
       </section>
 
       {/* University Partners / Academic Alliances */}
-      <section className="home-academic" aria-labelledby="home-academic-heading">
+      <section className="home-academic py-12 md:py-16">
         <div className="container-home">
-          <div className="academic-panel">
-            <p className="academic-eyebrow">Academic alliances</p>
-            <div className="home-popular-heading">
-              <h2 id="home-academic-heading">Academic partners</h2>
+          <div className="academic-intro">
+            <div>
+              <div className="text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-3">
+                Academic alliances
+              </div>
+              <h2 className="font-display text-3xl md:text-4xl text-foreground">
+                Academic partners
+              </h2>
             </div>
+          </div>
 
-            <div className="academic-logo-grid">
-              {[
-                {
-                  file: "AAA-logo.png",
-                  src: "/academic-aaa-320.webp",
-                  name: "American Accreditation Association",
-                  width: 349,
-                  height: 141,
-                },
-                {
-                  file: "btu_hero_logo.webp",
-                  name: "Bir Tikendrajit University",
-                  width: 150,
-                  height: 150,
-                },
-                {
-                  file: "duke logo.webp",
-                  src: "/academic-duke-320.webp",
-                  name: "Duke International University",
-                  width: 480,
-                  height: 187,
-                },
-                {
-                  file: "ibmp-logo.webp",
-                  name: "International Board of Medical Practitioners",
-                  width: 96,
-                  height: 96,
-                },
-                {
-                  file: "logo-srdu.webp",
-                  src: "/academic-srdu-320.webp",
-                  name: "Shri Rukmani Dwarkadhish University",
-                  width: 480,
-                  height: 196,
-                },
-                {
-                  file: "ACTD-logo.png",
-                  src: "/academic-actd-176.webp",
-                  name: "American Council of Training and Development",
-                  width: 240,
-                  height: 240,
-                },
-              ].map(
-                ({
-                  file,
-                  src,
-                  name,
-                  width,
-                  height,
-                }: {
-                  file: string;
-                  src?: string;
-                  name: string;
-                  width: number;
-                  height: number;
-                }) => (
-                  <figure key={file} className="academic-logo-item">
-                    <div className="academic-logo-image">
-                      <img
-                        src={src ?? `/ACADEMIC PARTNERS/${file}`}
-                        alt={name}
-                        width={width}
-                        height={height}
-                        style={{
-                          maxWidth: `min(100%, ${file === "AAA-logo.png" ? 210 : file === "ibmp-logo.webp" || file === "btu_hero_logo.webp" ? 88 : 240}px)`,
-                          maxHeight: 72,
-                        }}
-                        loading="lazy"
-                        className="object-contain"
-                      />
-                    </div>
-                    <figcaption aria-hidden="true">{name}</figcaption>
-                  </figure>
-                ),
-              )}
-            </div>
+          <div className="academic-logo-grid mt-8 md:mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-8 sm:gap-x-10 lg:gap-x-6 xl:gap-x-10">
+            {[
+              {
+                file: "AAA-logo.png",
+                src: "/academic-aaa-320.webp",
+                name: "American Accreditation Association",
+                width: 349,
+                height: 141,
+              },
+              {
+                file: "btu_hero_logo.webp",
+                name: "Bir Tikendrajit University",
+                width: 150,
+                height: 150,
+              },
+              {
+                file: "duke logo.webp",
+                src: "/academic-duke-320.webp",
+                name: "Duke International University",
+                width: 480,
+                height: 187,
+              },
+              {
+                file: "ibmp-logo.webp",
+                name: "International Board of Medical Practitioners",
+                width: 96,
+                height: 96,
+              },
+              {
+                file: "logo-srdu.webp",
+                src: "/academic-srdu-320.webp",
+                name: "Shri Rukmani Dwarkadhish University",
+                width: 480,
+                height: 196,
+              },
+              {
+                file: "ACTD-logo.png",
+                src: "/academic-actd-176.webp",
+                name: "ACTD",
+                width: 240,
+                height: 240,
+              },
+            ].map(
+              ({
+                file,
+                src,
+                name,
+                width,
+                height,
+              }: {
+                file: string;
+                src?: string;
+                name: string;
+                width: number;
+                height: number;
+              }) => (
+                <div
+                  key={file}
+                  className="academic-logo-item flex h-28 items-center justify-center px-3 sm:px-6 lg:px-3"
+                >
+                  <img
+                    src={src ?? `/ACADEMIC PARTNERS/${file}`}
+                    alt={name}
+                    width={width}
+                    height={height}
+                    style={{
+                      maxWidth: `min(100%, ${file === "AAA-logo.png" ? 210 : file === "ibmp-logo.webp" || file === "btu_hero_logo.webp" ? 88 : 240}px)`,
+                      maxHeight: 88,
+                    }}
+                    loading="lazy"
+                    className="object-contain"
+                  />
+                </div>
+              ),
+            )}
           </div>
         </div>
       </section>
 
       {/* Google Reviews / Alumni Voices */}
-      <section className="home-alumni" aria-labelledby="home-alumni-heading">
-        <div className="container-home">
-          <div className="home-popular-heading">
-            <h2 id="home-alumni-heading">Meet Our Successful Doctors</h2>
-          </div>
-          <div
-            className={`home-review-carousel${reviewPageCount === 1 ? " home-review-carousel-static" : ""}`}
-          >
-            {reviewPageCount > 1 && (
-              <button
-                type="button"
-                onClick={prevReviews}
-                className="home-review-nav home-review-prev"
-                aria-label="Previous reviews"
-              >
-                <ChevronLeft aria-hidden="true" size={20} />
-              </button>
-            )}
-            <div className="home-review-grid" aria-live="polite" aria-atomic="true">
-              {displayedReviews.map((r, offset) => {
-                const index = currentReviewPage * reviewsPerPage + offset;
-                const isLong = r.text.length > 100;
-                const excerpt = isLong ? `${r.text.slice(0, 100).replace(/\s+\S*$/, "")}…` : r.text;
-
-                return (
-                  <article key={index} className="home-review-card">
-                    <div className="home-review-portrait">
-                      <img src={reviewIllustrations[index % reviewIllustrations.length]} alt="" loading="lazy" />
-                    </div>
-                    <div className="home-review-content">
-                      <h3>{r.name}</h3>
-                      <p className="home-review-role">{r.role}</p>
-                      <p className="home-review-text">{excerpt}</p>
-                      {isLong && (
-                        <Dialog>
-                          <DialogTrigger asChild>
-                            <button
-                              type="button"
-                              className="home-review-expand"
-                              aria-label={`Read full review by ${r.name}`}
-                            >
-                              Read more
-                            </button>
-                          </DialogTrigger>
-                          <DialogContent className="home-review-dialog" overlayClassName="home-review-overlay">
-                            <div className="home-review-dialog-header">
-                              <div className="home-review-portrait">
-                                <img src={reviewIllustrations[index % reviewIllustrations.length]} alt="" />
-                              </div>
-                              <div>
-                                <DialogTitle>{r.name}</DialogTitle>
-                                <DialogDescription className="home-review-role">{r.role}</DialogDescription>
-                              </div>
-                            </div>
-                            <p className="home-review-dialog-text">{r.text}</p>
-                          </DialogContent>
-                        </Dialog>
-                      )}
-                    </div>
-                  </article>
-                );
-              })}
+      <section className="home-light-panel home-alumni home-section-panel">
+        <div className="container-home py-8 md:py-14">
+          <div className="mb-6 md:mb-8 max-w-2xl">
+            <div className="text-xs uppercase tracking-[0.25em] text-gold gold-rule">
+              Alumni voices
             </div>
-            {reviewPageCount > 1 && (
-              <button
-                type="button"
-                onClick={nextReviews}
-                className="home-review-nav home-review-next"
-                aria-label="Next reviews"
-              >
-                <ChevronRight aria-hidden="true" size={20} />
-              </button>
-            )}
-            {reviewPageCount > 1 && (
-              <div className="home-review-pagination" aria-label="Review pages">
-                {Array.from({ length: reviewPageCount }, (_, page) => (
-                  <button
-                    key={page}
-                    type="button"
-                    className="home-review-dot"
-                    aria-label={`Show review page ${page + 1} of ${reviewPageCount}`}
-                    aria-current={page === currentReviewPage ? "true" : undefined}
-                    onClick={() => setReviewPage(page)}
+            <h2 className="font-display text-[1.75rem] md:text-4xl text-primary-foreground mt-2 md:mt-3">
+              Loved by Doctors Worldwide
+            </h2>
+            <p className="text-primary-foreground/85 mt-2 text-sm">
+              verified reviews from practicing physicians
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row items-center gap-4 mb-4 sm:mb-6">
+            <button
+              onClick={prevReviews}
+              className="hidden sm:flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+              aria-label="Previous reviews"
+            >
+              <ChevronLeft className="w-5 h-5 text-primary-foreground" />
+            </button>
+            <div className="flex-1 min-w-0 w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {displayedReviews.map((r) => (
+                  <div
+                    key={r.name}
+                    className="home-review-card home-review-enter flex flex-col rounded-2xl bg-card p-5 sm:p-6 shadow-lg"
                   >
-                    <span aria-hidden="true" />
-                  </button>
+                    <div className="mb-5 flex items-center gap-3">
+                      <div
+                        aria-hidden="true"
+                        className="home-review-avatar flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-display text-lg font-bold"
+                      >
+                        {r.name.charAt(0)}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-sm font-semibold text-foreground">{r.name}</div>
+                        <div className="mt-0.5 text-xs text-muted-foreground">{r.role}</div>
+                      </div>
+                      <Quote aria-hidden="true" className="h-7 w-7 shrink-0 text-gold" />
+                    </div>
+                    <p className="text-sm text-foreground/85 leading-relaxed flex-1">{r.text}</p>
+                    <div
+                      aria-label={`${r.rating ?? 5} out of 5 stars`}
+                      className="mt-5 flex items-center gap-1 pt-4"
+                    >
+                      {(() => {
+                        const rating = Number(r.rating ?? 5);
+                        const full = Math.floor(rating);
+                        const hasHalf = rating - full >= 0.5;
+                        const empty = 5 - full - (hasHalf ? 1 : 0);
+                        const nodes = [];
+                        for (let i = 0; i < full; i++)
+                          nodes.push(
+                            <Star
+                              key={`full-${i}`}
+                              aria-hidden="true"
+                              className="h-4 w-4 fill-gold text-gold"
+                            />,
+                          );
+                        if (hasHalf)
+                          nodes.push(
+                            <StarHalf
+                              key={`half`}
+                              aria-hidden="true"
+                              className="h-4 w-4 fill-gold text-gold"
+                            />,
+                          );
+                        for (let i = 0; i < empty; i++)
+                          nodes.push(
+                            <Star
+                              key={`empty-${i}`}
+                              aria-hidden="true"
+                              className="h-4 w-4 text-muted-foreground/40"
+                            />,
+                          );
+                        return nodes;
+                      })()}
+                    </div>
+                  </div>
                 ))}
-              </div>
-            )}
+            </div>
+            <button
+              onClick={nextReviews}
+              className="hidden sm:flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+              aria-label="Next reviews"
+            >
+              <ChevronRight className="w-5 h-5 text-primary-foreground" />
+            </button>
+          </div>
+          <div className="flex sm:hidden justify-center gap-2">
+            <button
+              onClick={prevReviews}
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+              aria-label="Previous reviews"
+            >
+              <ChevronLeft className="w-5 h-5 text-primary-foreground" />
+            </button>
+            <button
+              onClick={nextReviews}
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+              aria-label="Next reviews"
+            >
+              <ChevronRight className="w-5 h-5 text-primary-foreground" />
+            </button>
           </div>
         </div>
       </section>
 
       {/* Training partners - moving marquee */}
-      <section className="home-training" aria-labelledby="home-training-heading">
+      <section className="home-surface home-training py-12 md:py-16">
         <div className="container-home">
-          <div className="academic-panel">
-            <p className="academic-eyebrow">Training network</p>
-            <div className="home-popular-heading">
-              <h2 id="home-training-heading">Our training partners</h2>
-            </div>
-
-            <div className="home-logo-marquee overflow-hidden">
-              <div className="training-logo-track">
-                {(() => {
-                  const logos = [
-                    {
-                      file: "images (1).webp",
-                      name: "Vydehi Advanced Simulation Academy (VASA)",
-                      width: 288,
-                      height: 175,
-                    },
-                    {
-                      file: "images.webp",
-                      name: "Ferty9 Fertility Center",
-                      width: 331,
-                      height: 152,
-                    },
-                    {
-                      file: "KIMS_Main_Logo_Col-01.webp",
-                      src: "/training-kims-480.webp",
-                      name: "KIMS Hospitals",
-                      width: 901,
-                      height: 402,
-                    },
-                    { file: "Logo-medicover.webp", name: "Medicover Hospitals", width: 250, height: 250 },
-                    { file: "logo.webp", name: "Ford Hospital", width: 109, height: 56 },
-                    {
-                      file: "Noora-Logo-01.webp",
-                      src: "/training-noora-480.webp",
-                      name: "Noora Hospital",
-                      width: 2250,
-                      height: 869,
-                    },
-                    {
-                      file: "Untitled-design.webp",
-                      name: "Dharma Diabetes & Metabolic Clinics",
-                      width: 500,
-                      height: 500,
-                    },
-                    {
-                      file: "VPH_New-Logo-1024x462.webp",
-                      src: "/training-vph-480.webp",
-                      name: "Virinchi Hospitals",
-                      width: 1024,
-                      height: 462,
-                    },
-                  ];
-                  return [0, 1].map((copy) => (
-                    <div
-                      className="training-logo-group"
-                      key={copy}
-                      aria-hidden={copy === 1 ? true : undefined}
-                    >
-                      {logos.map(({ file, src, name, width, height }) => (
-                        <figure key={file} className="training-logo-item">
-                          <div className="training-logo-image">
-                            <img
-                              src={src ?? `/Training partners/${file}`}
-                              alt={name}
-                              width={width}
-                              height={height}
-                              loading="lazy"
-                              className="max-w-full max-h-full object-contain"
-                            />
-                          </div>
-                          <figcaption aria-hidden="true">{name}</figcaption>
-                        </figure>
-                      ))}
-                    </div>
-                  ));
-                })()}
+          <div className="academic-intro mb-8">
+            <div>
+              <div className="text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-3">
+                Training network
               </div>
+              <h2 className="font-display text-3xl md:text-4xl text-foreground">
+                Our training partners
+              </h2>
+            </div>
+          </div>
+
+          <div className="home-logo-marquee overflow-hidden">
+            <div className="training-logo-track">
+              {(() => {
+                const logos = [
+                  { file: "images (1).webp", width: 288, height: 175 },
+                  { file: "images.webp", width: 331, height: 152 },
+                  {
+                    file: "KIMS_Main_Logo_Col-01.webp",
+                    src: "/training-kims-480.webp",
+                    width: 901,
+                    height: 402,
+                  },
+                  { file: "Logo-medicover.webp", width: 250, height: 250 },
+                  { file: "logo.webp", width: 109, height: 56 },
+                  {
+                    file: "Noora-Logo-01.webp",
+                    src: "/training-noora-480.webp",
+                    width: 2250,
+                    height: 869,
+                  },
+                  { file: "Untitled-design.webp", width: 500, height: 500 },
+                  {
+                    file: "VPH_New-Logo-1024x462.webp",
+                    src: "/training-vph-480.webp",
+                    width: 1024,
+                    height: 462,
+                  },
+                ];
+                return [0, 1].map((copy) => (
+                  <div
+                    className="training-logo-group"
+                    key={copy}
+                    aria-hidden={copy === 1 ? true : undefined}
+                  >
+                    {logos.map(({ file, src, width, height }) => (
+                      <div
+                        key={file}
+                        className="training-logo-item flex-shrink-0 w-44 h-24 sm:w-52 sm:h-28 flex items-center justify-center px-4"
+                      >
+                        <img
+                          src={src ?? `/Training partners/${file}`}
+                          alt={file}
+                          width={width}
+                          height={height}
+                          loading="lazy"
+                          style={{ maxWidth: width / 2, maxHeight: Math.min(80, height / 2) }}
+                          className="max-w-full max-h-full object-contain"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                ));
+              })()}
             </div>
           </div>
         </div>
       </section>
 
-      <section className="home-counsellor" aria-labelledby="home-counsellor-heading">
-        <div className="container-home home-counsellor-inner">
-          <Stethoscope className="home-counsellor-icon" aria-hidden="true" />
-          <div className="home-counsellor-copy">
-            <h2 id="home-counsellor-heading">Find the Right Medical Program for Your Career</h2>
-            <p>Speak with our academic counsellors and explore available programs.</p>
+      {/* CTA */}
+      <section className="home-admissions home-section-panel">
+        <div className="container-home py-8 md:py-14 grid md:grid-cols-2 gap-5 md:gap-6 items-center">
+          <div className="admissions-copy">
+            <div className="admissions-eyebrow inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-gold font-semibold">
+              <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
+              Admissions open
+            </div>
+            <h2 className="font-display text-[1.75rem] leading-tight md:text-[2.75rem] mt-3 md:mt-4 max-w-xl">
+              Begin the next chapter of your medical career
+            </h2>
+            <p className="mt-3 md:mt-4 max-w-lg text-sm sm:text-base text-foreground/80">
+              Explore your next step with guidance on fellowships, PG Diplomas and certificate
+              programs.
+            </p>
           </div>
-          <Link to="/contact-us" className="home-counsellor-action">
-            Talk to an Academic Counsellor <ArrowRight aria-hidden="true" size={16} />
-          </Link>
+          <div className="admissions-actions rounded-2xl p-5 sm:p-8 md:ml-auto w-full max-w-md">
+            <div className="text-xs uppercase tracking-[0.16em] text-gold font-semibold">
+              Your next step
+            </div>
+            <h3 className="font-display text-lg sm:text-xl mt-2 sm:mt-3">
+              Find the program that fits your goals.
+            </h3>
+            <p className="mt-2 mb-4 sm:mb-5 text-sm sm:text-base text-muted-foreground">
+              Speak with our team or explore the available programs.
+            </p>
+            <Link
+              to="/contact-us"
+              className="admissions-primary flex items-center justify-between gap-3 px-5 py-3 sm:py-3.5 text-sm font-semibold rounded-xl transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+            >
+              Talk to Counsellor
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/top-medical-courses"
+              className="admissions-secondary mt-2 sm:mt-3 flex items-center justify-center gap-2 py-2 text-sm font-semibold rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+            >
+              Browse programs
+            </Link>
+          </div>
         </div>
       </section>
     </div>
