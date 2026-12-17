@@ -57,6 +57,8 @@ export function blogHead(blog: Blog | undefined) {
 
 export function GuideBlog({ blog }: { blog: Blog }) {
   const image = blogArticleImage(blog.image_url, blog.article_image_url);
+  const titleBreak =
+    blog.slug === "clinical-cardiology-fellowship-vs-dm-cardiology" ? blog.title.indexOf(": ") : -1;
   return (
     <div
       className={`home-page resource-page resource-article mbbs-guide min-h-screen${blog.slug === "difference-between-fellowship-pg-diploma-for-doctors-india" ? " fellowship-comparison" : ""}`}
@@ -67,7 +69,17 @@ export function GuideBlog({ blog }: { blog: Blog }) {
             <ArrowLeft size={16} aria-hidden="true" /> Back to Blogs
           </a>
           <div className="mbbs-guide-hero-content">
-            <h1>{blog.title}</h1>
+            <h1 className={titleBreak >= 0 ? "cardiology-comparison-title" : undefined}>
+              {titleBreak >= 0 ? (
+                <>
+                  {blog.title.slice(0, titleBreak + 2)}
+                  <br />
+                  {blog.title.slice(titleBreak + 2)}
+                </>
+              ) : (
+                blog.title
+              )}
+            </h1>
           </div>
         </div>
       </section>

@@ -4066,6 +4066,15 @@ img {
   padding-inline: clamp(1.25rem, 5vw, 5rem);
 }
 
+.mbbs-guide-hero-content:has(> .cardiology-comparison-title) {
+  container-type: inline-size;
+}
+
+.resource-page.resource-article.mbbs-guide > .resource-hero h1.cardiology-comparison-title {
+  font-size: min(2.5rem, 4.4cqw);
+  white-space: nowrap;
+}
+
 .resource-page.resource-article > .resource-hero a[href="/blog"],
 .resource-page.resource-article > .resource-hero a[href="/blog"]:hover {
   padding: 0;
