@@ -1,9 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { supabaseClient } from "@/lib/supabase";
 import { Trash2, Calendar, Mail, Phone, CheckCircle2 } from "lucide-react";
 import type { ContactMessage } from "@/lib/supabase";
 import { CrmDeliveryDetails } from "@/components/CrmDeliveryDetails";
+import { getAdminAccessToken } from "@/lib/admin-token";
+import {
+  deleteAdminMessage,
+  getAdminMessages,
+  updateAdminMessage,
+} from "@/lib/admin-messages.function";
 
 export const Route = createFileRoute("/admin/messages")({
   head: () => ({
@@ -21,28 +26,19 @@ function AdminMessages() {
   const [deleting, setDeleting] = useState<string | null>(null);
   const [updating, setUpdating] = useState<string | null>(null);
   const [filter, setFilter] = useState<"all" | "new" | "reviewed" | "responded">("all");
-
-  useEffect(() => {
-    loadMessages();
-  }, []);
+  const [loadError, setLoadError] = useState("");
 
   const loadMessages = async () => {
     try {
-      let query = supabaseClient
-        .from("contact_messages")
-        .select("*")
-        .order("created_at", { ascending: false });
-
-      if (filter !== "all") {
-        query = query.eq("status", filter);
-      }
-
-      const { data, error } = await query;
-
-      if (error) throw error;
-      setMessages(data || []);
+      setLoadError("");
+      const accessToken = await getAdminAccessToken();
+      const data = await getAdminMessages({
+        data: { accessToken, status: filter === "all" ? undefined : filter },
+      });
+      setMessages(data);
     } catch (error) {
       console.error("Error loading messages:", error);
+      setLoadError(error instanceof Error ? error.message : "Unable to load messages.");
     } finally {
       setLoading(false);
     }
@@ -58,9 +54,8 @@ function AdminMessages() {
 
     setDeleting(id);
     try {
-      const { error } = await supabaseClient.from("contact_messages").delete().eq("id", id);
-
-      if (error) throw error;
+      const accessToken = await getAdminAccessToken();
+      await deleteAdminMessage({ data: { accessToken, id } });
       setMessages(messages.filter((m) => m.id !== id));
     } catch (error) {
       alert("Error deleting message: " + (error as any).message);
@@ -72,12 +67,8 @@ function AdminMessages() {
   const updateStatus = async (id: string, status: ContactMessage["status"]) => {
     setUpdating(id);
     try {
-      const { error } = await supabaseClient
-        .from("contact_messages")
-        .update({ status, updated_at: new Date().toISOString() })
-        .eq("id", id);
-
-      if (error) throw error;
+      const accessToken = await getAdminAccessToken();
+      await updateAdminMessage({ data: { accessToken, id, status } });
 
       setMessages(messages.map((m) => (m.id === id ? { ...m, status } : m)));
     } catch (error) {
@@ -142,7 +133,14 @@ function AdminMessages() {
         ))}
       </div>
 
-      {messages.length === 0 ? (
+      {loadError ? (
+        <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-5 text-red-800">
+          {loadError}
+          <button type="button" className="ml-3 underline" onClick={() => void loadMessages()}>
+            Try again
+          </button>
+        </div>
+      ) : messages.length === 0 ? (
         <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center shadow-sm">
           <p className="text-gray-600">No messages found</p>
         </div>

@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabaseClient } from "@/lib/supabase";
 import { MessageSquare, Mail, FileText, TrendingUp, BookOpen, Users } from "lucide-react";
+import { getAdminAccessToken } from "@/lib/admin-token";
+import { getAdminMessageCounts } from "@/lib/admin-messages.function";
 
 export const Route = createFileRoute("/admin/")({
   head: () => ({
@@ -23,6 +25,7 @@ function AdminDashboard() {
     courseCount: 0,
   });
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     loadStats();
@@ -36,9 +39,8 @@ function AdminDashboard() {
         .select("id", { count: "exact", head: true });
 
       // Fetch contact messages
-      const { count: messageCount, data: messages } = await supabaseClient
-        .from("contact_messages")
-        .select("id, status", { count: "exact" });
+      const accessToken = await getAdminAccessToken();
+      const messageCounts = await getAdminMessageCounts({ data: { accessToken } });
 
       // Fetch applications
       const { count: applicationCount, data: applications } = await supabaseClient
@@ -50,12 +52,12 @@ function AdminDashboard() {
         .from("courses")
         .select("id", { count: "exact", head: true });
 
-      const pendingMessages = messages?.filter((m) => m.status === "new").length || 0;
+      const pendingMessages = messageCounts.pending;
       const newApplications = applications?.filter((a) => a.status === "new").length || 0;
 
       setStats({
         commentCount: commentCount || 0,
-        messageCount: messageCount || 0,
+        messageCount: messageCounts.total,
         pendingMessages,
         applicationCount: applicationCount || 0,
         newApplications,
@@ -63,6 +65,7 @@ function AdminDashboard() {
       });
     } catch (error) {
       console.error("Error loading stats:", error);
+      setError(error instanceof Error ? error.message : "Unable to load dashboard statistics.");
     } finally {
       setLoading(false);
     }
@@ -102,6 +105,11 @@ function AdminDashboard() {
         <p className="text-gray-600 mt-2">Your workspace at a glance.</p>
       </div>
 
+      {error && (
+        <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-red-800">
+          {error}
+        </div>
+      )}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
         <StatCard
           icon={BookOpen}

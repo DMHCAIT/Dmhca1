@@ -18,6 +18,7 @@ import {
   Settings,
   BookOpen,
   Users,
+  ContactRound,
   CalendarDays,
   Menu,
   X,
@@ -123,6 +124,12 @@ function AdminLayout() {
     },
     { icon: MessageSquare, label: "Event Comments", href: "/admin/comments", key: "comments" },
     { icon: Mail, label: "Contact Messages", href: "/admin/messages", key: "messages" },
+    {
+      icon: ContactRound,
+      label: "Leads",
+      href: "/admin/leads/cosmetology",
+      key: "leads",
+    },
     { icon: Image, label: "Media Manager", href: "/admin/media", key: "media" },
     { icon: Settings, label: "Settings", href: "/admin/settings", key: "settings" },
   ];
@@ -201,23 +208,46 @@ function AdminLayout() {
           )}
           {menuItems
             .filter((item) => role && canAccessAdminPath(role, item.href))
-            .map((item) => (
-              <Link
-                key={item.key}
-                to={item.href}
-                aria-label={item.label}
-                title={!sidebarOpen ? item.label : undefined}
-                onClick={() => {
-                  if (window.matchMedia("(max-width: 639px)").matches) setSidebarOpen(false);
-                }}
-                className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium text-slate-300 transition hover:bg-white/10 hover:text-white ${sidebarOpen ? "" : "justify-center"}`}
-                activeProps={{ className: "bg-white/10 text-white shadow-[inset_3px_0_0_#f7cbd7]" }}
-                activeOptions={{ exact: item.href === "/admin" }}
-              >
-                <item.icon size={18} className="shrink-0" />
-                {sidebarOpen && <span className="truncate">{item.label}</span>}
-              </Link>
-            ))}
+            .map((item) =>
+              item.key === "leads" && sidebarOpen ? (
+                <div key={item.key}>
+                  <div className="flex min-h-11 items-center gap-3 px-3 text-sm font-medium text-slate-300">
+                    <item.icon size={18} className="shrink-0" />
+                    <span>{item.label}</span>
+                  </div>
+                  <Link
+                    to={item.href}
+                    onClick={() => {
+                      if (window.matchMedia("(max-width: 639px)").matches) setSidebarOpen(false);
+                    }}
+                    className="ml-6 block rounded-xl px-3 py-2 text-sm leading-5 text-slate-300 transition hover:bg-white/10 hover:text-white"
+                    activeProps={{
+                      className: "bg-white/10 text-white shadow-[inset_3px_0_0_#f7cbd7]",
+                    }}
+                  >
+                    PG Diploma in Cosmetology and Aesthetic Medicine
+                  </Link>
+                </div>
+              ) : (
+                <Link
+                  key={item.key}
+                  to={item.href}
+                  aria-label={item.label}
+                  title={!sidebarOpen ? item.label : undefined}
+                  onClick={() => {
+                    if (window.matchMedia("(max-width: 639px)").matches) setSidebarOpen(false);
+                  }}
+                  className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium text-slate-300 transition hover:bg-white/10 hover:text-white ${sidebarOpen ? "" : "justify-center"}`}
+                  activeProps={{
+                    className: "bg-white/10 text-white shadow-[inset_3px_0_0_#f7cbd7]",
+                  }}
+                  activeOptions={{ exact: item.href === "/admin" }}
+                >
+                  <item.icon size={18} className="shrink-0" />
+                  {sidebarOpen && <span className="truncate">{item.label}</span>}
+                </Link>
+              ),
+            )}
         </nav>
 
         <div className="border-t border-white/10 p-3">

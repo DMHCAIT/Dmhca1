@@ -96,6 +96,8 @@ import { Route as EndocrinologyCoursesIndexRouteImport } from './routes/endocrin
 import { Route as EventsIndexRouteImport } from './routes/events.index'
 import { Route as EventsSlugRouteImport } from './routes/events.$slug'
 import { Route as InternalMedicineCoursesIndexRouteImport } from './routes/internal-medicine-courses.index'
+import { Route as LandingPgDiplomaCosmetologyAestheticMedicineRouteImport } from './routes/landing.pg-diploma-cosmetology-aesthetic-medicine'
+import { Route as LandingPgDiplomaCosmetologyAestheticMedicineThankYouRouteImport } from './routes/landing.pg-diploma-cosmetology-aesthetic-medicine-thank-you'
 import { Route as NeurologyCoursesIndexRouteImport } from './routes/neurology-courses.index'
 import { Route as ObsGynaeCoursesCityRouteImport } from './routes/obs-gynae-courses/$city'
 import { Route as ObstetricsAndGynecologyCoursesIndexRouteImport } from './routes/obstetrics-and-gynecology-courses/index'
@@ -114,6 +116,7 @@ import { Route as TopMedicalCoursesFmtRouteImport } from './routes/top-medical-c
 import { Route as TopMedicalCoursesSpecialtyRouteImport } from './routes/top-medical-courses.$specialty'
 import { Route as VerificationCertificateIdRouteImport } from './routes/verification.$certificateId'
 import { Route as VerifyCertificateIdRouteImport } from './routes/verify.$certificateId'
+import { Route as AdminLeadsCosmetologyRouteImport } from './routes/admin.leads.cosmetology'
 import { Route as TopMedicalCoursesFmtSpecialtyRouteImport } from './routes/top-medical-courses.$fmt.$specialty'
 import { Route as CoursesCourseSlugLessonsLessonSlugRouteImport } from './routes/courses.$courseSlug.lessons.$lessonSlug'
 
@@ -578,6 +581,18 @@ const InternalMedicineCoursesIndexRoute =
     path: '/internal-medicine-courses/',
     getParentRoute: () => rootRouteImport,
   } as any)
+const LandingPgDiplomaCosmetologyAestheticMedicineRoute =
+  LandingPgDiplomaCosmetologyAestheticMedicineRouteImport.update({
+    id: '/landing/pg-diploma-cosmetology-aesthetic-medicine',
+    path: '/landing/pg-diploma-cosmetology-aesthetic-medicine',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LandingPgDiplomaCosmetologyAestheticMedicineThankYouRoute =
+  LandingPgDiplomaCosmetologyAestheticMedicineThankYouRouteImport.update({
+    id: '/landing/pg-diploma-cosmetology-aesthetic-medicine-thank-you',
+    path: '/landing/pg-diploma-cosmetology-aesthetic-medicine-thank-you',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const NeurologyCoursesIndexRoute = NeurologyCoursesIndexRouteImport.update({
   id: '/neurology-courses/',
   path: '/neurology-courses/',
@@ -673,6 +688,11 @@ const VerifyCertificateIdRoute = VerifyCertificateIdRouteImport.update({
   path: '/$certificateId',
   getParentRoute: () => VerifyRoute,
 } as any)
+const AdminLeadsCosmetologyRoute = AdminLeadsCosmetologyRouteImport.update({
+  id: '/leads/cosmetology',
+  path: '/leads/cosmetology',
+  getParentRoute: () => AdminRoute,
+} as any)
 const TopMedicalCoursesFmtSpecialtyRoute =
   TopMedicalCoursesFmtSpecialtyRouteImport.update({
     id: '/$specialty',
@@ -760,6 +780,8 @@ export interface FileRoutesByFullPath {
   '/embryology-courses/$city': typeof EmbryologyCoursesCityRoute
   '/emergency-medicine-courses/$city': typeof EmergencyMedicineCoursesCityRoute
   '/events/$slug': typeof EventsSlugRoute
+  '/landing/pg-diploma-cosmetology-aesthetic-medicine': typeof LandingPgDiplomaCosmetologyAestheticMedicineRoute
+  '/landing/pg-diploma-cosmetology-aesthetic-medicine-thank-you': typeof LandingPgDiplomaCosmetologyAestheticMedicineThankYouRoute
   '/obs-gynae-courses/$city': typeof ObsGynaeCoursesCityRoute
   '/obstetrics-and-gynecology-courses/$city': typeof ObstetricsAndGynecologyCoursesCityRoute
   '/oncology-courses/$city': typeof OncologyCoursesCityRoute
@@ -792,6 +814,7 @@ export interface FileRoutesByFullPath {
   '/radiology-courses/': typeof RadiologyCoursesIndexRoute
   '/sitemap/': typeof SitemapIndexRoute
   '/top-medical-courses/': typeof TopMedicalCoursesIndexRoute
+  '/admin/leads/cosmetology': typeof AdminLeadsCosmetologyRoute
   '/top-medical-courses/$fmt/$specialty': typeof TopMedicalCoursesFmtSpecialtyRoute
   '/courses/$courseSlug/lessons/$lessonSlug': typeof CoursesCourseSlugLessonsLessonSlugRoute
 }
@@ -867,6 +890,8 @@ export interface FileRoutesByTo {
   '/embryology-courses/$city': typeof EmbryologyCoursesCityRoute
   '/emergency-medicine-courses/$city': typeof EmergencyMedicineCoursesCityRoute
   '/events/$slug': typeof EventsSlugRoute
+  '/landing/pg-diploma-cosmetology-aesthetic-medicine': typeof LandingPgDiplomaCosmetologyAestheticMedicineRoute
+  '/landing/pg-diploma-cosmetology-aesthetic-medicine-thank-you': typeof LandingPgDiplomaCosmetologyAestheticMedicineThankYouRoute
   '/obs-gynae-courses/$city': typeof ObsGynaeCoursesCityRoute
   '/obstetrics-and-gynecology-courses/$city': typeof ObstetricsAndGynecologyCoursesCityRoute
   '/oncology-courses/$city': typeof OncologyCoursesCityRoute
@@ -899,6 +924,7 @@ export interface FileRoutesByTo {
   '/radiology-courses': typeof RadiologyCoursesIndexRoute
   '/sitemap': typeof SitemapIndexRoute
   '/top-medical-courses': typeof TopMedicalCoursesIndexRoute
+  '/admin/leads/cosmetology': typeof AdminLeadsCosmetologyRoute
   '/top-medical-courses/$fmt/$specialty': typeof TopMedicalCoursesFmtSpecialtyRoute
   '/courses/$courseSlug/lessons/$lessonSlug': typeof CoursesCourseSlugLessonsLessonSlugRoute
 }
@@ -977,6 +1003,8 @@ export interface FileRoutesById {
   '/embryology-courses/$city': typeof EmbryologyCoursesCityRoute
   '/emergency-medicine-courses/$city': typeof EmergencyMedicineCoursesCityRoute
   '/events/$slug': typeof EventsSlugRoute
+  '/landing/pg-diploma-cosmetology-aesthetic-medicine': typeof LandingPgDiplomaCosmetologyAestheticMedicineRoute
+  '/landing/pg-diploma-cosmetology-aesthetic-medicine-thank-you': typeof LandingPgDiplomaCosmetologyAestheticMedicineThankYouRoute
   '/obs-gynae-courses/$city': typeof ObsGynaeCoursesCityRoute
   '/obstetrics-and-gynecology-courses/$city': typeof ObstetricsAndGynecologyCoursesCityRoute
   '/oncology-courses/$city': typeof OncologyCoursesCityRoute
@@ -1009,6 +1037,7 @@ export interface FileRoutesById {
   '/radiology-courses/': typeof RadiologyCoursesIndexRoute
   '/sitemap/': typeof SitemapIndexRoute
   '/top-medical-courses/': typeof TopMedicalCoursesIndexRoute
+  '/admin/leads/cosmetology': typeof AdminLeadsCosmetologyRoute
   '/top-medical-courses/$fmt/$specialty': typeof TopMedicalCoursesFmtSpecialtyRoute
   '/courses/$courseSlug/lessons/$lessonSlug': typeof CoursesCourseSlugLessonsLessonSlugRoute
 }
@@ -1088,6 +1117,8 @@ export interface FileRouteTypes {
     | '/embryology-courses/$city'
     | '/emergency-medicine-courses/$city'
     | '/events/$slug'
+    | '/landing/pg-diploma-cosmetology-aesthetic-medicine'
+    | '/landing/pg-diploma-cosmetology-aesthetic-medicine-thank-you'
     | '/obs-gynae-courses/$city'
     | '/obstetrics-and-gynecology-courses/$city'
     | '/oncology-courses/$city'
@@ -1120,6 +1151,7 @@ export interface FileRouteTypes {
     | '/radiology-courses/'
     | '/sitemap/'
     | '/top-medical-courses/'
+    | '/admin/leads/cosmetology'
     | '/top-medical-courses/$fmt/$specialty'
     | '/courses/$courseSlug/lessons/$lessonSlug'
   fileRoutesByTo: FileRoutesByTo
@@ -1195,6 +1227,8 @@ export interface FileRouteTypes {
     | '/embryology-courses/$city'
     | '/emergency-medicine-courses/$city'
     | '/events/$slug'
+    | '/landing/pg-diploma-cosmetology-aesthetic-medicine'
+    | '/landing/pg-diploma-cosmetology-aesthetic-medicine-thank-you'
     | '/obs-gynae-courses/$city'
     | '/obstetrics-and-gynecology-courses/$city'
     | '/oncology-courses/$city'
@@ -1227,6 +1261,7 @@ export interface FileRouteTypes {
     | '/radiology-courses'
     | '/sitemap'
     | '/top-medical-courses'
+    | '/admin/leads/cosmetology'
     | '/top-medical-courses/$fmt/$specialty'
     | '/courses/$courseSlug/lessons/$lessonSlug'
   id:
@@ -1304,6 +1339,8 @@ export interface FileRouteTypes {
     | '/embryology-courses/$city'
     | '/emergency-medicine-courses/$city'
     | '/events/$slug'
+    | '/landing/pg-diploma-cosmetology-aesthetic-medicine'
+    | '/landing/pg-diploma-cosmetology-aesthetic-medicine-thank-you'
     | '/obs-gynae-courses/$city'
     | '/obstetrics-and-gynecology-courses/$city'
     | '/oncology-courses/$city'
@@ -1336,6 +1373,7 @@ export interface FileRouteTypes {
     | '/radiology-courses/'
     | '/sitemap/'
     | '/top-medical-courses/'
+    | '/admin/leads/cosmetology'
     | '/top-medical-courses/$fmt/$specialty'
     | '/courses/$courseSlug/lessons/$lessonSlug'
   fileRoutesById: FileRoutesById
@@ -1398,6 +1436,8 @@ export interface RootRouteChildren {
   CriticalCareMedicineCoursesCityRoute: typeof CriticalCareMedicineCoursesCityRoute
   EmbryologyCoursesCityRoute: typeof EmbryologyCoursesCityRoute
   EmergencyMedicineCoursesCityRoute: typeof EmergencyMedicineCoursesCityRoute
+  LandingPgDiplomaCosmetologyAestheticMedicineRoute: typeof LandingPgDiplomaCosmetologyAestheticMedicineRoute
+  LandingPgDiplomaCosmetologyAestheticMedicineThankYouRoute: typeof LandingPgDiplomaCosmetologyAestheticMedicineThankYouRoute
   ObsGynaeCoursesCityRoute: typeof ObsGynaeCoursesCityRoute
   ObstetricsAndGynecologyCoursesCityRoute: typeof ObstetricsAndGynecologyCoursesCityRoute
   OncologyCoursesCityRoute: typeof OncologyCoursesCityRoute
@@ -2040,6 +2080,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InternalMedicineCoursesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/landing/pg-diploma-cosmetology-aesthetic-medicine': {
+      id: '/landing/pg-diploma-cosmetology-aesthetic-medicine'
+      path: '/landing/pg-diploma-cosmetology-aesthetic-medicine'
+      fullPath: '/landing/pg-diploma-cosmetology-aesthetic-medicine'
+      preLoaderRoute: typeof LandingPgDiplomaCosmetologyAestheticMedicineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/landing/pg-diploma-cosmetology-aesthetic-medicine-thank-you': {
+      id: '/landing/pg-diploma-cosmetology-aesthetic-medicine-thank-you'
+      path: '/landing/pg-diploma-cosmetology-aesthetic-medicine-thank-you'
+      fullPath: '/landing/pg-diploma-cosmetology-aesthetic-medicine-thank-you'
+      preLoaderRoute: typeof LandingPgDiplomaCosmetologyAestheticMedicineThankYouRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/neurology-courses/': {
       id: '/neurology-courses/'
       path: '/neurology-courses'
@@ -2166,6 +2220,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VerifyCertificateIdRouteImport
       parentRoute: typeof VerifyRoute
     }
+    '/admin/leads/cosmetology': {
+      id: '/admin/leads/cosmetology'
+      path: '/leads/cosmetology'
+      fullPath: '/admin/leads/cosmetology'
+      preLoaderRoute: typeof AdminLeadsCosmetologyRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/top-medical-courses/$fmt/$specialty': {
       id: '/top-medical-courses/$fmt/$specialty'
       path: '/$specialty'
@@ -2200,6 +2261,7 @@ interface AdminRouteChildren {
   AdminSyncCoursesRoute: typeof AdminSyncCoursesRoute
   AdminUsersRoute: typeof AdminUsersRoute
   AdminIndexRoute: typeof AdminIndexRoute
+  AdminLeadsCosmetologyRoute: typeof AdminLeadsCosmetologyRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
@@ -2219,6 +2281,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminSyncCoursesRoute: AdminSyncCoursesRoute,
   AdminUsersRoute: AdminUsersRoute,
   AdminIndexRoute: AdminIndexRoute,
+  AdminLeadsCosmetologyRoute: AdminLeadsCosmetologyRoute,
 }
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
@@ -2332,6 +2395,10 @@ const rootRouteChildren: RootRouteChildren = {
   CriticalCareMedicineCoursesCityRoute: CriticalCareMedicineCoursesCityRoute,
   EmbryologyCoursesCityRoute: EmbryologyCoursesCityRoute,
   EmergencyMedicineCoursesCityRoute: EmergencyMedicineCoursesCityRoute,
+  LandingPgDiplomaCosmetologyAestheticMedicineRoute:
+    LandingPgDiplomaCosmetologyAestheticMedicineRoute,
+  LandingPgDiplomaCosmetologyAestheticMedicineThankYouRoute:
+    LandingPgDiplomaCosmetologyAestheticMedicineThankYouRoute,
   ObsGynaeCoursesCityRoute: ObsGynaeCoursesCityRoute,
   ObstetricsAndGynecologyCoursesCityRoute:
     ObstetricsAndGynecologyCoursesCityRoute,

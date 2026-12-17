@@ -47,6 +47,20 @@ export const ContactFormSchema = z.object({
   phone: internationalPhone,
   course: z.string().trim().max(500).optional(),
   message: z.string().trim().min(3).max(10000),
+  landing: z
+    .object({
+      country: z.string().trim().min(1).max(100),
+      callingCode: z.string().trim().min(1).max(30),
+      nationalPhone: z.string().trim().min(1).max(50),
+      qualification: z
+        .string()
+        .refine((value) => ["MBBS", "DGO", "MD/MS/DNB", "Others"].includes(value)),
+      city: z.string().trim().min(1).max(200),
+      contactTime: z
+        .string()
+        .refine((value) => ["Any time", "Morning", "Afternoon", "Evening"].includes(value)),
+    })
+    .optional(),
 });
 
 export const ChatbotInquirySchema = z.object({

@@ -163,6 +163,13 @@ function RootComponent() {
     pathname.startsWith("/admin/") ||
     pathname === "/admin-login" ||
     pathname === "/admin-login/";
+  const isCosmetologyLandingPage =
+    pathname === "/landing/pg-diploma-cosmetology-aesthetic-medicine" ||
+    pathname === "/landing/pg-diploma-cosmetology-aesthetic-medicine/";
+  const isLandingRoute =
+    isCosmetologyLandingPage ||
+    pathname === "/landing/pg-diploma-cosmetology-aesthetic-medicine-thank-you" ||
+    pathname === "/landing/pg-diploma-cosmetology-aesthetic-medicine-thank-you/";
 
   const [showPopin, setShowPopin] = useState(false);
   useEffect(() => {
@@ -188,13 +195,18 @@ function RootComponent() {
       <QueryClientProvider client={queryClient}>
         <PricingProvider currency={region.currency}>
           <div className="min-h-screen flex flex-col">
-            {!isAdminRoute && <Header />}
+            {!isAdminRoute && !isLandingRoute && <Header />}
             <main className="flex-1">
               <Outlet />
             </main>
-            {!isAdminRoute && <Footer isHomePage={pathname === "/"} />}
+            {!isAdminRoute && !isLandingRoute && <Footer isHomePage={pathname === "/"} />}
+            {isLandingRoute && (
+              <div id={isCosmetologyLandingPage ? "contact" : undefined}>
+                <Footer isHomePage />
+              </div>
+            )}
 
-            {!isAdminRoute && showPopin && (
+            {!isAdminRoute && !isLandingRoute && showPopin && (
               <Suspense fallback={<AuthModalLoading onClose={dismissPopin} />}>
                 <SignupFlow
                   isOpen={true}
@@ -206,7 +218,7 @@ function RootComponent() {
             )}
 
             {/* Contact Strip - Fixed to bottom */}
-            {!isAdminRoute && <ContactStrip />}
+            {!isAdminRoute && !isLandingRoute && <ContactStrip />}
           </div>
         </PricingProvider>
       </QueryClientProvider>

@@ -1,6 +1,7 @@
 import { createHmac } from "node:crypto";
 
 export type EnquiryChannel = "contact" | "chatbot";
+export type CrmSource = EnquiryChannel | "cosmetology_landing";
 export interface CrmPayload {
   event_id: string;
   lead: {
@@ -8,18 +9,29 @@ export interface CrmPayload {
     phone: string;
     email: string;
     course: string;
+    country?: string;
+    qualification?: string;
+    category?: string;
     message: string;
   };
   transcript?: { role: "user" | "assistant"; content: string }[];
 }
 
-export async function deliverToCrm(channel: EnquiryChannel, payload: CrmPayload) {
-  const sourceId =
-    channel === "chatbot" ? process.env.CRM_CHATBOT_SOURCE_ID : process.env.CRM_SOURCE_ID;
-  const apiKey =
-    channel === "chatbot" ? process.env.CRM_CHATBOT_SOURCE_API_KEY : process.env.CRM_SOURCE_API_KEY;
+export async function deliverToCrm(channel: CrmSource, payload: CrmPayload) {
+  const credentials = {
+    contact: [process.env.CRM_SOURCE_ID, process.env.CRM_SOURCE_API_KEY],
+    chatbot: [process.env.CRM_CHATBOT_SOURCE_ID, process.env.CRM_CHATBOT_SOURCE_API_KEY],
+    cosmetology_landing: [
+      process.env.CRM_COSMETOLOGY_SOURCE_ID,
+      process.env.CRM_COSMETOLOGY_SOURCE_API_KEY,
+    ],
+  } as const;
+  const [sourceId, apiKey] = credentials[channel];
   const signingKey = process.env.CRM_INTAKE_SIGNING_KEY;
   const baseUrl = process.env.CRM_BASE_URL;
+  if (channel === "cosmetology_landing" && (!sourceId || !apiKey)) {
+    throw new Error("Cosmetology CRM source credentials are missing.");
+  }
   if (!sourceId || !apiKey || !signingKey || !baseUrl) {
     throw new Error("Required CRM environment variables are missing.");
   }

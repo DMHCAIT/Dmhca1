@@ -18,10 +18,13 @@ The admin panel already has the infrastructure to manage form submissions. The *
   `CRM_CHATBOT_SOURCE_ID`, `CRM_CHATBOT_SOURCE_API_KEY`, and
   `CRM_INTAKE_SIGNING_KEY` on the **website backend**. Contact and chatbot handlers
   select their respective source credentials; the client cannot select the channel.
-- The backend awaits `POST /api/webhooks/lead-intake`. It signs the exact JSON body
-  with HMAC-SHA256 using the signing-key string directly and sends the required
+- The backend signs the exact JSON body with HMAC-SHA256 using the signing-key string directly and sends the required
   bearer, source, Unix-seconds timestamp, and `v1=` signature headers. Only HTTP 202
   marks delivery complete. Requests time out after 15 seconds and do not follow redirects.
+- Ordinary contact and chatbot submissions await CRM delivery. The cosmetology landing
+  form responds after the enquiry is saved and uses Vercel's `waitUntil` to continue
+  CRM delivery in the background. Interrupted deliveries remain pending for retry;
+  schedule `npm run crm:retry` for automatic recovery.
 - If the CRM source restricts origins, set `CRM_ORIGIN` to an exactly allowed origin.
   No Origin header is sent unless this variable is configured.
 - Enquiries are saved **before** delivery. A CRM outage does not discard a saved
@@ -49,6 +52,34 @@ Chatbot Inquiries; retrying is a trusted backend operation, not a public API.
 
 Run `npm run test:crm` for mocked contract, validation, persistence, and retry tests.
 Tests do not send enquiries to real CRM or database services.
+
+### Cosmetology landing-page leads
+
+Apply [migration 033](migrations/033_cosmetology_landing_leads.sql) before enabling
+the updated landing form. It adds structured landing details, identifies earlier
+matching landing enquiries, and restricts direct database access to those leads.
+Deploy the updated admin code with the migration: full admins access the records
+through verified server functions, including from Contact Messages.
+
+Open **Leads → PG Diploma in Cosmetology and Aesthetic Medicine** to view and
+export enquiries. Filters use the admin's local time zone; custom date ranges
+include both selected days. The Excel download contains all results of the applied
+filter. Earlier enquiries retain their original message, but details that were
+not stored separately (such as country) cannot be recovered.
+
+For CRM delivery, create a separate **Website form** integration source named
+`Facebook` in the CRM and configure its source ID and API key on the website backend
+as `CRM_COSMETOLOGY_SOURCE_ID` and `CRM_COSMETOLOGY_SOURCE_API_KEY`. Keep the
+existing signing key and origin configuration. The CRM sets the lead's source from
+the integration source name; the Facebook Lead Ads channel cannot authenticate
+website intake requests. These credentials are required, with no fallback to the
+ordinary contact source. Until configured, enquiries remain saved locally and their
+CRM delivery is marked failed for retry. Once configured, restart or redeploy the
+backend and run the retry command. The CRM payload specifies course
+`PG Diploma in Cosmetology & Aesthetic Medicine` and category `PG Diploma`.
+All submissions from this landing page receive this source label, including direct
+visits; it is not proof of Facebook attribution. CRM duplicate-matching rules may
+attach an enquiry to an existing lead without overwriting its fields.
 
 ### Deployment connectivity
 

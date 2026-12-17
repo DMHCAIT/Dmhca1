@@ -1,4 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
+import type { z } from "zod";
+import type { ContactFormSchema } from "./enquiry-schema.ts";
 import { deliverToCrm, type CrmPayload, type EnquiryChannel } from "./crm.server.ts";
 
 export function enquiryDatabase() {
@@ -17,9 +19,14 @@ interface Enquiry {
   message: string;
   transcript?: CrmPayload["transcript"];
   timestamp?: string;
+  landing?: z.infer<typeof ContactFormSchema>["landing"];
 }
 
-export async function saveEnquiry(channel: EnquiryChannel, data: Enquiry) {
+export async function saveEnquiry(
+  channel: EnquiryChannel,
+  data: Enquiry,
+  scheduleDelivery?: (delivery: Promise<void>) => void,
+) {
   const db = enquiryDatabase();
   const table = channel === "contact" ? "contact_messages" : "applications";
   const record =
@@ -30,6 +37,10 @@ export async function saveEnquiry(channel: EnquiryChannel, data: Enquiry) {
           phone: data.phone,
           course: data.course || null,
           message: data.message,
+          ...(data.landing && {
+            lead_source: "pg-diploma-cosmetology-aesthetic-medicine",
+            landing_details: data.landing,
+          }),
         }
       : {
           full_name: data.name,
@@ -59,7 +70,23 @@ export async function saveEnquiry(channel: EnquiryChannel, data: Enquiry) {
     console.error("Enquiry save failed", { channel, code: error.code });
     throw new Error("Failed to save your enquiry. Please try again.");
   }
-  const crmStatus = await deliverSavedEnquiry(channel, data.event_id);
+  const delivery = deliverSavedEnquiry(channel, data.event_id);
+  if (scheduleDelivery) {
+    scheduleDelivery(
+      delivery.then(
+        () => {},
+        (error: unknown) => {
+          console.error("Background CRM delivery failed", {
+            channel,
+            eventId: data.event_id,
+            error: error instanceof Error ? error.message : "Unknown delivery error",
+          });
+        },
+      ),
+    );
+    return { success: true, crmStatus: "pending" as const };
+  }
+  const crmStatus = await delivery;
   return { success: true, crmStatus };
 }
 
@@ -74,13 +101,24 @@ export async function deliverSavedEnquiry(channel: EnquiryChannel, eventId: stri
     throw new Error("Unable to load saved enquiry for CRM delivery.");
   }
   if (data.crm_status === "delivered") return "delivered" as const;
+  const isCosmetologyLanding =
+    channel === "contact" && data.lead_source === "pg-diploma-cosmetology-aesthetic-medicine";
   const payload: CrmPayload = {
     event_id: data.event_id,
     lead: {
       name: channel === "contact" ? data.name : data.full_name,
       email: data.email,
       phone: data.phone,
-      course: (channel === "contact" ? data.course : data.course_name) || "Course enquiry",
+      course: isCosmetologyLanding
+        ? "PG Diploma in Cosmetology & Aesthetic Medicine"
+        : (channel === "contact" ? data.course : data.course_name) || "Course enquiry",
+      ...(isCosmetologyLanding && {
+        country: data.landing_details.country,
+      }),
+      ...(isCosmetologyLanding && {
+        qualification: data.landing_details.qualification,
+      }),
+      ...(isCosmetologyLanding && { category: "PG Diploma" }),
       message: data.message || "",
     },
   };
@@ -89,7 +127,7 @@ export async function deliverSavedEnquiry(channel: EnquiryChannel, eventId: stri
   }
   let deliveryError: string | null = null;
   try {
-    await deliverToCrm(channel, payload);
+    await deliverToCrm(isCosmetologyLanding ? "cosmetology_landing" : channel, payload);
   } catch (error) {
     deliveryError = error instanceof Error ? error.message : "CRM delivery failed.";
     console.error("CRM delivery failed", { channel, eventId, error: deliveryError });
