@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { setResponseHeader } from "@tanstack/react-start/server";
 import legacyBlogs from "../data/legacy-blogs.json";
+import { clinicalCardiologyBlog } from "../data/clinical-cardiology-blog";
 import { sanitizeBlogContent } from "./blog-sanitize";
 import { replaceLegacyBlogImage } from "./blog-image.server";
 import { blogArticleImage, isValidBlogImageUrl, sortBlogsForListing } from "./blogs";
@@ -8,6 +9,7 @@ import type { Blog, BlogSummary } from "./blogs";
 
 const legacy: Blog[] = legacyBlogs.map((blog) => ({ ...blog, layout: "legacy" }));
 const legacySlugs = new Set(legacy.map((blog) => blog.slug));
+const bundledBlogs: Blog[] = [clinicalCardiologyBlog, ...legacy];
 
 function client() {
   const url = process.env.VITE_SUPABASE_URL;
@@ -25,7 +27,7 @@ export async function listBlogs(): Promise<{ blogs: BlogSummary[]; unavailable: 
     .select("slug,title,seo_title,description,image_url,image_alt,publish_at")
     .order("publish_at", { ascending: false });
   const summaries = new Map<string, BlogSummary>(
-    legacy.map(
+    bundledBlogs.map(
       ({
         content: _content,
         display_content: _display_content,
@@ -65,7 +67,7 @@ export async function loadBlog(slug: string): Promise<Blog | null> {
     .maybeSingle();
   if (error) {
     console.error("Could not load blog:", error);
-    const original = legacy.find((entry) => entry.slug === slug);
+    const original = bundledBlogs.find((entry) => entry.slug === slug);
     if (!original) throw new Error("Unable to load this blog. Please try again later.");
     return {
       ...original,
@@ -74,7 +76,7 @@ export async function loadBlog(slug: string): Promise<Blog | null> {
       original: true,
     };
   }
-  const blog: Blog | undefined = data ?? legacy.find((entry) => entry.slug === slug);
+  const blog: Blog | undefined = data ?? bundledBlogs.find((entry) => entry.slug === slug);
   if (!blog) return null;
   if (!isValidBlogImageUrl(blog.image_url)) throw new Error("This blog has an invalid image URL.");
   if (!isValidBlogImageUrl(blog.article_image_url ?? "")) {

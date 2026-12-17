@@ -149,6 +149,30 @@ test("the new guide template retains the reference article structure without its
   assert.doesNotMatch(document.root().text(), /MBBS|medical graduates/i);
 });
 
+test("cardiology guide retains its comparison table, contents links and course links", async () => {
+  const content = await readFile(
+    new URL("../src/content/clinical-cardiology-fellowship-vs-dm-cardiology.html", import.meta.url),
+    "utf8",
+  );
+  const document = load(sanitizeBlogContent(content));
+  const links = document('nav[aria-label="Table of contents"] a');
+  assert.equal(links.length, 11);
+  links.each((_, link) => {
+    const id = document(link).attr("href").slice(1);
+    assert.equal(document(`[id="${id}"]`).length, 1, id);
+  });
+  assert.equal(document("table tbody tr").length, 11);
+  assert.equal(
+    document('a[href="https://www.dmhca.in/top-medical-courses/fellowships/cardiology"]').text(),
+    "clinical cardiology fellowship",
+  );
+  assert.equal(
+    document('a[href="https://www.dmhca.in/courses/fellowship-in-clinical-cardiology"]').text(),
+    "Fellowship in Clinical Cardiology at DMHCA",
+  );
+  assert.match(document.root().text(), /₹10 lakh and ₹25\+ lakh per year/);
+});
+
 test("fellowship article preserves its heading hierarchy, TOC and external link attributes", async () => {
   const content = await readFile(
     new URL("../src/content/fellowship-vs-pg-diploma-india.html", import.meta.url),

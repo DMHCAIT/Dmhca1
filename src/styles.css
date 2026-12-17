@@ -3464,7 +3464,7 @@ img {
   line-height: 1.8;
 }
 
-.mbbs-guide .guide-intro > p:first-child {
+.mbbs-guide .guide-intro:not(.uniform-intro) > p:first-child {
   color: #29334a;
   font-size: clamp(1.1rem, 1.5vw, 1.3rem);
   font-weight: 600;
@@ -3511,13 +3511,6 @@ img {
 .mbbs-guide .guide-section > :is(p, ul, ol) a {
   color: #800020;
   font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: #a97d7c;
-  text-underline-offset: 3px;
-}
-
-.mbbs-guide .guide-section > :is(p, ul, ol) a:hover {
-  text-decoration-color: #800020;
 }
 
 .mbbs-guide .guide-section > ul {
@@ -3621,8 +3614,8 @@ img {
   color: #800020;
 }
 
-.mbbs-guide.fellowship-comparison .blog-copy a,
-.mbbs-guide.fellowship-comparison .blog-copy a:hover {
+.resource-page.resource-article a,
+.resource-page.resource-article a:hover {
   text-decoration: none;
 }
 

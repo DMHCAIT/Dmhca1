@@ -54,6 +54,7 @@ import { Route as AdminUsersRouteImport } from './routes/admin.users'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as BlogAyushHybridProgramsRouteImport } from './routes/blog.ayush-hybrid-programs'
+import { Route as BlogClinicalCardiologyFellowshipVsDmCardiologyRouteImport } from './routes/blog.clinical-cardiology-fellowship-vs-dm-cardiology'
 import { Route as BlogCoursesAfterMbbsInIndiaRouteImport } from './routes/blog.courses-after-mbbs-in-india'
 import { Route as BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRouteImport } from './routes/blog.difference-between-fellowship-pg-diploma-for-doctors-india'
 import { Route as BlogHowToBecomeACardiologistRouteImport } from './routes/blog.how-to-become-a-cardiologist'
@@ -346,6 +347,12 @@ const BlogAyushHybridProgramsRoute = BlogAyushHybridProgramsRouteImport.update({
   path: '/blog/ayush-hybrid-programs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogClinicalCardiologyFellowshipVsDmCardiologyRoute =
+  BlogClinicalCardiologyFellowshipVsDmCardiologyRouteImport.update({
+    id: '/blog/clinical-cardiology-fellowship-vs-dm-cardiology',
+    path: '/blog/clinical-cardiology-fellowship-vs-dm-cardiology',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogCoursesAfterMbbsInIndiaRoute =
   BlogCoursesAfterMbbsInIndiaRouteImport.update({
     id: '/blog/courses-after-mbbs-in-india',
@@ -750,6 +757,7 @@ export interface FileRoutesByFullPath {
   '/admin/users': typeof AdminUsersRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/ayush-hybrid-programs': typeof BlogAyushHybridProgramsRoute
+  '/blog/clinical-cardiology-fellowship-vs-dm-cardiology': typeof BlogClinicalCardiologyFellowshipVsDmCardiologyRoute
   '/blog/courses-after-mbbs-in-india': typeof BlogCoursesAfterMbbsInIndiaRoute
   '/blog/difference-between-fellowship-pg-diploma-for-doctors-india': typeof BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute
   '/blog/how-to-become-a-cardiologist': typeof BlogHowToBecomeACardiologistRoute
@@ -860,6 +868,7 @@ export interface FileRoutesByTo {
   '/admin/users': typeof AdminUsersRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/ayush-hybrid-programs': typeof BlogAyushHybridProgramsRoute
+  '/blog/clinical-cardiology-fellowship-vs-dm-cardiology': typeof BlogClinicalCardiologyFellowshipVsDmCardiologyRoute
   '/blog/courses-after-mbbs-in-india': typeof BlogCoursesAfterMbbsInIndiaRoute
   '/blog/difference-between-fellowship-pg-diploma-for-doctors-india': typeof BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute
   '/blog/how-to-become-a-cardiologist': typeof BlogHowToBecomeACardiologistRoute
@@ -973,6 +982,7 @@ export interface FileRoutesById {
   '/admin/users': typeof AdminUsersRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/ayush-hybrid-programs': typeof BlogAyushHybridProgramsRoute
+  '/blog/clinical-cardiology-fellowship-vs-dm-cardiology': typeof BlogClinicalCardiologyFellowshipVsDmCardiologyRoute
   '/blog/courses-after-mbbs-in-india': typeof BlogCoursesAfterMbbsInIndiaRoute
   '/blog/difference-between-fellowship-pg-diploma-for-doctors-india': typeof BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute
   '/blog/how-to-become-a-cardiologist': typeof BlogHowToBecomeACardiologistRoute
@@ -1087,6 +1097,7 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/blog/$slug'
     | '/blog/ayush-hybrid-programs'
+    | '/blog/clinical-cardiology-fellowship-vs-dm-cardiology'
     | '/blog/courses-after-mbbs-in-india'
     | '/blog/difference-between-fellowship-pg-diploma-for-doctors-india'
     | '/blog/how-to-become-a-cardiologist'
@@ -1197,6 +1208,7 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/blog/$slug'
     | '/blog/ayush-hybrid-programs'
+    | '/blog/clinical-cardiology-fellowship-vs-dm-cardiology'
     | '/blog/courses-after-mbbs-in-india'
     | '/blog/difference-between-fellowship-pg-diploma-for-doctors-india'
     | '/blog/how-to-become-a-cardiologist'
@@ -1309,6 +1321,7 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/blog/$slug'
     | '/blog/ayush-hybrid-programs'
+    | '/blog/clinical-cardiology-fellowship-vs-dm-cardiology'
     | '/blog/courses-after-mbbs-in-india'
     | '/blog/difference-between-fellowship-pg-diploma-for-doctors-india'
     | '/blog/how-to-become-a-cardiologist'
@@ -1407,6 +1420,7 @@ export interface RootRouteChildren {
   VerifyRoute: typeof VerifyRouteWithChildren
   BlogSlugRoute: typeof BlogSlugRoute
   BlogAyushHybridProgramsRoute: typeof BlogAyushHybridProgramsRoute
+  BlogClinicalCardiologyFellowshipVsDmCardiologyRoute: typeof BlogClinicalCardiologyFellowshipVsDmCardiologyRoute
   BlogCoursesAfterMbbsInIndiaRoute: typeof BlogCoursesAfterMbbsInIndiaRoute
   BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute: typeof BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute
   BlogHowToBecomeACardiologistRoute: typeof BlogHowToBecomeACardiologistRoute
@@ -1784,6 +1798,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/ayush-hybrid-programs'
       fullPath: '/blog/ayush-hybrid-programs'
       preLoaderRoute: typeof BlogAyushHybridProgramsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/clinical-cardiology-fellowship-vs-dm-cardiology': {
+      id: '/blog/clinical-cardiology-fellowship-vs-dm-cardiology'
+      path: '/blog/clinical-cardiology-fellowship-vs-dm-cardiology'
+      fullPath: '/blog/clinical-cardiology-fellowship-vs-dm-cardiology'
+      preLoaderRoute: typeof BlogClinicalCardiologyFellowshipVsDmCardiologyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/courses-after-mbbs-in-india': {
@@ -2363,6 +2384,8 @@ const rootRouteChildren: RootRouteChildren = {
   VerifyRoute: VerifyRouteWithChildren,
   BlogSlugRoute: BlogSlugRoute,
   BlogAyushHybridProgramsRoute: BlogAyushHybridProgramsRoute,
+  BlogClinicalCardiologyFellowshipVsDmCardiologyRoute:
+    BlogClinicalCardiologyFellowshipVsDmCardiologyRoute,
   BlogCoursesAfterMbbsInIndiaRoute: BlogCoursesAfterMbbsInIndiaRoute,
   BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute:
     BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute,
