@@ -2,9 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { CheckCircle2, ClipboardCheck, GraduationCap, Headphones, Phone } from "lucide-react";
 import "@/landing-cosmetology.css";
 
-export const Route = createFileRoute(
-  "/landing/pg-diploma-cosmetology-aesthetic-medicine-thank-you",
-)({
+export const Route = createFileRoute("/landing/thank-you")({
   head: () => ({
     meta: [
       { title: "Thank You for Your Enquiry | DMHCA" },

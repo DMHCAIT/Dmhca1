@@ -99,7 +99,7 @@ function EnquiryForm({ courseTitle }: { courseTitle: string }) {
 
   useEffect(() => {
     void router
-      .preloadRoute({ to: "/landing/pg-diploma-cosmetology-aesthetic-medicine-thank-you" })
+      .preloadRoute({ to: "/landing/thank-you" })
       .catch((error: unknown) => console.error("Unable to preload the thank-you page:", error));
   }, [router]);
 
@@ -134,7 +134,7 @@ function EnquiryForm({ courseTitle }: { courseTitle: string }) {
         },
       });
       if (!result.success) throw new Error("Unable to submit your enquiry. Please try again.");
-      await navigate({ to: "/landing/pg-diploma-cosmetology-aesthetic-medicine-thank-you" });
+      await navigate({ to: "/landing/thank-you" });
     } catch (err) {
       console.error("Unable to submit programme enquiry:", err);
       setError(

@@ -17,6 +17,8 @@ test("legacy URLs permanently redirect to the requested destinations", async () 
     ["/fellowship", "/top-medical-courses/fellowships"],
     ["/courses-after-mbbs-in-india", "/blog/courses-after-mbbs-in-india"],
     ["/courses-after-mbbs-in-india/", "/blog/courses-after-mbbs-in-india"],
+    ["/landing/pg-diploma-cosmetology-aesthetic-medicine-thank-you", "/landing/thank-you"],
+    ["/landing/pg-diploma-cosmetology-aesthetic-medicine-thank-you/", "/landing/thank-you"],
   ];
 
   for (const [source, destination] of redirects) {
@@ -24,6 +26,15 @@ test("legacy URLs permanently redirect to the requested destinations", async () 
     assert.equal(response.status, 301, source);
     assert.equal(response.headers.get("location"), `${origin}${destination}`, source);
   }
+});
+
+test("the shorter landing thank-you URL serves the confirmation page", async () => {
+  const response = await server.fetch(new Request(`${origin}/landing/thank-you`), {}, context);
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /Thank You for Your Enquiry!/);
+  assert.match(html, /name="robots" content="noindex, nofollow"/);
+  assert.match(html, /href="https:\/\/www\.dmhca\.in\/landing\/thank-you"/);
 });
 
 test("the retained MBBS blog serves the updated content and matching FAQ schema", async () => {

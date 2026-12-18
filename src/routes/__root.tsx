@@ -168,8 +168,8 @@ function RootComponent() {
     pathname === "/landing/pg-diploma-cosmetology-aesthetic-medicine/";
   const isLandingRoute =
     isCosmetologyLandingPage ||
-    pathname === "/landing/pg-diploma-cosmetology-aesthetic-medicine-thank-you" ||
-    pathname === "/landing/pg-diploma-cosmetology-aesthetic-medicine-thank-you/";
+    pathname === "/landing/thank-you" ||
+    pathname === "/landing/thank-you/";
 
   const [showPopin, setShowPopin] = useState(false);
   useEffect(() => {
