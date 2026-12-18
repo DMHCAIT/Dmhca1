@@ -6,10 +6,11 @@ import type { AdminRole } from "@/lib/admin-role";
 async function verifySessionWithServer() {
   const { data: sessionData, error } = await supabaseClient.auth.getSession();
   if (error) throw error;
-  const accessToken = sessionData.session?.access_token;
-  if (!accessToken) return null;
+  const session = sessionData.session;
+  const accessToken = session?.access_token;
+  if (!accessToken || !session.user) return null;
   const { role } = await verifyAdminAccess({ data: { accessToken } });
-  return role;
+  return { role, userId: session.user.id };
 }
 
 export function useAdminAuth() {
@@ -19,29 +20,41 @@ export function useAdminAuth() {
   useEffect(() => {
     let active = true;
     let verification = 0;
+    let verifiedUserId: string | null = null;
 
     const checkAuth = async () => {
       const request = ++verification;
       try {
-        const verifiedRole = await verifySessionWithServer();
-        if (active && request === verification) setRole(verifiedRole);
+        const verified = await verifySessionWithServer();
+        if (active && request === verification) {
+          verifiedUserId = verified?.userId ?? null;
+          setRole(verified?.role ?? null);
+        }
       } catch (error) {
         console.error("Auth check failed:", error);
-        if (active && request === verification) setRole(null);
+        if (active && request === verification) {
+          verifiedUserId = null;
+          setRole(null);
+        }
       } finally {
         if (active && request === verification) setIsLoading(false);
       }
     };
     const { data } = supabaseClient.auth.onAuthStateChange((_event, session) => {
       if (!active) return;
-      verification++;
-      setRole(null);
+      const request = ++verification;
       if (!session?.user || !session.access_token) {
+        verifiedUserId = null;
+        setRole(null);
         setIsLoading(false);
       } else {
-        setIsLoading(true);
+        if (session.user.id !== verifiedUserId) {
+          verifiedUserId = null;
+          setRole(null);
+          setIsLoading(true);
+        }
         setTimeout(() => {
-          if (active) void checkAuth();
+          if (active && request === verification) void checkAuth();
         }, 0);
       }
     });

@@ -5,6 +5,13 @@ import { MessageSquare, Mail, FileText, TrendingUp, BookOpen, Users } from "luci
 import { getAdminAccessToken } from "@/lib/admin-token";
 import { getAdminMessageCounts } from "@/lib/admin-messages.function";
 
+function requireCount(result: { count: number | null; error: { message: string } | null }) {
+  if (result.error)
+    throw new Error("Unable to load dashboard statistics.", { cause: result.error });
+  if (result.count === null) throw new Error("Unable to load dashboard statistics.");
+  return result.count;
+}
+
 export const Route = createFileRoute("/admin/")({
   head: () => ({
     meta: [
@@ -33,35 +40,25 @@ function AdminDashboard() {
 
   const loadStats = async () => {
     try {
-      // Fetch comments count
-      const { count: commentCount } = await supabaseClient
-        .from("event_comments")
-        .select("id", { count: "exact", head: true });
-
-      // Fetch contact messages
-      const accessToken = await getAdminAccessToken();
-      const messageCounts = await getAdminMessageCounts({ data: { accessToken } });
-
-      // Fetch applications
-      const { count: applicationCount, data: applications } = await supabaseClient
-        .from("applications")
-        .select("id, status", { count: "exact" });
-
-      // Fetch courses
-      const { count: courseCount } = await supabaseClient
-        .from("courses")
-        .select("id", { count: "exact", head: true });
-
-      const pendingMessages = messageCounts.pending;
-      const newApplications = applications?.filter((a) => a.status === "new").length || 0;
-
+      const [comments, messageCounts, applications, newApplications, courses] = await Promise.all([
+        supabaseClient.from("event_comments").select("id", { count: "exact", head: true }),
+        getAdminAccessToken().then((accessToken) =>
+          getAdminMessageCounts({ data: { accessToken } }),
+        ),
+        supabaseClient.from("applications").select("id", { count: "exact", head: true }),
+        supabaseClient
+          .from("applications")
+          .select("id", { count: "exact", head: true })
+          .eq("status", "new"),
+        supabaseClient.from("courses").select("id", { count: "exact", head: true }),
+      ]);
       setStats({
-        commentCount: commentCount || 0,
+        commentCount: requireCount(comments),
         messageCount: messageCounts.total,
-        pendingMessages,
-        applicationCount: applicationCount || 0,
-        newApplications,
-        courseCount: courseCount || 0,
+        pendingMessages: messageCounts.pending,
+        applicationCount: requireCount(applications),
+        newApplications: requireCount(newApplications),
+        courseCount: requireCount(courses),
       });
     } catch (error) {
       console.error("Error loading stats:", error);
@@ -110,87 +107,91 @@ function AdminDashboard() {
           {error}
         </div>
       )}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-        <StatCard
-          icon={BookOpen}
-          title="Total Courses"
-          value={stats.courseCount}
-          subtitle="Courses in system"
-        />
-        <StatCard
-          icon={Users}
-          title="Applications"
-          value={stats.applicationCount}
-          subtitle="All course applications"
-        />
-        <StatCard
-          icon={FileText}
-          title="New Applications"
-          value={stats.newApplications}
-          subtitle="Awaiting review"
-        />
-        <StatCard
-          icon={Mail}
-          title="Contact Messages"
-          value={stats.messageCount}
-          subtitle="All inquiries"
-        />
-        <StatCard
-          icon={FileText}
-          title="Pending Messages"
-          value={stats.pendingMessages}
-          subtitle="Awaiting response"
-        />
-        <StatCard
-          icon={MessageSquare}
-          title="Event Comments"
-          value={stats.commentCount}
-          subtitle="Comments received"
-        />
-        <StatCard icon={TrendingUp} title="Active" value="3" subtitle="Admin tools available" />
-      </div>
+      {!error && (
+        <>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+            <StatCard
+              icon={BookOpen}
+              title="Total Courses"
+              value={stats.courseCount}
+              subtitle="Courses in system"
+            />
+            <StatCard
+              icon={Users}
+              title="Applications"
+              value={stats.applicationCount}
+              subtitle="All course applications"
+            />
+            <StatCard
+              icon={FileText}
+              title="New Applications"
+              value={stats.newApplications}
+              subtitle="Awaiting review"
+            />
+            <StatCard
+              icon={Mail}
+              title="Contact Messages"
+              value={stats.messageCount}
+              subtitle="All inquiries"
+            />
+            <StatCard
+              icon={FileText}
+              title="Pending Messages"
+              value={stats.pendingMessages}
+              subtitle="Awaiting response"
+            />
+            <StatCard
+              icon={MessageSquare}
+              title="Event Comments"
+              value={stats.commentCount}
+              subtitle="Comments received"
+            />
+            <StatCard icon={TrendingUp} title="Active" value="3" subtitle="Admin tools available" />
+          </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-          <h2 className="text-lg font-semibold text-navy-deep mb-4">Quick Stats</h2>
-          <div className="space-y-3">
-            <div className="flex justify-between items-center py-2 border-b">
-              <span className="text-gray-600">Total Comments</span>
-              <span className="font-semibold text-navy-deep">{stats.commentCount}</span>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+              <h2 className="text-lg font-semibold text-navy-deep mb-4">Quick Stats</h2>
+              <div className="space-y-3">
+                <div className="flex justify-between items-center py-2 border-b">
+                  <span className="text-gray-600">Total Comments</span>
+                  <span className="font-semibold text-navy-deep">{stats.commentCount}</span>
+                </div>
+                <div className="flex justify-between items-center py-2 border-b">
+                  <span className="text-gray-600">Total Messages</span>
+                  <span className="font-semibold text-navy-deep">{stats.messageCount}</span>
+                </div>
+                <div className="flex justify-between items-center py-2">
+                  <span className="text-gray-600">Pending Action</span>
+                  <span className="font-semibold text-orange-600">{stats.pendingMessages}</span>
+                </div>
+              </div>
             </div>
-            <div className="flex justify-between items-center py-2 border-b">
-              <span className="text-gray-600">Total Messages</span>
-              <span className="font-semibold text-navy-deep">{stats.messageCount}</span>
-            </div>
-            <div className="flex justify-between items-center py-2">
-              <span className="text-gray-600">Pending Action</span>
-              <span className="font-semibold text-orange-600">{stats.pendingMessages}</span>
+
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+              <h2 className="text-lg font-semibold text-navy-deep mb-4">Features</h2>
+              <ul className="space-y-2 text-sm text-gray-600">
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-gold rounded-full"></span>
+                  Review and manage event comments
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-gold rounded-full"></span>
+                  Track contact form submissions
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-gold rounded-full"></span>
+                  Upload and manage media files
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-gold rounded-full"></span>
+                  Configure admin settings
+                </li>
+              </ul>
             </div>
           </div>
-        </div>
-
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-          <h2 className="text-lg font-semibold text-navy-deep mb-4">Features</h2>
-          <ul className="space-y-2 text-sm text-gray-600">
-            <li className="flex items-center gap-2">
-              <span className="w-2 h-2 bg-gold rounded-full"></span>
-              Review and manage event comments
-            </li>
-            <li className="flex items-center gap-2">
-              <span className="w-2 h-2 bg-gold rounded-full"></span>
-              Track contact form submissions
-            </li>
-            <li className="flex items-center gap-2">
-              <span className="w-2 h-2 bg-gold rounded-full"></span>
-              Upload and manage media files
-            </li>
-            <li className="flex items-center gap-2">
-              <span className="w-2 h-2 bg-gold rounded-full"></span>
-              Configure admin settings
-            </li>
-          </ul>
-        </div>
-      </div>
+        </>
+      )}
     </div>
   );
 }

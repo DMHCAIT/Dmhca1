@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Trash2, Calendar, Mail, Phone, CheckCircle2 } from "lucide-react";
 import type { ContactMessage } from "@/lib/supabase";
 import { CrmDeliveryDetails } from "@/components/CrmDeliveryDetails";
@@ -20,6 +20,8 @@ export const Route = createFileRoute("/admin/messages")({
   component: AdminMessages,
 });
 
+type MessageCursor = { id: string; createdAt: string | null };
+
 function AdminMessages() {
   const [messages, setMessages] = useState<ContactMessage[]>([]);
   const [loading, setLoading] = useState(true);
@@ -27,26 +29,48 @@ function AdminMessages() {
   const [updating, setUpdating] = useState<string | null>(null);
   const [filter, setFilter] = useState<"all" | "new" | "reviewed" | "responded">("all");
   const [loadError, setLoadError] = useState("");
+  const [nextCursor, setNextCursor] = useState<MessageCursor | null>(null);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const requestId = useRef(0);
 
-  const loadMessages = async () => {
+  const loadMessages = async (cursor: MessageCursor | null) => {
+    const request = ++requestId.current;
+    if (cursor) setLoadingMore(true);
+    else setLoading(true);
     try {
       setLoadError("");
       const accessToken = await getAdminAccessToken();
       const data = await getAdminMessages({
-        data: { accessToken, status: filter === "all" ? undefined : filter },
+        data: {
+          accessToken,
+          status: filter === "all" ? undefined : filter,
+          cursor: cursor ?? undefined,
+        },
       });
-      setMessages(data);
+      if (request !== requestId.current) return;
+      setMessages((current) => (cursor ? [...current, ...data.items] : data.items));
+      setNextCursor(data.nextCursor);
     } catch (error) {
       console.error("Error loading messages:", error);
-      setLoadError(error instanceof Error ? error.message : "Unable to load messages.");
+      if (request === requestId.current) {
+        setLoadError(error instanceof Error ? error.message : "Unable to load messages.");
+      }
     } finally {
-      setLoading(false);
+      if (request === requestId.current) {
+        setLoading(false);
+        setLoadingMore(false);
+      }
     }
   };
 
   useEffect(() => {
-    setLoading(true);
-    loadMessages();
+    setMessages([]);
+    setNextCursor(null);
+    setLoadingMore(false);
+    void loadMessages(null);
+    return () => {
+      requestId.current++;
+    };
   }, [filter]);
 
   const deleteMessage = async (id: string) => {
@@ -56,7 +80,7 @@ function AdminMessages() {
     try {
       const accessToken = await getAdminAccessToken();
       await deleteAdminMessage({ data: { accessToken, id } });
-      setMessages(messages.filter((m) => m.id !== id));
+      setMessages((current) => current.filter((m) => m.id !== id));
     } catch (error) {
       alert("Error deleting message: " + (error as any).message);
     } finally {
@@ -70,7 +94,7 @@ function AdminMessages() {
       const accessToken = await getAdminAccessToken();
       await updateAdminMessage({ data: { accessToken, id, status } });
 
-      setMessages(messages.map((m) => (m.id === id ? { ...m, status } : m)));
+      setMessages((current) => current.map((m) => (m.id === id ? { ...m, status } : m)));
     } catch (error) {
       alert("Error updating status: " + (error as any).message);
     } finally {
@@ -136,15 +160,20 @@ function AdminMessages() {
       {loadError ? (
         <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-5 text-red-800">
           {loadError}
-          <button type="button" className="ml-3 underline" onClick={() => void loadMessages()}>
+          <button
+            type="button"
+            className="ml-3 underline"
+            onClick={() => void loadMessages(nextCursor)}
+          >
             Try again
           </button>
         </div>
-      ) : messages.length === 0 ? (
+      ) : null}
+      {!loadError && messages.length === 0 ? (
         <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center shadow-sm">
           <p className="text-gray-600">No messages found</p>
         </div>
-      ) : (
+      ) : messages.length > 0 ? (
         <div className="space-y-4">
           {messages.map((message) => (
             <div
@@ -215,6 +244,16 @@ function AdminMessages() {
             </div>
           ))}
         </div>
+      ) : null}
+      {nextCursor && !loadError && (
+        <button
+          type="button"
+          onClick={() => void loadMessages(nextCursor)}
+          disabled={loadingMore}
+          className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 disabled:opacity-50"
+        >
+          {loadingMore ? "Loading more..." : "Load more messages"}
+        </button>
       )}
     </div>
   );

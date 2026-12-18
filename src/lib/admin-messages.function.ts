@@ -4,20 +4,49 @@ import type { ContactMessage } from "./supabase";
 
 const access = z.object({ accessToken: z.string().min(1) });
 const status = z.enum(["new", "reviewed", "responded"]);
+const cursor = z.object({
+  id: z.string().uuid(),
+  createdAt: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-]\d{2}:\d{2})?$/)
+    .nullable(),
+});
+const messagesPageSize = 25;
 
 export const getAdminMessages = createServerFn({ method: "POST" })
-  .validator(access.extend({ status: status.optional() }))
+  .validator(access.extend({ status: status.optional(), cursor: cursor.optional() }))
   .handler(async ({ data }) => {
     const { getAdminClient } = await import("./admin-client.server");
     const db = await getAdminClient(data.accessToken);
-    let query = db.from("contact_messages").select("*").order("created_at", { ascending: false });
+    let query = db
+      .from("contact_messages")
+      .select("*")
+      .order("created_at", { ascending: false, nullsFirst: false })
+      .order("id", { ascending: false })
+      .limit(messagesPageSize + 1);
     if (data.status) query = query.eq("status", data.status);
+    if (data.cursor) {
+      const { createdAt, id } = data.cursor;
+      query =
+        createdAt === null
+          ? query.is("created_at", null).lt("id", id)
+          : query.or(
+              `created_at.lt.${createdAt},and(created_at.eq.${createdAt},id.lt.${id}),created_at.is.null`,
+            );
+    }
     const { data: messages, error } = await query;
-    if (error) {
+    if (error || !messages) {
       console.error("[Admin messages] Query failed:", error);
       throw new Error("Unable to load contact messages.");
     }
-    return messages as ContactMessage[];
+    const page = messages as ContactMessage[];
+    const items = page.slice(0, messagesPageSize);
+    const last = items[items.length - 1];
+    return {
+      items,
+      nextCursor:
+        page.length > messagesPageSize && last ? { id: last.id, createdAt: last.created_at } : null,
+    };
   });
 
 export const updateAdminMessage = createServerFn({ method: "POST" })
