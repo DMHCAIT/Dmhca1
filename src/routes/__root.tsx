@@ -157,7 +157,7 @@ function RootShell({ children }: { children: ReactNode }) {
         />
         <meta
           name="business-profile-verification"
-          content="2rCs5q-3HJTusKJoE1BZK_-NGwwdGTXUSxG_MpOHO4U"
+          content="bWS_oG3HwbzXh0wn22jRlJSGUWz0NOaJ5arzNd9jRn4"
         />
         <HeadContent />
       </head>
