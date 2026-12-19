@@ -16,6 +16,7 @@ import { Route as AboutDmhcaRouteImport } from './routes/about-dmhca'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AdminLoginRouteImport } from './routes/admin-login'
 import { Route as AdmissionRouteImport } from './routes/admission'
+import { Route as AdmissionFormRouteImport } from './routes/admission-form'
 import { Route as ApplyRouteImport } from './routes/apply'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CityWiseMedicalCoursesRouteImport } from './routes/city-wise-medical-courses'
@@ -36,6 +37,7 @@ import { Route as TestPageRouteImport } from './routes/test-page'
 import { Route as VerificationRouteImport } from './routes/verification'
 import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminAdmissionFormsRouteImport } from './routes/admin.admission-forms'
 import { Route as AdminApplicationsRouteImport } from './routes/admin.applications'
 import { Route as AdminBlogsRouteImport } from './routes/admin.blogs'
 import { Route as AdminCertificatesRouteImport } from './routes/admin.certificates'
@@ -157,6 +159,11 @@ const AdmissionRoute = AdmissionRouteImport.update({
   path: '/admission',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdmissionFormRoute = AdmissionFormRouteImport.update({
+  id: '/admission-form',
+  path: '/admission-form',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApplyRoute = ApplyRouteImport.update({
   id: '/apply',
   path: '/apply',
@@ -256,6 +263,11 @@ const VerifyRoute = VerifyRouteImport.update({
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdmissionFormsRoute = AdminAdmissionFormsRouteImport.update({
+  id: '/admission-forms',
+  path: '/admission-forms',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminApplicationsRoute = AdminApplicationsRouteImport.update({
@@ -727,6 +739,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteWithChildren
   '/admin-login': typeof AdminLoginRoute
   '/admission': typeof AdmissionRoute
+  '/admission-form': typeof AdmissionFormRoute
   '/apply': typeof ApplyRoute
   '/cart': typeof CartRoute
   '/city-wise-medical-courses': typeof CityWiseMedicalCoursesRoute
@@ -746,6 +759,7 @@ export interface FileRoutesByFullPath {
   '/test-page': typeof TestPageRoute
   '/verification': typeof VerificationRouteWithChildren
   '/verify': typeof VerifyRouteWithChildren
+  '/admin/admission-forms': typeof AdminAdmissionFormsRoute
   '/admin/applications': typeof AdminApplicationsRoute
   '/admin/blogs': typeof AdminBlogsRoute
   '/admin/certificates': typeof AdminCertificatesRoute
@@ -840,6 +854,7 @@ export interface FileRoutesByTo {
   '/about-dmhca': typeof AboutDmhcaRoute
   '/admin-login': typeof AdminLoginRoute
   '/admission': typeof AdmissionRoute
+  '/admission-form': typeof AdmissionFormRoute
   '/apply': typeof ApplyRoute
   '/cart': typeof CartRoute
   '/city-wise-medical-courses': typeof CityWiseMedicalCoursesRoute
@@ -858,6 +873,7 @@ export interface FileRoutesByTo {
   '/test-page': typeof TestPageRoute
   '/verification': typeof VerificationRouteWithChildren
   '/verify': typeof VerifyRouteWithChildren
+  '/admin/admission-forms': typeof AdminAdmissionFormsRoute
   '/admin/applications': typeof AdminApplicationsRoute
   '/admin/blogs': typeof AdminBlogsRoute
   '/admin/certificates': typeof AdminCertificatesRoute
@@ -954,6 +970,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRouteWithChildren
   '/admin-login': typeof AdminLoginRoute
   '/admission': typeof AdmissionRoute
+  '/admission-form': typeof AdmissionFormRoute
   '/apply': typeof ApplyRoute
   '/cart': typeof CartRoute
   '/city-wise-medical-courses': typeof CityWiseMedicalCoursesRoute
@@ -973,6 +990,7 @@ export interface FileRoutesById {
   '/test-page': typeof TestPageRoute
   '/verification': typeof VerificationRouteWithChildren
   '/verify': typeof VerifyRouteWithChildren
+  '/admin/admission-forms': typeof AdminAdmissionFormsRoute
   '/admin/applications': typeof AdminApplicationsRoute
   '/admin/blogs': typeof AdminBlogsRoute
   '/admin/certificates': typeof AdminCertificatesRoute
@@ -1070,6 +1088,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/admin-login'
     | '/admission'
+    | '/admission-form'
     | '/apply'
     | '/cart'
     | '/city-wise-medical-courses'
@@ -1089,6 +1108,7 @@ export interface FileRouteTypes {
     | '/test-page'
     | '/verification'
     | '/verify'
+    | '/admin/admission-forms'
     | '/admin/applications'
     | '/admin/blogs'
     | '/admin/certificates'
@@ -1183,6 +1203,7 @@ export interface FileRouteTypes {
     | '/about-dmhca'
     | '/admin-login'
     | '/admission'
+    | '/admission-form'
     | '/apply'
     | '/cart'
     | '/city-wise-medical-courses'
@@ -1201,6 +1222,7 @@ export interface FileRouteTypes {
     | '/test-page'
     | '/verification'
     | '/verify'
+    | '/admin/admission-forms'
     | '/admin/applications'
     | '/admin/blogs'
     | '/admin/certificates'
@@ -1296,6 +1318,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/admin-login'
     | '/admission'
+    | '/admission-form'
     | '/apply'
     | '/cart'
     | '/city-wise-medical-courses'
@@ -1315,6 +1338,7 @@ export interface FileRouteTypes {
     | '/test-page'
     | '/verification'
     | '/verify'
+    | '/admin/admission-forms'
     | '/admin/applications'
     | '/admin/blogs'
     | '/admin/certificates'
@@ -1411,6 +1435,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRouteWithChildren
   AdminLoginRoute: typeof AdminLoginRoute
   AdmissionRoute: typeof AdmissionRoute
+  AdmissionFormRoute: typeof AdmissionFormRoute
   ApplyRoute: typeof ApplyRoute
   CartRoute: typeof CartRoute
   CityWiseMedicalCoursesRoute: typeof CityWiseMedicalCoursesRoute
@@ -1545,6 +1570,13 @@ declare module '@tanstack/react-router' {
       path: '/admission'
       fullPath: '/admission'
       preLoaderRoute: typeof AdmissionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admission-form': {
+      id: '/admission-form'
+      path: '/admission-form'
+      fullPath: '/admission-form'
+      preLoaderRoute: typeof AdmissionFormRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/apply': {
@@ -1685,6 +1717,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/admission-forms': {
+      id: '/admin/admission-forms'
+      path: '/admission-forms'
+      fullPath: '/admin/admission-forms'
+      preLoaderRoute: typeof AdminAdmissionFormsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/applications': {
@@ -2286,6 +2325,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AdminRouteChildren {
+  AdminAdmissionFormsRoute: typeof AdminAdmissionFormsRoute
   AdminApplicationsRoute: typeof AdminApplicationsRoute
   AdminBlogsRoute: typeof AdminBlogsRoute
   AdminCertificatesRoute: typeof AdminCertificatesRoute
@@ -2306,6 +2346,7 @@ interface AdminRouteChildren {
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminAdmissionFormsRoute: AdminAdmissionFormsRoute,
   AdminApplicationsRoute: AdminApplicationsRoute,
   AdminBlogsRoute: AdminBlogsRoute,
   AdminCertificatesRoute: AdminCertificatesRoute,
@@ -2382,6 +2423,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRouteWithChildren,
   AdminLoginRoute: AdminLoginRoute,
   AdmissionRoute: AdmissionRoute,
+  AdmissionFormRoute: AdmissionFormRoute,
   ApplyRoute: ApplyRoute,
   CartRoute: CartRoute,
   CityWiseMedicalCoursesRoute: CityWiseMedicalCoursesRoute,

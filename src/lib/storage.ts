@@ -1,7 +1,7 @@
 import { supabaseClient } from "@/lib/supabase";
 
 export interface UploadOptions {
-  bucket: "images" | "videos" | "media" | "course-images";
+  bucket: "images" | "videos" | "media" | "course-images" | "admission-documents";
   folder?: string;
   onProgress?: (progress: number) => void;
 }
@@ -30,9 +30,14 @@ export async function uploadFile(
 
     if (error) throw error;
 
-    // Get public URL
-    const { data: urlData } = supabaseClient.storage.from(bucket).getPublicUrl(data.path);
+    if (bucket === "admission-documents") {
+      return {
+        path: data.path,
+        url: data.path,
+      };
+    }
 
+    const { data: urlData } = supabaseClient.storage.from(bucket).getPublicUrl(data.path);
     return {
       path: data.path,
       url: urlData.publicUrl,

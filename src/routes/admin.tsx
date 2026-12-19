@@ -27,6 +27,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
+  ClipboardList,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -110,6 +111,12 @@ function AdminLayout() {
     { icon: FileText, label: "Blogs", href: "/admin/blogs", key: "blogs" },
     { icon: Award, label: "Certificates", href: "/admin/certificates", key: "certificates" },
     { icon: Users, label: "Applications", href: "/admin/applications", key: "applications" },
+    {
+      icon: ClipboardList,
+      label: "Admission Forms",
+      href: "/admin/admission-forms",
+      key: "admission-forms",
+    },
     {
       icon: CalendarDays,
       label: "Event Registrations",

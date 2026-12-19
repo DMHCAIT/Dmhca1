@@ -1,0 +1,466 @@
+.admission-form-page {
+  --admission-burgundy: #800020;
+  --admission-navy: #29334a;
+  --admission-soft: #f8f5f7;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fff 0, #fff 23rem, #f7f8fb 23rem, #f7f8fb 100%);
+  color: var(--admission-navy);
+}
+
+.admission-form-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 84% 15%, #ffffff12 0 8%, transparent 8.2%),
+    linear-gradient(118deg, #29334a 0%, #402b43 58%, #5a1d36 100%);
+  color: #fff;
+}
+
+.admission-form-hero::after {
+  position: absolute;
+  right: -6rem;
+  bottom: -9rem;
+  width: 22rem;
+  height: 22rem;
+  border: 1px solid #ffffff1f;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3.25rem #ffffff08,
+    0 0 0 6.5rem #ffffff05;
+  content: "";
+}
+
+.admission-form-hero::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #f7cbd788, transparent);
+  content: "";
+}
+
+.admission-hero-content > div {
+  max-width: 47rem;
+  border-left: 2px solid #f7cbd766;
+  padding-left: 1.25rem;
+}
+
+.admission-hero-content h1 {
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.admission-hero-content p {
+  max-width: 39rem;
+}
+
+.admission-form-shell {
+  display: grid;
+  max-width: 82rem;
+  margin: 0 auto;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.admission-form-nav {
+  position: sticky;
+  top: 6.25rem;
+  align-self: start;
+  border: 1px solid #e5e7eb;
+  border-radius: 1.125rem;
+  background: #fff;
+  box-shadow: 0 16px 40px -32px #29334a75;
+  padding: 1.25rem;
+}
+
+.admission-form-nav ol {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.admission-form-nav button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.65rem;
+  border-radius: 0.7rem;
+  padding: 0.65rem 0.75rem;
+  color: #596273;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  text-align: left;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.admission-form-nav button:hover,
+.admission-form-nav button:focus-visible {
+  background: #f8eef2;
+  color: var(--admission-burgundy);
+  outline: none;
+}
+
+.admission-form-nav button span {
+  display: inline-flex;
+  width: 1.35rem;
+  height: 1.35rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dce1e7;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+
+.admission-form-content {
+  display: grid;
+  min-width: 0;
+  gap: 1.25rem;
+}
+
+.admission-section {
+  scroll-margin-top: 6rem;
+  border: 1px solid #e3e6eb;
+  border-radius: 1.125rem;
+  background: #fff;
+  box-shadow: 0 18px 46px -36px #29334a80;
+}
+
+.admission-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  border-bottom: 1px solid #e9ebef;
+  background: linear-gradient(90deg, #fbf9fa, #fff);
+  padding: 1.15rem 1.35rem;
+}
+
+.admission-section-heading-number {
+  display: inline-flex;
+  height: 2.25rem;
+  width: 2.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #efdce4;
+  border-radius: 0.75rem;
+  background: #f8edf2;
+  color: var(--admission-burgundy);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.admission-section-body {
+  padding: 1.5rem;
+}
+
+.admission-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.admission-contact-grid > :last-child {
+  grid-column: 1 / -1;
+}
+
+.admission-contact-grid textarea {
+  min-height: 2.875rem;
+  height: 2.875rem;
+  resize: vertical;
+}
+
+.admission-field textarea.admission-address-field {
+  min-height: 2.875rem;
+  height: 2.875rem;
+  resize: none;
+}
+
+.admission-declaration-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(18rem, 1.2fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.admission-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: #374151;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.admission-field input,
+.admission-field select,
+.admission-field textarea {
+  width: 100%;
+  min-height: 2.875rem;
+  border: 1px solid #d8dde5;
+  border-radius: 0.7rem;
+  background: #fff;
+  padding: 0.72rem 0.85rem;
+  color: #29334a;
+  font-size: 0.9rem;
+  font-weight: 400;
+  outline: none;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+
+.admission-field select {
+  appearance: none;
+  padding-right: 2.6rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='m5 7.5 5 5 5-5' stroke='%23545f70' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  background-size: 0.9rem;
+}
+
+.admission-field input.admission-signature-file {
+  min-height: 2.875rem;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.75rem;
+}
+
+.admission-signature-file::file-selector-button {
+  margin-right: 0.65rem;
+  border: 0;
+  border-radius: 0.45rem;
+  background: #800020;
+  padding: 0.48rem 0.7rem;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admission-field input:hover,
+.admission-field select:hover,
+.admission-field textarea:hover {
+  border-color: #bdc5d0;
+}
+
+.admission-field textarea {
+  min-height: 6.5rem;
+  resize: vertical;
+}
+
+.admission-field input:focus,
+.admission-field select:focus,
+.admission-field textarea:focus {
+  border-color: #d8dde5;
+  background: #fff;
+  box-shadow: none;
+}
+
+.admission-table-wrap {
+  margin: -0.25rem;
+  overflow-x: auto;
+  border: 1px solid #e1e5ea;
+  border-radius: 0.8rem;
+  background: #fff;
+  scrollbar-width: thin;
+  scrollbar-color: #e5e9ee transparent;
+}
+
+.admission-table-wrap::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+.admission-table-wrap::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.admission-table-wrap::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #e5e9ee;
+}
+
+.admission-table-wrap table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: separate;
+  font-size: 0.8125rem;
+}
+
+.admission-table-wrap th,
+.admission-table-wrap td {
+  border-color: #e5e7eb;
+}
+
+.admission-table-wrap input {
+  min-width: 8rem;
+  width: 100%;
+  border: 1px solid #d8dde5;
+  border-radius: 0.55rem;
+  padding: 0.58rem 0.65rem;
+  color: #29334a;
+  outline: none;
+}
+
+.admission-table-wrap input:focus {
+  border-color: #d8dde5;
+  box-shadow: none;
+}
+
+.admission-upload-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.admission-upload {
+  display: block;
+  border: 1px dashed #cbd2dc;
+  border-radius: 0.8rem;
+  background: linear-gradient(180deg, #fff, #fbfcfd);
+  padding: 1rem;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.admission-upload:hover {
+  border-color: #9d6c7c;
+  background: #fdf9fb;
+}
+
+.admission-upload input[type="file"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #64748b;
+  font-size: 0.75rem;
+}
+
+.admission-upload input[type="file"]::file-selector-button {
+  margin-right: 0.65rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #800020;
+  padding: 0.52rem 0.72rem;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admission-rules {
+  counter-reset: rule;
+}
+
+.admission-rules li {
+  counter-increment: rule;
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  gap: 0.5rem;
+}
+
+.admission-rules li::before {
+  content: counter(rule) ".";
+  color: var(--admission-burgundy);
+  font-weight: 800;
+}
+
+.admission-submit {
+  border: 1px solid #364157;
+  border-radius: 1.125rem;
+  background: linear-gradient(112deg, #29334a, #402b43 68%, #5a1d36);
+  box-shadow: 0 18px 42px -28px #29334a;
+}
+
+@media (max-width: 1023px) {
+  .admission-form-shell {
+    max-width: 58rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admission-form-nav {
+    position: static;
+    overflow-x: auto;
+    padding: 0.75rem;
+    scrollbar-width: thin;
+    scrollbar-color: #e5e9ee transparent;
+  }
+
+  .admission-form-nav::-webkit-scrollbar {
+    height: 3px;
+  }
+
+  .admission-form-nav::-webkit-scrollbar-track {
+    border-radius: 999px;
+    background: transparent;
+  }
+
+  .admission-form-nav::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: #e5e9ee;
+  }
+
+  .admission-form-nav ol {
+    display: flex;
+    width: max-content;
+  }
+
+  .admission-form-nav button {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 639px) {
+  .admission-form-page {
+    background: #f7f8fb;
+  }
+
+  .admission-hero-content > div {
+    padding-left: 1rem;
+  }
+
+  .admission-form-shell {
+    gap: 1rem;
+    padding: 1rem 0.75rem 2.5rem;
+  }
+
+  .admission-form-nav {
+    border-radius: 0.8rem;
+  }
+
+  .admission-section {
+    border-radius: 0.9rem;
+  }
+
+  .admission-section-heading {
+    padding: 0.95rem;
+  }
+
+  .admission-section-body {
+    padding: 1rem;
+  }
+
+  .admission-upload-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admission-contact-grid,
+  .admission-declaration-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admission-upload input[type="file"]::file-selector-button {
+    display: block;
+    margin: 0 0 0.45rem;
+  }
+}
