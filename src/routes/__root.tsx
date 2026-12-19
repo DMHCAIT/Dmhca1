@@ -128,6 +128,17 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-6N28R9B7TZ');`,
       },
+      {
+        type: "text/javascript",
+        src: "https://www.googletagmanager.com/gtm.js?id=GTM-MMM3HK7P",
+        async: true,
+      },
+      {
+        type: "text/javascript",
+        children: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -143,6 +154,10 @@ function RootShell({ children }: { children: ReactNode }) {
         <meta
           name="google-site-verification"
           content="qYd8jzrj9qP-I28y-vIKPcsR_kM8TIqtihkFSFRBPzA"
+        />
+        <meta
+          name="business-profile-verification"
+          content="2rCs5q-3HJTusKJoE1BZK_-NGwwdGTXUSxG_MpOHO4U"
         />
         <HeadContent />
       </head>
