@@ -831,6 +831,9 @@ body
   display: block;
   aspect-ratio: 2 / 1;
   object-fit: cover;
+  filter: none !important;
+  backdrop-filter: none;
+  transform: none;
 }
 
 .resource-blogs-page .resource-card h2 {

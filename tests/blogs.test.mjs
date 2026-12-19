@@ -173,6 +173,27 @@ test("cardiology guide retains its comparison table, contents links and course l
   assert.match(document.root().text(), /₹10 lakh and ₹25\+ lakh per year/);
 });
 
+test("CPD vs CME guide retains the PDF structure and publishing metadata", async () => {
+  const content = await readFile(
+    new URL("../src/content/cpd-vs-cme-difference-credits-doctors-india.html", import.meta.url),
+    "utf8",
+  );
+  const document = load(sanitizeBlogContent(content));
+  const links = document('nav[aria-label="Table of contents"] a');
+  assert.equal(links.length, 10);
+  links.each((_, link) => {
+    const id = document(link).attr("href").slice(1);
+    assert.equal(document(`[id="${id}"]`).length, 1, id);
+  });
+  assert.equal(document("#introduction").parent().hasClass("guide-intro"), true);
+  assert.equal(document("#introduction").text(), "Introduction");
+  assert.equal(document("table tbody tr").length, 5);
+  assert.equal(document("#continue-professional-development")[0].tagName, "h3");
+  assert.equal(document("#explore-medical-learning-with-dmhca")[0].tagName, "h3");
+  assert.equal(document("#conclusion")[0].tagName, "h3");
+  assert.match(document.root().text(), /at least 30 hours of CME participation every five years/);
+});
+
 test("fellowship article preserves its heading hierarchy, TOC and external link attributes", async () => {
   const content = await readFile(
     new URL("../src/content/fellowship-vs-pg-diploma-india.html", import.meta.url),

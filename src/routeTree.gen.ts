@@ -56,6 +56,7 @@ import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as BlogAyushHybridProgramsRouteImport } from './routes/blog.ayush-hybrid-programs'
 import { Route as BlogClinicalCardiologyFellowshipVsDmCardiologyRouteImport } from './routes/blog.clinical-cardiology-fellowship-vs-dm-cardiology'
 import { Route as BlogCoursesAfterMbbsInIndiaRouteImport } from './routes/blog.courses-after-mbbs-in-india'
+import { Route as BlogCpdVsCmeDifferenceCreditsDoctorsIndiaRouteImport } from './routes/blog.cpd-vs-cme-difference-credits-doctors-india'
 import { Route as BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRouteImport } from './routes/blog.difference-between-fellowship-pg-diploma-for-doctors-india'
 import { Route as BlogHowToBecomeACardiologistRouteImport } from './routes/blog.how-to-become-a-cardiologist'
 import { Route as BlogHowToBecomeACosmetologistRouteImport } from './routes/blog.how-to-become-a-cosmetologist'
@@ -357,6 +358,12 @@ const BlogCoursesAfterMbbsInIndiaRoute =
   BlogCoursesAfterMbbsInIndiaRouteImport.update({
     id: '/blog/courses-after-mbbs-in-india',
     path: '/blog/courses-after-mbbs-in-india',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogCpdVsCmeDifferenceCreditsDoctorsIndiaRoute =
+  BlogCpdVsCmeDifferenceCreditsDoctorsIndiaRouteImport.update({
+    id: '/blog/cpd-vs-cme-difference-credits-doctors-india',
+    path: '/blog/cpd-vs-cme-difference-credits-doctors-india',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute =
@@ -758,6 +765,7 @@ export interface FileRoutesByFullPath {
   '/blog/ayush-hybrid-programs': typeof BlogAyushHybridProgramsRoute
   '/blog/clinical-cardiology-fellowship-vs-dm-cardiology': typeof BlogClinicalCardiologyFellowshipVsDmCardiologyRoute
   '/blog/courses-after-mbbs-in-india': typeof BlogCoursesAfterMbbsInIndiaRoute
+  '/blog/cpd-vs-cme-difference-credits-doctors-india': typeof BlogCpdVsCmeDifferenceCreditsDoctorsIndiaRoute
   '/blog/difference-between-fellowship-pg-diploma-for-doctors-india': typeof BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute
   '/blog/how-to-become-a-cardiologist': typeof BlogHowToBecomeACardiologistRoute
   '/blog/how-to-become-a-cosmetologist': typeof BlogHowToBecomeACosmetologistRoute
@@ -869,6 +877,7 @@ export interface FileRoutesByTo {
   '/blog/ayush-hybrid-programs': typeof BlogAyushHybridProgramsRoute
   '/blog/clinical-cardiology-fellowship-vs-dm-cardiology': typeof BlogClinicalCardiologyFellowshipVsDmCardiologyRoute
   '/blog/courses-after-mbbs-in-india': typeof BlogCoursesAfterMbbsInIndiaRoute
+  '/blog/cpd-vs-cme-difference-credits-doctors-india': typeof BlogCpdVsCmeDifferenceCreditsDoctorsIndiaRoute
   '/blog/difference-between-fellowship-pg-diploma-for-doctors-india': typeof BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute
   '/blog/how-to-become-a-cardiologist': typeof BlogHowToBecomeACardiologistRoute
   '/blog/how-to-become-a-cosmetologist': typeof BlogHowToBecomeACosmetologistRoute
@@ -983,6 +992,7 @@ export interface FileRoutesById {
   '/blog/ayush-hybrid-programs': typeof BlogAyushHybridProgramsRoute
   '/blog/clinical-cardiology-fellowship-vs-dm-cardiology': typeof BlogClinicalCardiologyFellowshipVsDmCardiologyRoute
   '/blog/courses-after-mbbs-in-india': typeof BlogCoursesAfterMbbsInIndiaRoute
+  '/blog/cpd-vs-cme-difference-credits-doctors-india': typeof BlogCpdVsCmeDifferenceCreditsDoctorsIndiaRoute
   '/blog/difference-between-fellowship-pg-diploma-for-doctors-india': typeof BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute
   '/blog/how-to-become-a-cardiologist': typeof BlogHowToBecomeACardiologistRoute
   '/blog/how-to-become-a-cosmetologist': typeof BlogHowToBecomeACosmetologistRoute
@@ -1098,6 +1108,7 @@ export interface FileRouteTypes {
     | '/blog/ayush-hybrid-programs'
     | '/blog/clinical-cardiology-fellowship-vs-dm-cardiology'
     | '/blog/courses-after-mbbs-in-india'
+    | '/blog/cpd-vs-cme-difference-credits-doctors-india'
     | '/blog/difference-between-fellowship-pg-diploma-for-doctors-india'
     | '/blog/how-to-become-a-cardiologist'
     | '/blog/how-to-become-a-cosmetologist'
@@ -1209,6 +1220,7 @@ export interface FileRouteTypes {
     | '/blog/ayush-hybrid-programs'
     | '/blog/clinical-cardiology-fellowship-vs-dm-cardiology'
     | '/blog/courses-after-mbbs-in-india'
+    | '/blog/cpd-vs-cme-difference-credits-doctors-india'
     | '/blog/difference-between-fellowship-pg-diploma-for-doctors-india'
     | '/blog/how-to-become-a-cardiologist'
     | '/blog/how-to-become-a-cosmetologist'
@@ -1322,6 +1334,7 @@ export interface FileRouteTypes {
     | '/blog/ayush-hybrid-programs'
     | '/blog/clinical-cardiology-fellowship-vs-dm-cardiology'
     | '/blog/courses-after-mbbs-in-india'
+    | '/blog/cpd-vs-cme-difference-credits-doctors-india'
     | '/blog/difference-between-fellowship-pg-diploma-for-doctors-india'
     | '/blog/how-to-become-a-cardiologist'
     | '/blog/how-to-become-a-cosmetologist'
@@ -1421,6 +1434,7 @@ export interface RootRouteChildren {
   BlogAyushHybridProgramsRoute: typeof BlogAyushHybridProgramsRoute
   BlogClinicalCardiologyFellowshipVsDmCardiologyRoute: typeof BlogClinicalCardiologyFellowshipVsDmCardiologyRoute
   BlogCoursesAfterMbbsInIndiaRoute: typeof BlogCoursesAfterMbbsInIndiaRoute
+  BlogCpdVsCmeDifferenceCreditsDoctorsIndiaRoute: typeof BlogCpdVsCmeDifferenceCreditsDoctorsIndiaRoute
   BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute: typeof BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute
   BlogHowToBecomeACardiologistRoute: typeof BlogHowToBecomeACardiologistRoute
   BlogHowToBecomeACosmetologistRoute: typeof BlogHowToBecomeACosmetologistRoute
@@ -1811,6 +1825,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/courses-after-mbbs-in-india'
       fullPath: '/blog/courses-after-mbbs-in-india'
       preLoaderRoute: typeof BlogCoursesAfterMbbsInIndiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/cpd-vs-cme-difference-credits-doctors-india': {
+      id: '/blog/cpd-vs-cme-difference-credits-doctors-india'
+      path: '/blog/cpd-vs-cme-difference-credits-doctors-india'
+      fullPath: '/blog/cpd-vs-cme-difference-credits-doctors-india'
+      preLoaderRoute: typeof BlogCpdVsCmeDifferenceCreditsDoctorsIndiaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/difference-between-fellowship-pg-diploma-for-doctors-india': {
@@ -2386,6 +2407,8 @@ const rootRouteChildren: RootRouteChildren = {
   BlogClinicalCardiologyFellowshipVsDmCardiologyRoute:
     BlogClinicalCardiologyFellowshipVsDmCardiologyRoute,
   BlogCoursesAfterMbbsInIndiaRoute: BlogCoursesAfterMbbsInIndiaRoute,
+  BlogCpdVsCmeDifferenceCreditsDoctorsIndiaRoute:
+    BlogCpdVsCmeDifferenceCreditsDoctorsIndiaRoute,
   BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute:
     BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute,
   BlogHowToBecomeACardiologistRoute: BlogHowToBecomeACardiologistRoute,

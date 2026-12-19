@@ -2,6 +2,9 @@ import { createClient } from "@supabase/supabase-js";
 import { setResponseHeader } from "@tanstack/react-start/server";
 import legacyBlogs from "../data/legacy-blogs.json";
 import { clinicalCardiologyBlog } from "../data/clinical-cardiology-blog";
+import { cpdVsCmeBlog } from "../data/cpd-vs-cme-blog";
+import { coursesAfterMbbsBlog } from "../data/courses-after-mbbs-blog";
+import { fellowshipVsPgDiplomaBlog } from "../data/fellowship-vs-pg-diploma-blog";
 import { sanitizeBlogContent } from "./blog-sanitize";
 import { replaceLegacyBlogImage } from "./blog-image.server";
 import { blogArticleImage, isValidBlogImageUrl, sortBlogsForListing } from "./blogs";
@@ -9,7 +12,13 @@ import type { Blog, BlogSummary } from "./blogs";
 
 const legacy: Blog[] = legacyBlogs.map((blog) => ({ ...blog, layout: "legacy" }));
 const legacySlugs = new Set(legacy.map((blog) => blog.slug));
-const bundledBlogs: Blog[] = [clinicalCardiologyBlog, ...legacy];
+const bundledBlogs: Blog[] = [
+  cpdVsCmeBlog,
+  clinicalCardiologyBlog,
+  fellowshipVsPgDiplomaBlog,
+  coursesAfterMbbsBlog,
+  ...legacy.filter((blog) => blog.slug !== coursesAfterMbbsBlog.slug),
+];
 
 function client() {
   const url = process.env.VITE_SUPABASE_URL;

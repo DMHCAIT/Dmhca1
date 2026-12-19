@@ -1,12 +1,5 @@
-import {
-  blogHead,
-  handleSectionNavigation,
-  loadManagedBlog,
-  ManagedBlog,
-} from "@/components/site/ManagedBlog";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
-import articleHtml from "@/content/best-courses-after-mbbs-india.html?raw";
+import { blogHead, loadManagedBlog, ManagedBlog } from "@/components/site/ManagedBlog";
+import { createFileRoute } from "@tanstack/react-router";
 
 const faqItems = [
   {
@@ -40,6 +33,12 @@ export const Route = createFileRoute("/blog/courses-after-mbbs-in-india")({
   loader: () => loadManagedBlog("courses-after-mbbs-in-india"),
   head: ({ loaderData }) => ({
     ...blogHead(loaderData),
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.dmhca.in/blog/courses-after-mbbs-in-india",
+      },
+    ],
     ...(loaderData?.original
       ? {
           scripts: [
@@ -63,52 +62,3 @@ export const Route = createFileRoute("/blog/courses-after-mbbs-in-india")({
   }),
   component: ManagedBlog,
 });
-
-function BlogContent() {
-  return (
-    <div
-      className="home-page resource-page resource-article mbbs-guide min-h-screen"
-      onClick={handleSectionNavigation}
-    >
-      <section className="resource-hero relative overflow-hidden">
-        <div className="relative container-x">
-          <Link to="/blog" className="mbbs-guide-back">
-            <ArrowLeft size={16} aria-hidden="true" />
-            Back to Blogs
-          </Link>
-          <div className="mbbs-guide-hero-content">
-            <h1>Best Courses After MBBS in India: Career and Higher Study Options</h1>
-          </div>
-        </div>
-      </section>
-
-      <section className="mbbs-guide-image">
-        <div className="container-x">
-          <div>
-            <picture>
-              <source
-                media="(max-width: 639px)"
-                srcSet="/blog-images/best-courses-after-mbbs-india-mobile.webp"
-                width={414}
-                height={207}
-              />
-              <img
-                src="/blog-images/best-courses-after-mbbs-india.webp"
-                width={1024}
-                height={342}
-                alt="Courses After MBBS in India"
-                fetchPriority="high"
-              />
-            </picture>
-          </div>
-        </div>
-      </section>
-
-      <section className="mbbs-guide-article">
-        <div className="container-x">
-          <article dangerouslySetInnerHTML={{ __html: articleHtml }} />
-        </div>
-      </section>
-    </div>
-  );
-}

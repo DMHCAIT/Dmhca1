@@ -50,6 +50,7 @@ export const Route = createFileRoute(
         { property: "og:url", content: canonical },
         { name: "robots", content: "index, follow" },
       ],
+      links: [{ rel: "canonical", href: canonical }],
       ...(faqUnchanged
         ? {
             scripts: [

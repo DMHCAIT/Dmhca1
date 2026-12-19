@@ -53,7 +53,7 @@ function BlogsListing() {
                 key={blog.slug}
                 to="/blog/$slug"
                 params={{ slug: blog.slug }}
-                className="resource-card group flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition hover:-translate-y-1"
+                className="resource-card group flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition"
               >
                 <div className="aspect-[2/1] overflow-hidden bg-[#f8f9fc]">
                   {blog.image_url && (
