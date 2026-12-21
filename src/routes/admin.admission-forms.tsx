@@ -195,14 +195,24 @@ function AdminAdmissionForms() {
       let y = 14;
 
       const footer = () => {
-        const page = pdf.getNumberOfPages();
-        pdf.setDrawColor(225, 228, 233);
-        pdf.line(margin, pageHeight - 12, pageWidth - margin, pageHeight - 12);
-        pdf.setFont("helvetica", "normal");
+        const page = pdf.getCurrentPageInfo().pageNumber;
+        const total = pdf.getNumberOfPages();
+        pdf.setFillColor(250, 247, 248);
+        pdf.rect(0, pageHeight - 17, pageWidth, 17, "F");
+        pdf.setFillColor(128, 0, 32);
+        pdf.rect(0, pageHeight - 17, pageWidth, 1.2, "F");
+        pdf.setFont("helvetica", "bold");
         pdf.setFontSize(7.5);
+        pdf.setTextColor(128, 0, 32);
+        pdf.text("DMHCA", margin, pageHeight - 9.2);
+        pdf.setFont("helvetica", "normal");
         pdf.setTextColor(107, 114, 128);
-        pdf.text("DMHCA Admission Application", margin, pageHeight - 7);
-        pdf.text(`Page ${page}`, pageWidth - margin, pageHeight - 7, { align: "right" });
+        pdf.text("Admission Application | Confidential", margin + 18, pageHeight - 9.2);
+        pdf.text("www.dmhca.in", pageWidth / 2, pageHeight - 9.2, { align: "center" });
+        pdf.setFont("helvetica", "bold");
+        pdf.text(`Page ${page} of ${total}`, pageWidth - margin, pageHeight - 9.2, {
+          align: "right",
+        });
       };
       const addPage = () => {
         pdf.addPage();
@@ -213,11 +223,12 @@ function AdminAdmissionForms() {
       };
       const sectionTitle = (title: string) => {
         ensureSpace(14);
-        pdf.setFillColor(128, 0, 32);
-        pdf.roundedRect(margin, y, contentWidth, 9, 1.5, 1.5, "F");
+        pdf.setFillColor(249, 244, 247);
+        pdf.setDrawColor(225, 213, 220);
+        pdf.roundedRect(margin, y, contentWidth, 9, 1.5, 1.5, "FD");
         pdf.setFont("helvetica", "bold");
         pdf.setFontSize(10);
-        pdf.setTextColor(255, 255, 255);
+        pdf.setTextColor(128, 0, 32);
         pdf.text(title, margin + 4, y + 6.1);
         y += 12;
       };
@@ -231,7 +242,7 @@ function AdminAdmissionForms() {
           ensureSpace(height);
           pair.forEach(([label, value], pairIndex) => {
             const x = margin + pairIndex * (contentWidth / 2);
-            pdf.setFillColor(pairIndex ? 255 : 250, pairIndex ? 255 : 248, pairIndex ? 255 : 250);
+            pdf.setFillColor(255, 255, 255);
             pdf.setDrawColor(225, 228, 233);
             pdf.rect(x, y, contentWidth / 2, height, "FD");
             pdf.setFont("helvetica", "bold");
@@ -248,27 +259,46 @@ function AdminAdmissionForms() {
         y += 5;
       };
 
-      pdf.setFillColor(41, 51, 74);
-      pdf.rect(0, 0, pageWidth, 40, "F");
+      pdf.setFillColor(255, 255, 255);
+      pdf.rect(0, 0, pageWidth, 46, "F");
       pdf.setFillColor(128, 0, 32);
-      pdf.circle(pageWidth - 22, 15, 7, "F");
+      pdf.rect(0, 0, pageWidth, 2.5, "F");
+      pdf.setFillColor(250, 247, 248);
+      pdf.roundedRect(pageWidth - margin - 55, 9, 55, 25, 2, 2, "F");
+      pdf.setDrawColor(233, 219, 226);
+      pdf.roundedRect(pageWidth - margin - 55, 9, 55, 25, 2, 2, "D");
+      pdf.setDrawColor(226, 230, 235);
+      pdf.line(margin, 43, pageWidth - margin, 43);
       pdf.setFont("helvetica", "bold");
       pdf.setFontSize(20);
-      pdf.setTextColor(255, 255, 255);
+      pdf.setTextColor(41, 51, 74);
       pdf.text("DMHCA", margin, 16);
-      pdf.setFontSize(11);
-      pdf.text("Application Form", margin, 24);
+      pdf.setFontSize(12.5);
+      pdf.setTextColor(128, 0, 32);
+      pdf.text("ADMISSION APPLICATION", margin, 25);
       pdf.setFont("helvetica", "normal");
-      pdf.setFontSize(8.5);
-      pdf.setTextColor(225, 231, 239);
-      pdf.text(`Form No. ${display(data.formNumber)}`, margin, 33);
-      pdf.text(
-        `Submitted ${new Date(application.created_at).toLocaleString()}`,
-        pageWidth - margin,
-        33,
-        { align: "right" },
-      );
-      y = 48;
+      pdf.setFontSize(8.25);
+      pdf.setTextColor(107, 114, 128);
+      pdf.text("Delhi Medical Healthcare Academy", margin, 33.5);
+
+      const submittedAt = new Date(application.created_at);
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(7.25);
+      pdf.setTextColor(128, 0, 32);
+      pdf.text("FORM NUMBER", pageWidth - margin - 50, 15);
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(9);
+      pdf.setTextColor(41, 51, 74);
+      pdf.text(display(data.formNumber), pageWidth - margin - 50, 21);
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(7.25);
+      pdf.setTextColor(128, 0, 32);
+      pdf.text("SUBMITTED", pageWidth - margin - 50, 27);
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(8);
+      pdf.setTextColor(41, 51, 74);
+      pdf.text(submittedAt.toLocaleString(), pageWidth - margin - 50, 32.5);
+      y = 51;
 
       sectionTitle("Personal Details");
       fieldRows([
@@ -298,7 +328,7 @@ function AdminAdmissionForms() {
       sectionTitle("Educational Qualification");
       for (const education of data.education) {
         ensureSpace(35);
-        pdf.setFillColor(248, 245, 247);
+        pdf.setFillColor(250, 251, 252);
         pdf.setDrawColor(225, 228, 233);
         pdf.roundedRect(margin, y, contentWidth, 9, 1.2, 1.2, "FD");
         pdf.setFont("helvetica", "bold");
