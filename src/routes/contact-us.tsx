@@ -17,23 +17,23 @@ function Contact() {
   const faqs = [
     {
       q: "How can I contact your support team?",
-      a: "You can reach our support team via email at info@dmhca.in or by phone at +91 70420 11441. We are available Monday to Saturday, from 9:30 a.m. to 6:30 p.m.",
+      a: "You can reach our support team via email at info@dmhca.in or by phone at +91 9899711530. We are available Monday to Saturday, from 10:00 a.m. to 7:00 p.m.",
     },
     {
       q: "What is the response time for inquiries?",
-      a: "We typically respond to inquiries within the same day between 9:30 a.m. to 6:30 p.m. During peak periods, it may take longer, but we strive to assist you as quickly as possible.",
+      a: "We typically respond to inquiries within the same day between 10:00 a.m. to 7:00 p.m. During peak periods, it may take longer, but we strive to assist you as quickly as possible.",
     },
     {
       q: "Do you offer live chat support?",
-      a: "Yes, we provide live chat support on WhatsApp during our operating hours, i.e., 9:30 a.m. to 6:30 p.m. You can access live chat by clicking the icon on the bottom right of our website.",
+      a: "Yes, we provide live chat support on WhatsApp during our operating hours, i.e., 10:00 a.m. to 7:00 p.m. You can access live chat by clicking the icon on the bottom right of our website.",
     },
     {
       q: "What should I do if I have technical issues with a course?",
-      a: "If you experience any technical problems with our courses, please contact us at info@delhimedical.net or call +91 9899711530. Providing detailed information about the issue will help us resolve it faster.",
+      a: "If you experience any technical problems with our courses, please contact us at info@dmhca.in or call +91 9899711530. Providing detailed information about the issue will help us resolve it faster.",
     },
     {
       q: "Do you offer customer support outside regular business hours?",
-      a: "Our support team is available during business hours at 9:30 a.m. to 6:30 p.m. For urgent issues outside these hours, please email us at info@delhimedical.net, and we will get back to you as soon as possible.",
+      a: "Our support team is available during business hours at 10:00 a.m. to 7:00 p.m. For urgent issues outside these hours, please email us at info@dmhca.in, and we will get back to you as soon as possible.",
     },
   ];
 

@@ -56,8 +56,7 @@ function CityWiseCoursePage() {
       <section className="resource-hero">
         <div className="container-x">
           <Link
-            to="/top-medical-courses"
-            search={{ cat: specialty }}
+            to={`/top-medical-courses/${specialty}`}
             className="inline-flex items-center gap-2 text-sm text-primary-foreground hover:text-primary-foreground/70 mb-4"
           >
             <ArrowLeft className="w-4 h-4" />

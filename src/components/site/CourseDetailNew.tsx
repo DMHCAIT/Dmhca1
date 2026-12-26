@@ -72,8 +72,7 @@ export function CourseDetailNew({
         <div className="absolute inset-0 bg-gradient-to-r from-navy-deep/95 via-blue-900/90 to-navy-deep/85" />
         <div className="relative container-x course-detail-wide py-6 lg:py-8">
           <Link
-            to="/top-medical-courses"
-            search={{ cat: primaryCat.slug }}
+            to={`/top-medical-courses/${primaryCat.slug}`}
             className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.22em] text-gold hover:opacity-80"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> {primaryCat.name}
@@ -384,7 +383,7 @@ export function CourseDetailNew({
                   Apply Now
                 </Link>
                 <a
-                  href="tel:+917042011441"
+                  href="tel:+919899711530"
                   className="w-full inline-flex justify-center items-center px-5 py-3 border border-border text-navy-deep text-sm font-medium rounded hover:bg-secondary/20 transition"
                 >
                   Book Demo Class

@@ -572,12 +572,7 @@ function Home() {
                     style={{ animationDelay: `${100 + index * 120}ms` }}
                   >
                     <Link
-                      to="/top-medical-courses"
-                      search={(() => {
-                        const ss = new URLSearchParams(location.search || "");
-                        ss.set("cat", slug);
-                        return Object.fromEntries(ss.entries());
-                      })()}
+                      to={`/top-medical-courses/${slug}`}
                       className="home-specialty-card group relative overflow-hidden rounded-2xl aspect-video md:aspect-[4/3] h-auto block"
                     >
                       <img
@@ -861,26 +856,49 @@ function Home() {
             <div className="training-logo-track">
               {(() => {
                 const logos = [
-                  { file: "images (1).webp", width: 288, height: 175 },
-                  { file: "images.webp", width: 331, height: 152 },
+                  {
+                    file: "images (1).webp",
+                    name: "VASA Advanced Simulation Academy",
+                    width: 288,
+                    height: 175,
+                  },
+                  {
+                    file: "images.webp",
+                    name: "Ferty Fertility & Research Centre",
+                    width: 331,
+                    height: 152,
+                  },
                   {
                     file: "KIMS_Main_Logo_Col-01.webp",
                     src: "/training-kims-480.webp",
+                    name: "KIMS Hospitals",
                     width: 901,
                     height: 402,
                   },
-                  { file: "Logo-medicover.webp", width: 250, height: 250 },
-                  { file: "logo.webp", width: 109, height: 56 },
+                  {
+                    file: "Logo-medicover.webp",
+                    name: "Medicover Hospitals",
+                    width: 250,
+                    height: 250,
+                  },
+                  { file: "logo.webp", name: "Ford Hospital", width: 109, height: 56 },
                   {
                     file: "Noora-Logo-01.webp",
                     src: "/training-noora-480.webp",
+                    name: "Noora Hospital",
                     width: 2250,
                     height: 869,
                   },
-                  { file: "Untitled-design.webp", width: 500, height: 500 },
+                  {
+                    file: "Untitled-design.webp",
+                    name: "Dharma Diabetes & Metabolic Clinics",
+                    width: 500,
+                    height: 500,
+                  },
                   {
                     file: "VPH_New-Logo-1024x462.webp",
                     src: "/training-vph-480.webp",
+                    name: "Virinchi People's Hospital",
                     width: 1024,
                     height: 462,
                   },
@@ -891,14 +909,14 @@ function Home() {
                     key={copy}
                     aria-hidden={copy === 1 ? true : undefined}
                   >
-                    {logos.map(({ file, src, width, height }) => (
+                    {logos.map(({ file, src, name, width, height }) => (
                       <div
                         key={file}
                         className="training-logo-item flex-shrink-0 w-44 h-24 sm:w-52 sm:h-28 flex items-center justify-center px-4"
                       >
                         <img
                           src={src ?? `/Training partners/${file}`}
-                          alt={file}
+                          alt={copy === 0 ? name : ""}
                           width={width}
                           height={height}
                           loading="lazy"

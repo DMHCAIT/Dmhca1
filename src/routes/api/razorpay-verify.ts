@@ -266,7 +266,7 @@ function generateEnrollmentEmailTemplate(studentName: string, courseName: string
                 <p><strong>📞 Need Help?</strong></p>
                 <p>If you have any questions about your course or need technical support:</p>
                 <p>Email: <strong>support@dmhca.in</strong></p>
-                <p>Phone: <strong>+91 70420 11441</strong></p>
+                <p>Phone: <strong>+91 9899711530</strong></p>
                 <p>We're here to help Monday-Friday, 9:00 AM - 6:00 PM IST</p>
               </div>
 

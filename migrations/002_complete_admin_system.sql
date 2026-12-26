@@ -362,7 +362,7 @@ CREATE POLICY "Admin can delete images" ON storage.objects
 INSERT INTO site_settings (setting_key, setting_value, description, setting_type) VALUES
   ('site_title', 'DMHCA', 'Website title', 'text'),
   ('site_description', 'Accessible online medical education', 'Website meta description', 'text'),
-  ('phone', '+91 70420 11441', 'Contact phone number', 'text'),
+  ('phone', '+91 9899711530', 'Contact phone number', 'text'),
   ('email', 'info@dmhca.in', 'Contact email address', 'email'),
   ('address', 'New Delhi, India', 'Office address', 'text'),
   ('logo_url', '/logo.png', 'Logo URL', 'url'),
