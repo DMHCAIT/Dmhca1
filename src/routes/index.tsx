@@ -522,9 +522,6 @@ function Home() {
         <div className="container-home">
           <div className="flex items-end justify-between flex-wrap gap-4 mb-10">
             <div>
-              <div className="text-xs uppercase tracking-[0.25em] text-navy-deep dark:text-white gold-rule">
-                Specialties
-              </div>
               <h2 className="font-display text-3xl md:text-4xl text-navy-deep dark:text-white mt-3">
                 Find your discipline
               </h2>
@@ -617,9 +614,6 @@ function Home() {
         <div className="container-home">
           <div className="flex items-end justify-between flex-wrap gap-4 mb-10">
             <div>
-              <div className="text-xs uppercase tracking-[0.25em] text-gold gold-rule">
-                Top rated
-              </div>
               <h2 className="font-display text-3xl md:text-4xl text-foreground mt-3">
                 Featured programs
               </h2>
@@ -733,9 +727,6 @@ function Home() {
       <section className="home-light-panel home-alumni home-section-panel">
         <div className="container-home py-8 md:py-14">
           <div className="mb-6 md:mb-8 max-w-2xl">
-            <div className="text-xs uppercase tracking-[0.25em] text-gold gold-rule">
-              Alumni voices
-            </div>
             <h2 className="font-display text-[1.75rem] md:text-4xl text-primary-foreground mt-2 md:mt-3">
               Loved by Doctors Worldwide
             </h2>

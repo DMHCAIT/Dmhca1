@@ -13,6 +13,7 @@ let serverEntryPromise: Promise<ServerEntry> | undefined;
 
 const redirectMap: Record<string, string> = {
   "/landing/pg-diploma-cosmetology-aesthetic-medicine-thank-you": "/landing/thank-you",
+  "/admission-form": "/application-form",
   "/courses-after-mbbs-in-india": "/blog/courses-after-mbbs-in-india",
   "/scope-of-cardiology": "/blog",
   "/scope-of-radiology": "/blog",
@@ -41,6 +42,13 @@ const redirectMap: Record<string, string> = {
     "/top-medical-courses/radiology",
   "/courses/certificate-courses-in-tuberculosis":
     "/top-medical-courses/fellowship",
+  "/events/using-laptop-and-pc-working-at-home": "/events/cardiology-conclave",
+  "/events/business-people-working-together-conference":
+    "/events/management-of-high-risk-pregnancies",
+  "/events/young-tutor-home-teaching-online-courses":
+    "/events/trauma-fracture-management",
+  "/events/startup-business-team-meeting-modern":
+    "/events/musculoskeletal-ultrasound-applications-techniques",
 };
 
 const redirectPrefixes: Array<[string, string]> = [

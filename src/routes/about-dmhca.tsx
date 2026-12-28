@@ -33,27 +33,27 @@ function About() {
 
   return (
     <div className="home-page about-page about-reference-page">
-      <section className="home-hero about-hero relative overflow-hidden mx-6 my-4 rounded-[1.75rem] sm:mx-16 sm:my-5 sm:rounded-[2rem] lg:mx-32">
+      <section className="home-hero about-hero relative overflow-hidden mx-3 my-4 rounded-[1.5rem] sm:mx-8 sm:my-5 sm:rounded-[2rem] md:mx-12 lg:mx-20 xl:mx-32">
         <HeroArtwork />
-        <div className="container-home relative z-10 py-12 lg:py-16">
-          <div className="mx-auto max-w-4xl text-center">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2">
-              <Sparkles className="h-4 w-4 text-gold" aria-hidden="true" />
-              <p className="text-xs font-medium uppercase tracking-[0.15em] text-gold">
+        <div className="about-hero-inner container-home relative z-10">
+          <div className="mx-auto max-w-6xl text-center">
+            <div className="mb-4 inline-flex max-w-full items-center justify-center gap-2 rounded-full bg-white/10 px-3 py-2 sm:mb-5 sm:px-4">
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-gold sm:h-4 sm:w-4" aria-hidden="true" />
+              <p className="text-[0.65rem] font-medium uppercase tracking-[0.12em] text-gold sm:text-xs sm:tracking-[0.15em]">
                 Excellence in Medical Education
               </p>
             </div>
-            <h1 className="mb-5 font-display text-[2.125rem] leading-tight tracking-[-0.04em] text-white md:text-5xl lg:text-[3.75rem]">
+            <h1 className="about-hero-title mb-4 whitespace-normal font-display leading-[1.08] tracking-[-0.04em] text-white sm:mb-5">
               Transforming Healthcare <span className="text-gold">Education</span>
             </h1>
-            <p className="mx-auto mb-7 max-w-2xl leading-relaxed text-foreground/80">
+            <p className="about-hero-description mx-auto mb-6 max-w-2xl leading-relaxed text-foreground/80 sm:mb-7">
               DMHCA empowers medical professionals with practical expertise and world-class
               education.
             </p>
-            <div className="flex flex-col justify-center gap-3 sm:flex-row">
+            <div className="flex justify-center">
               <Link
                 to="/top-medical-courses"
-                className="hero-primary-action inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f7cbd7]"
+                className="hero-primary-action inline-flex min-h-11 w-full max-w-xs items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f7cbd7] sm:w-auto sm:px-6"
               >
                 Explore Courses <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
@@ -64,29 +64,49 @@ function About() {
 
       <section className="about-introduction" aria-labelledby="about-intro-heading">
         <div className="container-home py-12 lg:py-16">
-          <h2 id="about-intro-heading" className="sr-only">
-            About DMHCA
-          </h2>
-          <div className="mx-auto max-w-3xl space-y-6 text-center lg:-translate-x-4">
-            <div>
+          <div className="about-introduction-grid">
+            <div className="about-introduction-copy">
+              <p className="about-introduction-eyebrow">About DMHCA</p>
+              <h2 id="about-intro-heading">Education that advances clinical excellence</h2>
               <h3 className="sr-only">Who we are</h3>
-              <p className="leading-relaxed text-[#6b5b68]">
-                DMHCA is a prestigious institute that specializes in medical training courses. Our
-                institute is dedicated to equipping students with the knowledge and skills necessary
-                to provide compassionate, understanding, and effective healthcare to those in need.
+              <p className="about-introduction-lead">
+                DMHCA (Delhi Medical Health Care Academy) is a medical education and professional
+                development institute based in New Delhi, India, dedicated to supporting the
+                continuous learning and skill development of doctors and healthcare professionals.
+                We aim to make specialised medical education more accessible through structured
+                learning opportunities that help medical professionals expand their knowledge,
+                strengthen their understanding of clinical subjects and stay informed about
+                developments in modern healthcare.
+              </p>
+              <p>
+                At DMHCA, we understand that medical education extends beyond formal academic
+                qualifications. As healthcare practices, technologies and treatment approaches
+                continue to evolve, healthcare professionals need opportunities to update their
+                knowledge and develop expertise in their respective fields. Our educational
+                programmes are designed to support this ongoing learning journey through specialised
+                fellowships, postgraduate diploma programmes and certificate courses across various
+                medical disciplines.
               </p>
             </div>
-            <div>
-              <h3 className="sr-only">Our mission</h3>
-              <p className="leading-relaxed text-[#6b5b68]">
-                Our mission at DMHCA is to provide a transformative healthcare education experience.
-                We believe that education is the key to the future and that healthcare is an
-                essential field for the sustenance, maintenance, and existence of human beings. That
-                is why we are committed to providing our trainees with the competence and skills
-                necessary to ensure the well-being of the world's population with knowledge,
-                conviction, and confidence.
+            <aside className="about-mission-card" aria-labelledby="about-mission-heading">
+              <span className="about-mission-icon" aria-hidden="true">
+                <Sparkles className="h-5 w-5" />
+              </span>
+              <p className="about-mission-label">Purpose & commitment</p>
+              <h3 id="about-mission-heading">Our Mission</h3>
+              <p>
+                Our mission at DMHCA is to contribute to the advancement of healthcare education by
+                providing accessible, structured and relevant learning opportunities for doctors and
+                healthcare professionals. We believe that continuous education plays an important
+                role in professional growth and helps medical practitioners remain informed about
+                evolving clinical practices, medical advancements and emerging healthcare approaches.
               </p>
-            </div>
+              <div className="about-mission-tags" aria-label="DMHCA learning pillars">
+                <span>Accessible</span>
+                <span>Structured</span>
+                <span>Relevant</span>
+              </div>
+            </aside>
           </div>
         </div>
       </section>
@@ -271,7 +291,6 @@ function About() {
         <div className="container-home relative z-10 py-9 lg:py-12">
           <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
             <div>
-              <div className="about-admissions-accent" aria-hidden="true" />
               <h2
                 id="about-admissions-heading"
                 className="mb-3 font-display text-3xl tracking-tight text-white lg:text-4xl"

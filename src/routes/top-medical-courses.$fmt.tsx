@@ -171,12 +171,30 @@ function CataloguePage({
     },
   };
 
+  const formatCopy: Record<string, { title: string; description: string }> = {
+    certificates: {
+      title: "Certificate Programmes",
+      description:
+        "Explore certificate courses across 19 medical specialities, designed to support focused learning and professional development for healthcare professionals.",
+    },
+    "pg-diplomas": {
+      title: "PG Diploma Programmes",
+      description:
+        "Explore postgraduate diploma programmes across 19 medical specialities, designed to enhance specialised knowledge and support professional development.",
+    },
+    fellowships: {
+      title: "Fellowship Programmes",
+      description:
+        "Explore fellowship programmes across 19 medical specialities, designed to support advanced learning and specialised professional development.",
+    },
+  };
   const title = specialty
     ? `${specialty.name} programs.`
-    : `${formatMap[formatSlug || ""]} programs.`;
+    : formatCopy[formatSlug || ""]?.title || `${formatMap[formatSlug || ""]} programs.`;
   const description = specialty
     ? `Filter ${specialty.name.toLowerCase()} courses across all formats — Certificate, PG Diploma, and Fellowship.`
-    : `Filter ${format.toLowerCase()} across ${categories.length} specialties.`;
+    : formatCopy[formatSlug || ""]?.description ||
+      `Filter ${format.toLowerCase()} across ${categories.length} specialties.`;
 
   return (
     <>

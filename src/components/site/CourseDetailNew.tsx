@@ -380,7 +380,7 @@ export function CourseDetailNew({
                   to="/contact-us"
                   className="w-full inline-flex justify-center items-center px-5 py-3 bg-navy-deep text-primary-foreground text-sm font-medium rounded hover:bg-navy transition"
                 >
-                  Apply Now
+                  Application Form
                 </Link>
                 <a
                   href="tel:+919899711530"

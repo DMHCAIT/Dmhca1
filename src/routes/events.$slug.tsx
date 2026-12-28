@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { getEventBySlug, getAllEvents } from "@/data/events";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
+import { getEventBySlug, getAllEvents, isEventPast, legacyEventSlugs } from "@/data/events";
 import {
   ArrowRight,
   Calendar,
@@ -21,6 +21,15 @@ import { EventRegistrationDialog } from "@/components/site/EventRegistrationDial
 import { CopdEventRegistrationDialog } from "@/components/site/CopdEventRegistrationDialog";
 
 export const Route = createFileRoute("/events/$slug")({
+  beforeLoad: ({ params }) => {
+    const destination = legacyEventSlugs[params.slug];
+    if (destination) {
+      throw redirect({
+        href: `https://www.dmhca.in/events/${destination}`,
+        statusCode: 301,
+      });
+    }
+  },
   loader: async ({ params }) => {
     const { getEventBySlug } = await import("@/data/events");
     const event = getEventBySlug(params.slug);
@@ -107,15 +116,15 @@ function EventImage({
 function EventDetailPage() {
   const { slug } = Route.useParams();
   const [eventUrl, setEventUrl] = useState("");
-  const [upcoming, setUpcoming] = useState(false);
   const event = getEventBySlug(slug);
 
   useEffect(() => {
     setEventUrl(window.location.href);
-    setUpcoming(!!event?.startsAt && Date.parse(event.startsAt) > Date.now());
-  }, [slug, event?.startsAt]);
+  }, [slug]);
 
   if (!event) throw notFound();
+  const past = isEventPast(event);
+  const upcoming = !past && Boolean(event.startsAt && Date.parse(event.startsAt) > Date.now());
 
   const relatedEvents = getAllEvents()
     .filter((item) => item.id !== event.id)
@@ -129,7 +138,13 @@ function EventDetailPage() {
   return (
     <div className="home-page resource-page resource-event-detail-page">
       <ResourceHero
-        eyebrow={upcoming ? "Upcoming event · DMHCA" : "Medical education · DMHCA"}
+        eyebrow={
+          past
+            ? "Past Event · DMHCA"
+            : upcoming
+              ? "Upcoming event · DMHCA"
+              : "Medical education · DMHCA"
+        }
         title={event.title}
       >
         <dl className="event-session-details">
@@ -261,10 +276,14 @@ function EventDetailPage() {
             <section className={`${panelClass} overflow-hidden shadow-sm`}>
               <div className="border-b border-[#29334a]/15 bg-[#800020]/10 p-6">
                 <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#800020]">
-                  {event.registrationPending ? "Registration" : "Event information"}
+                  {past ? "Past Event" : event.registrationPending ? "Registration" : "Event information"}
                 </p>
                 <h2 className="font-display text-2xl font-semibold tracking-tight">
-                  {event.registrationPending ? "Reserve your seat" : "Plan your participation"}
+                  {past
+                    ? "This event has concluded"
+                    : event.registrationPending
+                      ? "Reserve your seat"
+                      : "Plan your participation"}
                 </h2>
               </div>
               <div className="p-6">
@@ -280,7 +299,12 @@ function EventDetailPage() {
                   ))}
                 </dl>
                 <div className="mt-6 border-t border-[#29334a]/15 pt-6">
-                  {event.registrationPending ? (
+                  {past ? (
+                    <p className="text-sm leading-6 text-[#6b5b68]">
+                      Registration is closed because this event has already taken place. The event
+                      details remain available for reference.
+                    </p>
+                  ) : event.registrationPending ? (
                     event.slug === "nutritional-management-of-copd" ? (
                       <>
                         <p className="text-sm leading-6 text-[#6b5b68]">
@@ -328,7 +352,7 @@ function EventDetailPage() {
                       Contact our team for registration details and availability.
                     </p>
                   )}
-                  {event.registrationPending ? (
+                  {past ? null : event.registrationPending ? (
                     event.slug === "nutritional-management-of-copd" ? (
                       <CopdEventRegistrationDialog />
                     ) : (

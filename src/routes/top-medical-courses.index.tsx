@@ -130,8 +130,8 @@ function AllCourses() {
       />
       <CourseCatalogue
         allProgramsHero
-        title="All programs."
-        description={`Filter across ${categories.length} specialties and three program formats — Certificate, PG Diploma, and Fellowship.`}
+        title="All Medical Programmes"
+        description="Explore medical courses across 19 specialities, available in three programme formats: Certificate Courses, PG Diploma Programmes and Fellowship Programmes."
         courses={filtered}
         isLoading={coursesLoading}
         selectedFormat={

@@ -19,6 +19,20 @@ test("legacy URLs permanently redirect to the requested destinations", async () 
     ["/courses-after-mbbs-in-india/", "/blog/courses-after-mbbs-in-india"],
     ["/landing/pg-diploma-cosmetology-aesthetic-medicine-thank-you", "/landing/thank-you"],
     ["/landing/pg-diploma-cosmetology-aesthetic-medicine-thank-you/", "/landing/thank-you"],
+    ["/admission-form", "/application-form"],
+    ["/events/using-laptop-and-pc-working-at-home", "/events/cardiology-conclave"],
+    [
+      "/events/business-people-working-together-conference",
+      "/events/management-of-high-risk-pregnancies",
+    ],
+    [
+      "/events/young-tutor-home-teaching-online-courses",
+      "/events/trauma-fracture-management",
+    ],
+    [
+      "/events/startup-business-team-meeting-modern",
+      "/events/musculoskeletal-ultrasound-applications-techniques",
+    ],
   ];
 
   for (const [source, destination] of redirects) {
@@ -104,7 +118,7 @@ test("redirect destinations serve their own canonical and relevant content", asy
   const destinations = [
     ["/top-medical-courses/pediatrics", /Pediatrics programs/i],
     ["/top-medical-courses/radiology", /Radiology programs/i],
-    ["/top-medical-courses/fellowships", /Fellowship programs/i],
+    ["/top-medical-courses/fellowships", /Fellowship Programmes/i],
     ["/blog", /Medical Blogs/i],
   ];
 
@@ -177,6 +191,17 @@ test("legacy unfiltered search URLs still permanently redirect", async () => {
 test("robots.txt disallows parameterized course catalogue URLs", () => {
   const robots = readFileSync(new URL("../public/robots.txt", import.meta.url), "utf8");
   assert.match(robots, /^Disallow:\s*\/top-medical-courses\?\s*$/im);
+});
+
+test("past events remain accessible without registration controls", async () => {
+  const path = "/events/cardiology-conclave";
+  const response = await server.fetch(new Request(`${origin}${path}`), {}, context);
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /Past Event/);
+  assert.match(html, /This event has concluded/);
+  assert.doesNotMatch(html, /Register and Pay Online/);
+  assert.doesNotMatch(html, /Reserve your seat/);
 });
 
 test("HTML sitemap omits city-wise course links but retains courses and blogs", async () => {

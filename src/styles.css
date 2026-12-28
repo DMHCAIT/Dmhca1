@@ -540,10 +540,7 @@ body
 }
 
 .resource-eyebrow::before {
-  content: "";
-  width: 1.5rem;
-  height: 2px;
-  background: currentColor;
+  content: none;
 }
 
 .resource-card {
@@ -1253,13 +1250,30 @@ body
   container-type: inline-size;
 }
 
+.course-catalogue-page .course-hero-copy {
+  max-width: 64rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.course-catalogue-page .course-hero-copy h1 {
+  text-wrap: balance;
+  font-size: clamp(2.35rem, 5.8vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.course-catalogue-page .course-hero-copy p {
+  max-width: 48rem;
+  margin-inline: auto;
+  color: #ffffffd6;
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  line-height: 1.75;
+  text-wrap: balance;
+}
+
 .course-hero-copy::before {
-  content: "";
-  display: block;
-  width: 3rem;
-  height: 3px;
-  margin-bottom: 1.5rem;
-  background: #f7cbd7;
+  content: none;
 }
 
 @media (min-width: 640px) {
@@ -1271,7 +1285,7 @@ body
 @media (min-width: 1024px) {
   .course-hero-content {
     gap: 3rem;
-    padding: 2.5rem 3rem;
+    padding: 3.5rem 3rem;
   }
 }
 
@@ -2176,15 +2190,7 @@ body
 
 .home-popular-heading::before,
 .home-popular-heading::after {
-  content: "";
-  flex: 1;
-  max-width: 9rem;
-  height: 1px;
-  background: linear-gradient(to right, transparent, #800020);
-}
-
-.home-popular-heading::after {
-  transform: rotate(180deg);
+  content: none;
 }
 
 .home-popular-heading h2 {
@@ -2815,11 +2821,7 @@ body
 }
 
 .hero-details::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #f7cbd72b 25%, #f7cbd72b 75%, transparent);
+  content: none;
 }
 
 .home-hero .hero-specialties-label {
@@ -3015,16 +3017,6 @@ body
 
 @utility gold-rule {
   position: relative;
-
-  &::before {
-    content: "";
-    display: inline-block;
-    width: 28px;
-    height: 1px;
-    background: var(--gold);
-    vertical-align: middle;
-    margin-right: 12px;
-  }
 }
 
 @layer utilities {

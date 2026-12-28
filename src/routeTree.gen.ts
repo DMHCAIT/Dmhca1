@@ -16,7 +16,7 @@ import { Route as AboutDmhcaRouteImport } from './routes/about-dmhca'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AdminLoginRouteImport } from './routes/admin-login'
 import { Route as AdmissionRouteImport } from './routes/admission'
-import { Route as AdmissionFormRouteImport } from './routes/admission-form'
+import { Route as ApplicationFormRouteImport } from './routes/application-form'
 import { Route as ApplyRouteImport } from './routes/apply'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CityWiseMedicalCoursesRouteImport } from './routes/city-wise-medical-courses'
@@ -159,9 +159,9 @@ const AdmissionRoute = AdmissionRouteImport.update({
   path: '/admission',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdmissionFormRoute = AdmissionFormRouteImport.update({
-  id: '/admission-form',
-  path: '/admission-form',
+const ApplicationFormRoute = ApplicationFormRouteImport.update({
+  id: '/application-form',
+  path: '/application-form',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApplyRoute = ApplyRouteImport.update({
@@ -739,7 +739,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteWithChildren
   '/admin-login': typeof AdminLoginRoute
   '/admission': typeof AdmissionRoute
-  '/admission-form': typeof AdmissionFormRoute
+  '/application-form': typeof ApplicationFormRoute
   '/apply': typeof ApplyRoute
   '/cart': typeof CartRoute
   '/city-wise-medical-courses': typeof CityWiseMedicalCoursesRoute
@@ -854,7 +854,7 @@ export interface FileRoutesByTo {
   '/about-dmhca': typeof AboutDmhcaRoute
   '/admin-login': typeof AdminLoginRoute
   '/admission': typeof AdmissionRoute
-  '/admission-form': typeof AdmissionFormRoute
+  '/application-form': typeof ApplicationFormRoute
   '/apply': typeof ApplyRoute
   '/cart': typeof CartRoute
   '/city-wise-medical-courses': typeof CityWiseMedicalCoursesRoute
@@ -970,7 +970,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRouteWithChildren
   '/admin-login': typeof AdminLoginRoute
   '/admission': typeof AdmissionRoute
-  '/admission-form': typeof AdmissionFormRoute
+  '/application-form': typeof ApplicationFormRoute
   '/apply': typeof ApplyRoute
   '/cart': typeof CartRoute
   '/city-wise-medical-courses': typeof CityWiseMedicalCoursesRoute
@@ -1088,7 +1088,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/admin-login'
     | '/admission'
-    | '/admission-form'
+    | '/application-form'
     | '/apply'
     | '/cart'
     | '/city-wise-medical-courses'
@@ -1203,7 +1203,7 @@ export interface FileRouteTypes {
     | '/about-dmhca'
     | '/admin-login'
     | '/admission'
-    | '/admission-form'
+    | '/application-form'
     | '/apply'
     | '/cart'
     | '/city-wise-medical-courses'
@@ -1318,7 +1318,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/admin-login'
     | '/admission'
-    | '/admission-form'
+    | '/application-form'
     | '/apply'
     | '/cart'
     | '/city-wise-medical-courses'
@@ -1435,7 +1435,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRouteWithChildren
   AdminLoginRoute: typeof AdminLoginRoute
   AdmissionRoute: typeof AdmissionRoute
-  AdmissionFormRoute: typeof AdmissionFormRoute
+  ApplicationFormRoute: typeof ApplicationFormRoute
   ApplyRoute: typeof ApplyRoute
   CartRoute: typeof CartRoute
   CityWiseMedicalCoursesRoute: typeof CityWiseMedicalCoursesRoute
@@ -1572,11 +1572,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdmissionRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admission-form': {
-      id: '/admission-form'
-      path: '/admission-form'
-      fullPath: '/admission-form'
-      preLoaderRoute: typeof AdmissionFormRouteImport
+    '/application-form': {
+      id: '/application-form'
+      path: '/application-form'
+      fullPath: '/application-form'
+      preLoaderRoute: typeof ApplicationFormRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/apply': {
@@ -2423,7 +2423,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRouteWithChildren,
   AdminLoginRoute: AdminLoginRoute,
   AdmissionRoute: AdmissionRoute,
-  AdmissionFormRoute: AdmissionFormRoute,
+  ApplicationFormRoute: ApplicationFormRoute,
   ApplyRoute: ApplyRoute,
   CartRoute: CartRoute,
   CityWiseMedicalCoursesRoute: CityWiseMedicalCoursesRoute,

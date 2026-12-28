@@ -67,8 +67,8 @@ export function Footer({ isHomePage }: { isHomePage: boolean }) {
               </Link>
             </li>
             <li>
-              <Link to="/admission-form" className="hover:text-gold transition-colors">
-                Admission Form
+              <Link to="/application-form" className="hover:text-gold transition-colors">
+                Application Form
               </Link>
             </li>
           </ul>

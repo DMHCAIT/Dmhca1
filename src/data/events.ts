@@ -109,6 +109,7 @@ export const events: Event[] = [
     slug: "join-our-3-day-master-workshop-in-ultrasound-with-hands-on-training-program",
     title: "Join our 3 Day Master Workshop in Ultrasound with Hands-On Training Program",
     date: "23/01/2026",
+    startsAt: "2026-01-23T10:00:00+05:30",
     location: "In-person",
     image: "/events&webinars/ultrasound-workshop.webp",
     thumbnail: "/events&webinars/ultrasound-workshop-card.webp",
@@ -139,6 +140,7 @@ export const events: Event[] = [
     slug: "webinar-what-to-expect-at-the-hiv-awareness-webinar-2025",
     title: "Webinar: What to Expect at the HIV Awareness Webinar 2025",
     date: "01/12/2025",
+    startsAt: "2025-12-01T17:00:00+05:30",
     location: "Zoom Meeting",
     image: "/events&webinars/hiv-awareness.webp",
     thumbnail: "/events&webinars/hiv-awareness-card.webp",
@@ -168,6 +170,7 @@ export const events: Event[] = [
     slug: "webinar-cervical-cancer-awareness-diagnosis-and-treatment",
     title: "Webinar : Cervical Cancer Awareness, Diagnosis, and Treatment",
     date: "14/11/2024",
+    startsAt: "2024-11-14T17:00:00+05:30",
     location: "Zoom meeting",
     image: "/events&webinars/cervical-cancer.webp",
     thumbnail: "/events&webinars/cervical-cancer-card.webp",
@@ -200,9 +203,10 @@ export const events: Event[] = [
   },
   {
     id: "cardiology-conclave",
-    slug: "using-laptop-and-pc-working-at-home",
+    slug: "cardiology-conclave",
     title: "Event : Cardiology Conclave",
     date: "06/04/2024",
+    startsAt: "2024-04-06T10:00:00+05:30",
     location: "Hyderabad, India",
     image: "/events&webinars/cardiology-conclave.webp",
     thumbnail: "/events&webinars/cardiology-conclave-card.webp",
@@ -241,9 +245,10 @@ export const events: Event[] = [
   },
   {
     id: "high-risk-pregnancies",
-    slug: "business-people-working-together-conference",
+    slug: "management-of-high-risk-pregnancies",
     title: "Webinar : Management of High-Risk Pregnancies",
     date: "12/05/2024",
+    startsAt: "2024-05-12T17:00:00+05:30",
     location: "Online On Zoom",
     image: "/events&webinars/high-risk-pregnancies.webp",
     shortDescription:
@@ -278,9 +283,10 @@ export const events: Event[] = [
   },
   {
     id: "trauma-fracture-management",
-    slug: "young-tutor-home-teaching-online-courses",
+    slug: "trauma-fracture-management",
     title: "Trauma and Fracture Management",
     date: "26/05/2024",
+    startsAt: "2024-05-26T17:00:00+05:30",
     location: "Online on Zoom",
     image: "/events&webinars/trauma-fracture.webp",
     thumbnail: "/events&webinars/trauma-fracture-card.webp",
@@ -315,9 +321,10 @@ export const events: Event[] = [
   },
   {
     id: "musculoskeletal-ultrasound",
-    slug: "startup-business-team-meeting-modern",
+    slug: "musculoskeletal-ultrasound-applications-techniques",
     title: "Musculoskeletal Ultrasound – Applications and Techniques",
     date: "08/06/2024",
+    startsAt: "2024-06-08T17:00:00+05:30",
     location: "Online on Zoom",
     image: "/events&webinars/msk-ultrasound.webp",
     thumbnail: "/events&webinars/msk-ultrasound-card.webp",
@@ -359,3 +366,14 @@ export function getEventBySlug(slug: string): Event | undefined {
 export function getAllEvents(): Event[] {
   return events;
 }
+
+export function isEventPast(event: Event, now = Date.now()): boolean {
+  return Boolean(event.startsAt && Date.parse(event.startsAt) <= now);
+}
+
+export const legacyEventSlugs: Record<string, string> = {
+  "using-laptop-and-pc-working-at-home": "cardiology-conclave",
+  "business-people-working-together-conference": "management-of-high-risk-pregnancies",
+  "young-tutor-home-teaching-online-courses": "trauma-fracture-management",
+  "startup-business-team-meeting-modern": "musculoskeletal-ultrasound-applications-techniques",
+};

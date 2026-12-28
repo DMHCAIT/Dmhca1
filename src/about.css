@@ -12,6 +12,21 @@
     box-shadow: 0 4px 12px -8px #29334a14;
   }
 
+  .about-hero-inner {
+    width: min(100%, 92rem);
+    padding: clamp(2.5rem, 7vw, 4.5rem) clamp(1rem, 5vw, 3rem);
+  }
+
+  .about-hero-title {
+    font-size: clamp(2.1rem, 6vw, 4.5rem);
+    text-wrap: balance;
+  }
+
+  .about-hero-description {
+    font-size: clamp(0.9rem, 1.7vw, 1.05rem);
+    text-wrap: balance;
+  }
+
   .hero-artwork {
     position: absolute;
     inset: 0;
@@ -37,7 +52,141 @@
   }
 
   .about-introduction > .container-home {
-    padding-bottom: 32px;
+    padding-bottom: 44px;
+  }
+
+  .about-introduction-grid {
+    display: grid;
+    max-width: 72rem;
+    margin-inline: auto;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .about-introduction-eyebrow {
+    margin-bottom: 0.75rem;
+    color: #800020;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .about-introduction-copy h2 {
+    max-width: 42rem;
+    margin-bottom: 1.5rem;
+    color: #29334a;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+
+  .about-introduction-copy > p:not(.about-introduction-eyebrow) {
+    color: #6b5b68;
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+
+  .about-introduction-copy > p + p {
+    margin-top: 1.25rem;
+  }
+
+  .about-introduction-lead {
+    color: #402b43 !important;
+    font-size: 1.075rem !important;
+  }
+
+  .about-mission-card {
+    position: relative;
+    overflow: hidden;
+    padding: 2rem;
+    border: 1px solid #8000201f;
+    border-radius: 1.5rem;
+    background:
+      radial-gradient(circle at 100% 0, #f7cbd788, transparent 42%),
+      linear-gradient(145deg, #fff, #f8f3f6);
+    box-shadow: 0 24px 60px -38px #80002080;
+  }
+
+  .about-mission-card::after {
+    position: absolute;
+    right: -3.5rem;
+    bottom: -4rem;
+    width: 10rem;
+    height: 10rem;
+    border: 1.5rem solid #8000200a;
+    border-radius: 50%;
+    content: "";
+  }
+
+  .about-mission-icon {
+    display: inline-grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 1.5rem;
+    place-items: center;
+    border-radius: 0.9rem;
+    background: #800020;
+    color: #fff;
+    box-shadow: 0 12px 24px -14px #800020;
+  }
+
+  .about-mission-label {
+    margin-bottom: 0.35rem;
+    color: #800020;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .about-mission-card h3 {
+    color: #29334a;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .about-mission-card > p:not(.about-mission-label) {
+    position: relative;
+    z-index: 1;
+    margin-top: 1rem;
+    color: #6b5b68;
+    line-height: 1.8;
+  }
+
+  .about-mission-tags {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .about-mission-tags span {
+    border: 1px solid #80002026;
+    border-radius: 999px;
+    background: #ffffffb8;
+    padding: 0.45rem 0.75rem;
+    color: #800020;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  @media (min-width: 768px) {
+    .about-introduction-grid {
+      grid-template-columns: minmax(0, 1.45fr) minmax(19rem, 0.75fr);
+      gap: 4.5rem;
+    }
+
+    .about-mission-card {
+      padding: 2.5rem;
+    }
   }
 
   :scope .about-learning {
@@ -113,14 +262,6 @@
       radial-gradient(ellipse at 50% 110%, #80002099, transparent 70%),
       linear-gradient(125deg, #402b43, #29334a 75%);
     box-shadow: none;
-  }
-
-  .about-admissions-accent {
-    width: 48px;
-    height: 3px;
-    margin: 0 auto 18px;
-    border-radius: 999px;
-    background: #f7cbd7;
   }
 
   .about-admissions a {

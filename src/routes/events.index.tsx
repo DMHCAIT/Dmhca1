@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { getAllEvents } from "@/data/events";
+import { getAllEvents, isEventPast } from "@/data/events";
 import { ArrowUpRight, Calendar, Clock, MapPin } from "lucide-react";
 import { ResourceHero } from "@/components/site/ResourceHero";
 import listingHeroStyles from "../listing-hero.css?url";
@@ -56,11 +56,9 @@ function EventsIndexPage() {
                       <Calendar className="w-12 h-12" aria-hidden="true" />
                     </div>
                   )}
-                  {event.startsAt && Date.parse(event.startsAt) > Date.now() && (
-                    <span className="absolute left-3 top-3 rounded-full bg-[#800020] px-3 py-1 text-sm font-semibold text-white shadow-sm">
-                      Upcoming Event
-                    </span>
-                  )}
+                  <span className="absolute left-3 top-3 rounded-full bg-[#800020] px-3 py-1 text-sm font-semibold text-white shadow-sm">
+                    {isEventPast(event) ? "Past Event" : "Upcoming Event"}
+                  </span>
                 </div>
                 <div className="flex flex-1 flex-col p-5">
                   <h2

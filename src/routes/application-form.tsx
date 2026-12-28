@@ -9,10 +9,10 @@ import { uploadFile } from "@/lib/storage";
 import admissionStyles from "../admission-form.css?url";
 import homeStyles from "../home.css?url";
 
-export const Route = createFileRoute("/admission-form")({
+export const Route = createFileRoute("/application-form")({
   head: () => ({
     meta: [
-      { title: "Admission Application Form — DMHCA" },
+      { title: "Application Form — DMHCA" },
       {
         name: "description",
         content:
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/admission-form")({
       { name: "robots", content: "index, follow" },
     ],
     links: [
-      { rel: "canonical", href: "https://www.dmhca.in/admission-form" },
+      { rel: "canonical", href: "https://www.dmhca.in/application-form" },
       { rel: "stylesheet", href: homeStyles },
       { rel: "stylesheet", href: admissionStyles },
     ],
@@ -780,7 +780,7 @@ function AdmissionFormPage() {
               disabled={submitting}
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-bold text-[#800020] transition hover:bg-[#fdf2f5] disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {submitting ? "Submitting application..." : "Submit Admission Form"}
+              {submitting ? "Submitting application..." : "Submit Application Form"}
               {!submitting && <ArrowUpRight className="h-4 w-4" />}
             </button>
           </div>
