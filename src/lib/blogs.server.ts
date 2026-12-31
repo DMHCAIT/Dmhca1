@@ -34,6 +34,18 @@ function client() {
 
 function addCriticalCareProgrammeLinks(content: string): string {
   const document = load(content, null, false);
+  const paragraph = document("p")
+    .toArray()
+    .find((element) =>
+      document(element).text().trim().startsWith("DMHCA offers a 12-month Fellowship"),
+    );
+  if (paragraph && !document(paragraph).find('a[href="https://www.dmhca.in/"]').length) {
+    const html = document(paragraph).html() ?? "";
+    document(paragraph).html(
+      html.replace(/^DMHCA(?=\s)/, '<a href="https://www.dmhca.in/">DMHCA</a>'),
+    );
+  }
+
   const programmes = [
     {
       title: "Fellowship in Critical Care",

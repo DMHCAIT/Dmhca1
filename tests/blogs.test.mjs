@@ -218,6 +218,7 @@ test("critical care fellowship guide retains the PDF content and structure", asy
     document('a[href="https://www.dmhca.in/courses/pg-diploma-in-critical-care"]').text(),
     "PG Diploma in Critical Care",
   );
+  assert.equal(document('a[href="https://www.dmhca.in/"]').text(), "DMHCA");
   assert.match(document.root().text(), /11 months of online learning followed by one month/);
   assert.match(document.root().text(), /does not necessarily confer specialist status/);
 });
