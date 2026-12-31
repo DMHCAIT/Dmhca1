@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { load } from "cheerio";
 import { setResponseHeader } from "@tanstack/react-start/server";
 import legacyBlogs from "../data/legacy-blogs.json";
 import { clinicalCardiologyBlog } from "../data/clinical-cardiology-blog";
@@ -29,6 +30,32 @@ function client() {
   return createClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
+}
+
+function addCriticalCareProgrammeLinks(content: string): string {
+  const document = load(content, null, false);
+  const programmes = [
+    {
+      title: "Fellowship in Critical Care",
+      href: "https://www.dmhca.in/courses/fellowship-in-critical-care",
+    },
+    {
+      title: "PG Diploma in Critical Care",
+      href: "https://www.dmhca.in/courses/pg-diploma-in-critical-care",
+    },
+  ];
+
+  for (const programme of programmes) {
+    const heading = document("strong")
+      .toArray()
+      .find((element) => document(element).text().trim() === `${programme.title}:`);
+    if (!heading || document(heading).find("a").length) continue;
+    document(heading).html(
+      `<a href="${programme.href}">${programme.title}</a>:`,
+    );
+  }
+
+  return document.html();
 }
 
 export async function listBlogs(): Promise<{ blogs: BlogSummary[]; unavailable: boolean }> {
@@ -93,7 +120,11 @@ export async function loadBlog(slug: string): Promise<Blog | null> {
   if (!isValidBlogImageUrl(blog.article_image_url ?? "")) {
     throw new Error("This blog has an invalid article image URL.");
   }
-  const content = sanitizeBlogContent(blog.content);
+  const sanitizedContent = sanitizeBlogContent(blog.content);
+  const content =
+    slug === criticalCareFellowshipBlog.slug
+      ? addCriticalCareProgrammeLinks(sanitizedContent)
+      : sanitizedContent;
   const override =
     blog.layout === "legacy" && blog.article_image_url != null
       ? blogArticleImage(blog.image_url, blog.article_image_url)
