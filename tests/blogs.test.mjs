@@ -194,6 +194,26 @@ test("CPD vs CME guide retains the PDF structure and publishing metadata", async
   assert.match(document.root().text(), /at least 30 hours of CME participation every five years/);
 });
 
+test("critical care fellowship guide retains the PDF content and structure", async () => {
+  const content = await readFile(
+    new URL("../src/content/critical-care-fellowship-in-india.html", import.meta.url),
+    "utf8",
+  );
+  const document = load(sanitizeBlogContent(content));
+  const links = document('nav[aria-label="Table of contents"] a');
+  assert.equal(links.length, 9);
+  links.each((_, link) => {
+    const id = document(link).attr("href").slice(1);
+    assert.equal(document(`[id="${id}"]`).length, 1, id);
+  });
+  assert.equal(document("table tbody tr").length, 3);
+  assert.equal(document(".guide-section h4").length, 5);
+  assert.equal(document("#conclusion")[0].tagName, "h3");
+  assert.equal(document("#frequently-asked-questions").next("h3").length, 1);
+  assert.match(document.root().text(), /11 months of online learning followed by one month/);
+  assert.match(document.root().text(), /does not necessarily confer specialist status/);
+});
+
 test("fellowship article preserves its heading hierarchy, TOC and external link attributes", async () => {
   const content = await readFile(
     new URL("../src/content/fellowship-vs-pg-diploma-india.html", import.meta.url),

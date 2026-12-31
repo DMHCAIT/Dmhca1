@@ -71,26 +71,6 @@ function AllCourses() {
     return "";
   });
 
-  // Keep URL in sync when filters change (so links are shareable)
-  function updateUrl(params: { cat?: string; fmt?: string; q?: string }) {
-    const u = new URL(window.location.href);
-    const s = u.searchParams;
-    if (params.cat !== undefined) {
-      if (params.cat === "all" || !params.cat) s.delete("cat");
-      else s.set("cat", params.cat);
-    }
-    if (params.fmt !== undefined) {
-      if (params.fmt === "all" || !params.fmt) s.delete("fmt");
-      else s.set("fmt", params.fmt);
-    }
-    if (params.q !== undefined) {
-      if (!params.q) s.delete("q");
-      else s.set("q", params.q);
-    }
-    const newUrl = u.pathname + (s.toString() ? `?${s.toString()}` : "");
-    window.history.replaceState({}, "", newUrl);
-  }
-
   const allSource = remoteCourses || (courses as Course[]);
   const filtered = useMemo(
     () =>

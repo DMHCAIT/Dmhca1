@@ -59,6 +59,7 @@ import { Route as BlogAyushHybridProgramsRouteImport } from './routes/blog.ayush
 import { Route as BlogClinicalCardiologyFellowshipVsDmCardiologyRouteImport } from './routes/blog.clinical-cardiology-fellowship-vs-dm-cardiology'
 import { Route as BlogCoursesAfterMbbsInIndiaRouteImport } from './routes/blog.courses-after-mbbs-in-india'
 import { Route as BlogCpdVsCmeDifferenceCreditsDoctorsIndiaRouteImport } from './routes/blog.cpd-vs-cme-difference-credits-doctors-india'
+import { Route as BlogCriticalCareFellowshipInIndiaRouteImport } from './routes/blog.critical-care-fellowship-in-india'
 import { Route as BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRouteImport } from './routes/blog.difference-between-fellowship-pg-diploma-for-doctors-india'
 import { Route as BlogHowToBecomeACardiologistRouteImport } from './routes/blog.how-to-become-a-cardiologist'
 import { Route as BlogHowToBecomeACosmetologistRouteImport } from './routes/blog.how-to-become-a-cosmetologist'
@@ -376,6 +377,12 @@ const BlogCpdVsCmeDifferenceCreditsDoctorsIndiaRoute =
   BlogCpdVsCmeDifferenceCreditsDoctorsIndiaRouteImport.update({
     id: '/blog/cpd-vs-cme-difference-credits-doctors-india',
     path: '/blog/cpd-vs-cme-difference-credits-doctors-india',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogCriticalCareFellowshipInIndiaRoute =
+  BlogCriticalCareFellowshipInIndiaRouteImport.update({
+    id: '/blog/critical-care-fellowship-in-india',
+    path: '/blog/critical-care-fellowship-in-india',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute =
@@ -780,6 +787,7 @@ export interface FileRoutesByFullPath {
   '/blog/clinical-cardiology-fellowship-vs-dm-cardiology': typeof BlogClinicalCardiologyFellowshipVsDmCardiologyRoute
   '/blog/courses-after-mbbs-in-india': typeof BlogCoursesAfterMbbsInIndiaRoute
   '/blog/cpd-vs-cme-difference-credits-doctors-india': typeof BlogCpdVsCmeDifferenceCreditsDoctorsIndiaRoute
+  '/blog/critical-care-fellowship-in-india': typeof BlogCriticalCareFellowshipInIndiaRoute
   '/blog/difference-between-fellowship-pg-diploma-for-doctors-india': typeof BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute
   '/blog/how-to-become-a-cardiologist': typeof BlogHowToBecomeACardiologistRoute
   '/blog/how-to-become-a-cosmetologist': typeof BlogHowToBecomeACosmetologistRoute
@@ -894,6 +902,7 @@ export interface FileRoutesByTo {
   '/blog/clinical-cardiology-fellowship-vs-dm-cardiology': typeof BlogClinicalCardiologyFellowshipVsDmCardiologyRoute
   '/blog/courses-after-mbbs-in-india': typeof BlogCoursesAfterMbbsInIndiaRoute
   '/blog/cpd-vs-cme-difference-credits-doctors-india': typeof BlogCpdVsCmeDifferenceCreditsDoctorsIndiaRoute
+  '/blog/critical-care-fellowship-in-india': typeof BlogCriticalCareFellowshipInIndiaRoute
   '/blog/difference-between-fellowship-pg-diploma-for-doctors-india': typeof BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute
   '/blog/how-to-become-a-cardiologist': typeof BlogHowToBecomeACardiologistRoute
   '/blog/how-to-become-a-cosmetologist': typeof BlogHowToBecomeACosmetologistRoute
@@ -1011,6 +1020,7 @@ export interface FileRoutesById {
   '/blog/clinical-cardiology-fellowship-vs-dm-cardiology': typeof BlogClinicalCardiologyFellowshipVsDmCardiologyRoute
   '/blog/courses-after-mbbs-in-india': typeof BlogCoursesAfterMbbsInIndiaRoute
   '/blog/cpd-vs-cme-difference-credits-doctors-india': typeof BlogCpdVsCmeDifferenceCreditsDoctorsIndiaRoute
+  '/blog/critical-care-fellowship-in-india': typeof BlogCriticalCareFellowshipInIndiaRoute
   '/blog/difference-between-fellowship-pg-diploma-for-doctors-india': typeof BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute
   '/blog/how-to-become-a-cardiologist': typeof BlogHowToBecomeACardiologistRoute
   '/blog/how-to-become-a-cosmetologist': typeof BlogHowToBecomeACosmetologistRoute
@@ -1129,6 +1139,7 @@ export interface FileRouteTypes {
     | '/blog/clinical-cardiology-fellowship-vs-dm-cardiology'
     | '/blog/courses-after-mbbs-in-india'
     | '/blog/cpd-vs-cme-difference-credits-doctors-india'
+    | '/blog/critical-care-fellowship-in-india'
     | '/blog/difference-between-fellowship-pg-diploma-for-doctors-india'
     | '/blog/how-to-become-a-cardiologist'
     | '/blog/how-to-become-a-cosmetologist'
@@ -1243,6 +1254,7 @@ export interface FileRouteTypes {
     | '/blog/clinical-cardiology-fellowship-vs-dm-cardiology'
     | '/blog/courses-after-mbbs-in-india'
     | '/blog/cpd-vs-cme-difference-credits-doctors-india'
+    | '/blog/critical-care-fellowship-in-india'
     | '/blog/difference-between-fellowship-pg-diploma-for-doctors-india'
     | '/blog/how-to-become-a-cardiologist'
     | '/blog/how-to-become-a-cosmetologist'
@@ -1359,6 +1371,7 @@ export interface FileRouteTypes {
     | '/blog/clinical-cardiology-fellowship-vs-dm-cardiology'
     | '/blog/courses-after-mbbs-in-india'
     | '/blog/cpd-vs-cme-difference-credits-doctors-india'
+    | '/blog/critical-care-fellowship-in-india'
     | '/blog/difference-between-fellowship-pg-diploma-for-doctors-india'
     | '/blog/how-to-become-a-cardiologist'
     | '/blog/how-to-become-a-cosmetologist'
@@ -1460,6 +1473,7 @@ export interface RootRouteChildren {
   BlogClinicalCardiologyFellowshipVsDmCardiologyRoute: typeof BlogClinicalCardiologyFellowshipVsDmCardiologyRoute
   BlogCoursesAfterMbbsInIndiaRoute: typeof BlogCoursesAfterMbbsInIndiaRoute
   BlogCpdVsCmeDifferenceCreditsDoctorsIndiaRoute: typeof BlogCpdVsCmeDifferenceCreditsDoctorsIndiaRoute
+  BlogCriticalCareFellowshipInIndiaRoute: typeof BlogCriticalCareFellowshipInIndiaRoute
   BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute: typeof BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute
   BlogHowToBecomeACardiologistRoute: typeof BlogHowToBecomeACardiologistRoute
   BlogHowToBecomeACosmetologistRoute: typeof BlogHowToBecomeACosmetologistRoute
@@ -1871,6 +1885,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/cpd-vs-cme-difference-credits-doctors-india'
       fullPath: '/blog/cpd-vs-cme-difference-credits-doctors-india'
       preLoaderRoute: typeof BlogCpdVsCmeDifferenceCreditsDoctorsIndiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/critical-care-fellowship-in-india': {
+      id: '/blog/critical-care-fellowship-in-india'
+      path: '/blog/critical-care-fellowship-in-india'
+      fullPath: '/blog/critical-care-fellowship-in-india'
+      preLoaderRoute: typeof BlogCriticalCareFellowshipInIndiaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/difference-between-fellowship-pg-diploma-for-doctors-india': {
@@ -2451,6 +2472,8 @@ const rootRouteChildren: RootRouteChildren = {
   BlogCoursesAfterMbbsInIndiaRoute: BlogCoursesAfterMbbsInIndiaRoute,
   BlogCpdVsCmeDifferenceCreditsDoctorsIndiaRoute:
     BlogCpdVsCmeDifferenceCreditsDoctorsIndiaRoute,
+  BlogCriticalCareFellowshipInIndiaRoute:
+    BlogCriticalCareFellowshipInIndiaRoute,
   BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute:
     BlogDifferenceBetweenFellowshipPgDiplomaForDoctorsIndiaRoute,
   BlogHowToBecomeACardiologistRoute: BlogHowToBecomeACardiologistRoute,

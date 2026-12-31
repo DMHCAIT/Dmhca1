@@ -139,7 +139,6 @@ test("public pages have one canonical for their preferred path", async () => {
     ["/about-dmhca", "/about-dmhca"],
     ["/top-medical-courses", "/top-medical-courses"],
     ["/top-medical-courses?post_type=lp_course", "/top-medical-courses"],
-    ["/top-medical-courses?cat=cardiology", "/top-medical-courses"],
     ["/top-medical-courses/certificates", "/top-medical-courses/certificates"],
     ["/top-medical-courses/fellowships/pediatrics", "/top-medical-courses/fellowships/pediatrics"],
     ["/courses/fellowship-in-cosmetology-and-aesthetic-medicine", "/courses/fellowship-in-cosmetology-and-aesthetic-medicine"],
@@ -156,21 +155,25 @@ test("public pages have one canonical for their preferred path", async () => {
   }
 });
 
-test("filtered course listings are noindex without blocking normal listings", async () => {
-  for (const path of [
-    "/top-medical-courses?cat=cardiology",
-    "/top-medical-courses?fmt=Fellowship&q=heart",
-    "/top-medical-courses/fellowships?cat=cardiology",
+test("filter query URLs redirect to clean path-based routes", async () => {
+  for (const [path, target] of [
+    ["/?cat=", "/"],
+    ["/top-medical-courses?cat=cardiology", "/top-medical-courses/cardiology"],
+    ["/top-medical-courses?fmt=Fellowship&q=heart", "/top-medical-courses/fellowships"],
+    [
+      "/top-medical-courses/fellowships?cat=cardiology",
+      "/top-medical-courses/fellowships/cardiology",
+    ],
+    ["/blog?cat=cardiology", "/blog"],
   ]) {
     const response = await server.fetch(new Request(`${origin}${path}`), {}, context);
-    assert.equal(response.status, 200, path);
-    assert.equal(response.headers.get("x-robots-tag"), "noindex, follow", path);
+    assert.equal(response.status, 301, path);
+    assert.equal(response.headers.get("location"), `${origin}${target}`, path);
   }
 
   for (const path of [
     "/top-medical-courses",
     "/top-medical-courses?utm_source=newsletter",
-    "/blog?cat=cardiology",
   ]) {
     const response = await server.fetch(new Request(`${origin}${path}`), {}, context);
     assert.equal(response.status, 200, path);

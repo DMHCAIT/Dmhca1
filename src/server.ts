@@ -80,6 +80,42 @@ function getRedirectPath(pathname: string): string | undefined {
   return undefined;
 }
 
+function cleanFilterUrl(requestUrl: URL): string | null {
+  const filterParams = ["cat", "fmt", "q", "s", "search_term_string", "organizer"];
+  if (!filterParams.some((name) => requestUrl.searchParams.has(name))) return null;
+
+  const category = requestUrl.searchParams.get("cat")?.trim().toLowerCase() ?? "";
+  const format = requestUrl.searchParams.get("fmt")?.trim().toLowerCase() ?? "";
+  const formatPath =
+    format === "certificate" || format === "certificates"
+      ? "certificates"
+      : format === "pg diploma" || format === "pg-diplomas"
+        ? "pg-diplomas"
+        : format === "fellowship" || format === "fellowships"
+          ? "fellowships"
+          : "";
+
+  if (requestUrl.pathname === "/") {
+    return `${requestUrl.origin}${category ? `/top-medical-courses/${category}` : "/"}`;
+  }
+
+  if (requestUrl.pathname === "/top-medical-courses") {
+    const path = ["/top-medical-courses", formatPath, category].filter(Boolean).join("/");
+    return `${requestUrl.origin}${path}`;
+  }
+
+  if (requestUrl.pathname.startsWith("/top-medical-courses/")) {
+    const currentPath = requestUrl.pathname.replace(/\/+$/, "");
+    const path =
+      category && !currentPath.endsWith(`/${category}`)
+        ? `${currentPath}/${category}`
+        : currentPath;
+    return `${requestUrl.origin}${path}`;
+  }
+
+  return `${requestUrl.origin}${requestUrl.pathname}`;
+}
+
 async function normalizeMetadata(response: Response): Promise<Response> {
   const contentType = response.headers.get("content-type") ?? "";
   if (!contentType.includes("text/html")) return response;
@@ -150,6 +186,8 @@ export default {
     if (requestUrl.pathname === "/verification" && requestUrl.searchParams.has("notfound")) {
       return Response.redirect(`${requestUrl.origin}/verification`, 301);
     }
+    const cleanFilterTarget = cleanFilterUrl(requestUrl);
+    if (cleanFilterTarget) return Response.redirect(cleanFilterTarget, 301);
     if (requestUrl.pathname === "/top-medical-courses") {
       const legacyParams = ["q", "s", "search_term_string", "organizer"];
       if (
